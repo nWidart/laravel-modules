@@ -101,16 +101,16 @@ class FactoryMakeCommand extends GeneratorCommand
     }
 
     /**
-     * Get model namespace: the models' namespace, with the folders of the name argument.
+     * Get model namespace: the namespace module:make-model uses (the model generator's
+     * configured namespace, else its path), with the folders of the name argument.
      */
     public function getModelNamespace(): string
     {
-        $path = $this->strip_app_folder(config('modules.paths.generator.model.path', 'Entities'));
-
         $folder = $this->getClassFolder();
 
-        $path = str_replace('/', '\\', $path.($folder !== '' ? '/'.$folder : ''));
-
-        return $this->moduleRepository()->config('namespace').'\\'.$this->moduleRepository()->findOrFail($this->getModuleName()).'\\'.$path;
+        return $this->module_namespace(
+            $this->module()->getStudlyName(),
+            GenerateConfigReader::read('model')->getNamespace().($folder !== '' ? '\\'.$this->path_namespace($folder) : '')
+        );
     }
 }

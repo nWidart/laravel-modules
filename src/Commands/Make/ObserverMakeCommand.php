@@ -64,25 +64,17 @@ class ObserverMakeCommand extends GeneratorCommand
     }
 
     /**
-     * Get model namespace.
+     * Get model namespace: the namespace module:make-model uses (the model generator's
+     * configured namespace, else its path), with the folders of the name argument.
      */
     public function getModelNamespace(): string
     {
-        $moduleNamespace = $this->moduleRepository()->config('namespace'); // 'Modules'
-        $moduleName = $this->moduleRepository()->findOrFail($this->getModuleName());
-
-        $path = $this->moduleRepository()->config('paths.generator.model.path', 'Entities'); // current is 'app/Models'
-        $appFolder = $this->moduleRepository()->config('paths.app_folder', 'app/');
-
-        if (str_starts_with($path, $appFolder)) {
-            $path = substr($path, strlen($appFolder)); // has 'Models'
-        }
-
         $folder = $this->getClassFolder();
 
-        $nsPart = trim(str_replace('/', '\\', $path.($folder !== '' ? '/'.$folder : '')), '\\'); // 'Models', or 'Models\Admin' for 'Admin/User'
-
-        return $moduleNamespace.'\\'.$moduleName.'\\'.$nsPart; // Modules\Core\Models
+        return $this->module_namespace(
+            $this->module()->getStudlyName(),
+            GenerateConfigReader::read('model')->getNamespace().($folder !== '' ? '\\'.$this->path_namespace($folder) : '')
+        );
     }
 
     /**
@@ -93,9 +85,15 @@ class ObserverMakeCommand extends GeneratorCommand
         return $this->getClass();
     }
 
+    /**
+     * The model's class name in lower case, as the event methods' parameter. A model named
+     * "This" gets $model instead, since $this cannot be a parameter.
+     */
     private function getModelVariable(): string
     {
-        return '$'.Str::lower($this->getModelName());
+        $name = Str::lower($this->getModelName());
+
+        return $name === 'this' ? '$model' : '$'.$name;
     }
 
     /**

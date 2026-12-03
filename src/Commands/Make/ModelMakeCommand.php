@@ -93,13 +93,14 @@ class ModelMakeCommand extends GeneratorCommand
     }
 
     /**
-     * Create a proper migration name:
+     * Create a proper migration name from the model's class name, without its folders:
      * ProductDetail: product_details
      * Product: products
+     * Admin/Post: posts
      */
     protected function createMigrationName(): string
     {
-        $pieces = preg_split('/(?=[A-Z])/', $this->argument('model'), -1, PREG_SPLIT_NO_EMPTY);
+        $pieces = preg_split('/(?=[A-Z])/', $this->getClass(), -1, PREG_SPLIT_NO_EMPTY);
 
         $string = '';
         foreach ($pieces as $i => $piece) {

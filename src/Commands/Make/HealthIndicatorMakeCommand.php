@@ -45,6 +45,24 @@ class HealthIndicatorMakeCommand extends GeneratorCommand
         return $path.$filePath.'/'.$this->getClassPath().'.php';
     }
 
+    /**
+     * The file path, class name and namespace all come from getIndicatorName(), so a command
+     * that extends this one can still place every indicator by overriding it.
+     */
+    #[\Override]
+    protected function getClassPath(): string
+    {
+        return $this->getIndicatorName();
+    }
+
+    /**
+     * The indicator's class path, such as "Api/V2/Payments" for "api/v2/payments".
+     */
+    protected function getIndicatorName(): string
+    {
+        return parent::getClassPath();
+    }
+
     #[\Override]
     protected function getTemplateContents(): string
     {

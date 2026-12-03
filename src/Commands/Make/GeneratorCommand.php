@@ -88,6 +88,12 @@ abstract class GeneratorCommand extends Command
 
         $path = str_replace('\\', '/', $this->getDestinationFilePath());
 
+        if (($conflict = $this->findCaseConflict($path)) !== null) {
+            $this->reportError("{$conflict} already exists with a name that differs only in case. Rename or remove it before generating {$path}.");
+
+            return E_ERROR;
+        }
+
         $files = $this->laravel->make(Filesystem::class);
 
         // A dry run writes nothing, not even the folder.
@@ -205,6 +211,46 @@ abstract class GeneratorCommand extends Command
         $path = $this->getClassPath();
 
         return str_contains($path, '/') ? Str::beforeLast($path, '/') : '';
+    }
+
+    /**
+     * The class name in the folders of the name argument: "Api/V2/PaymentsController" for
+     * "PaymentsController". Generators that add a suffix add it to the class name only, so a
+     * folder such as "Controllers/" or "Services/" never changes the class or the path.
+     */
+    protected function withClassFolder(string $class): string
+    {
+        $folder = $this->getClassFolder();
+
+        return $folder === '' ? $class : $folder.'/'.$class;
+    }
+
+    /**
+     * An existing file or folder on the destination path whose name differs from the generated
+     * one only in case, or null. Before names were StudlyCased, "api/payments" wrote
+     * "Api/payments.php": generating "Payments.php" next to it would declare the class twice on
+     * a case-sensitive filesystem, and write into the old file on a case-insensitive one. The file
+     * name is checked, and the folders that come from the name argument.
+     */
+    protected function findCaseConflict(string $path): ?string
+    {
+        $folder = $this->argumentName !== '' && $this->hasArgument($this->argumentName) ? $this->getClassFolder() : '';
+        $levels = $folder === '' ? 0 : substr_count($folder, '/') + 1;
+
+        for ($level = 0; $level <= $levels; $level++) {
+            $dir = dirname($path);
+            $name = basename($path);
+
+            foreach (is_dir($dir) ? (scandir($dir) ?: []) : [] as $entry) {
+                if ($entry !== $name && strcasecmp($entry, $name) === 0) {
+                    return $dir.'/'.$entry;
+                }
+            }
+
+            $path = $dir;
+        }
+
+        return null;
     }
 
     /**

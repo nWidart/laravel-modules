@@ -2,6 +2,7 @@
 
 namespace Nwidart\Modules\Commands\Make;
 
+use Illuminate\Support\Str;
 use Nwidart\Modules\Support\Config\GenerateConfigReader;
 use Nwidart\Modules\Support\Stub;
 use Nwidart\Modules\Traits\CanClearModulesCache;
@@ -100,19 +101,22 @@ class SeedMakeCommand extends GeneratorCommand
     }
 
     /**
-     * Get the seeder name.
+     * The seeder's class path: the class name gets "Database" with --master, then a "Seeder"
+     * suffix unless it has one. Only the class name counts, so a folder such as "Seeders/"
+     * never drops the suffix, and the folders stay those of the namespace. The suffix is
+     * looked for as typed, before StudlyCase, so "seeder" still becomes "SeederSeeder".
      */
     private function getSeederName(): string
     {
-        $string = $this->argument('name');
-        $string .= $this->option('master') ? 'Database' : '';
+        $class = class_basename($this->clean_path(str_replace('\\', '/', (string) $this->argument('name'))));
+        $class .= $this->option('master') ? 'Database' : '';
         $suffix = 'Seeder';
 
-        if (! str_contains($string, $suffix)) {
-            $string .= $suffix;
+        if (! str_contains($class, $suffix)) {
+            $class .= $suffix;
         }
 
-        return $this->studly_path(str_replace('\\', '/', $string));
+        return $this->withClassFolder(Str::studly($class));
     }
 
     /**

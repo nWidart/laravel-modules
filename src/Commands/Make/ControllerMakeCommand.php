@@ -100,17 +100,20 @@ class ControllerMakeCommand extends GeneratorCommand
     }
 
     /**
+     * The class path, with a "Controller" suffix unless the class name has one. Only the class
+     * name counts: "Controllers/Match" becomes "Controllers/MatchController".
+     *
      * @return string
      */
     protected function getControllerName()
     {
-        $controller = $this->getClassPath();
+        $controller = $this->getClass();
 
         if (Str::contains(strtolower($controller), 'controller') === false) {
             $controller .= 'Controller';
         }
 
-        return $controller;
+        return $this->withClassFolder($controller);
     }
 
     private function getControllerNameWithoutNamespace(): string
