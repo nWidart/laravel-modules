@@ -21,7 +21,7 @@ Except for `module:make` (which creates a whole module), every command on this p
 
 ### Name handling
 
-- Class names are converted to studly case. A `name` with `/` or `\` places the file in a sub-directory and matching sub-namespace (`Admin/Report` creates `Report` under `Admin`).
+- Class names are converted to studly case, one segment at a time. A `name` with `/` or `\` places the file in a sub-directory and the matching sub-namespace, both built from the same segments: `admin/v2/Report` creates `Admin/V2/Report.php` in the namespace `...\Admin\V2`.
 - An empty name, an absolute path, or a `.` or `..` segment fails with exit status `1`. Segments that reduce to `.` or `..` after removing whitespace, hyphens, and underscores (such as `. .` or `-.-`) are also rejected.
 - Missing directories are created automatically.
 
@@ -36,6 +36,7 @@ Except for `module:make` (which creates a whole module), every command on this p
 ### Existing files
 
 - An existing file stops the command with `File : <path> already exists.` and exit status `1`.
+- For generators that write a class, a file, or a folder of a nested name, whose name differs only in case also stops the command with exit status `1`, with or without `--force`: generating `Api/Payments` next to an existing `Api/payments.php` or `api/` would give a second class on a case-sensitive filesystem, and would write into the old file or folder on a case-insensitive one. Rename or remove the old file or folder first. Views, config files and migrations keep the name as typed and are not checked. A dry run of `module:make --force` ignores the files of the module it would delete first.
 - Pass `--force` to overwrite an existing file. Every generator accepts `-f|--force`, except `module:make-model` (`-f` is `--factory`), `module:route-provider`, and `module:make`, which define `--force` without a shortcut. Per-command tables omit `--force` unless it differs.
 
 ### Dry run and JSON output
@@ -306,7 +307,7 @@ php artisan module:make-class <name> <module> [-t|--type=TYPE] [-s|--suffix] [-i
 - Stub: `class.stub`, or `class-invoke.stub` with `--invokable`. The type is singularized.
 - For type `class`, the file goes to `paths.generator.class.path` (default `app/Classes`). For other types, the trailing `Classes` segment is replaced with the plural studly-case type (e.g. `app/Services` for `--type=service`). The `services` generator key is not read for the path.
 - Namespace lookup order: `paths.generator.<plural type>.namespace`, `paths.generator.<type>.namespace`, then the computed path's namespace.
-- `--suffix` strips any trailing singular or plural type from `name`, then appends the studly-case type (`Mailer` and `MailerService` with `--type=service --suffix` both become `MailerService`).
+- `--suffix` strips any trailing singular or plural type from the class name, then appends the studly-case type (`Mailer` and `MailerService` with `--type=service --suffix` both become `MailerService`). The result is studly case, so `Serviceinvoice` becomes `InvoiceService`. The folders of a nested name stay as given: `Services/Invoice` becomes `Services/InvoiceService`.
 
 ```bash
 php artisan module:make-class Mailer Blog --type=service --suffix
@@ -367,7 +368,7 @@ This command has no options besides `--force`.
 
 - Writes `<Name>.php` to the `component-class` generator path (`paths.generator.component-class.path`, default `app/View/Components`).
 - Stub: `component-class.stub`. The command then runs `module:make-component-view` with the same `name`, `module` and `--force`.
-- The component name in the class is `components.<name in lower case>`.
+- The component name in the class is `components.<name in lower case>`, with `\` written as `/` and empty segments dropped, so it names the view that `module:make-component-view` writes.
 
 ```bash
 php artisan module:make-component Alert Blog
@@ -395,7 +396,7 @@ This command has no options besides `--force`.
 
 **Notes**
 
-- Writes `<name in lower case>.blade.php` to the `component-view` generator path (`paths.generator.component-view.path`, default `resources/views/components`).
+- Writes `<name in lower case>.blade.php` to the `component-view` generator path (`paths.generator.component-view.path`, default `resources/views/components`). `\` separates folders like `/`, and empty segments are dropped: `Admin/Post/` writes `admin/post.blade.php`.
 - Stub: `component-view.stub`.
 - The Blade comment in the view holds a random inspiring quote as plain text, like the one `module:make-view` writes.
 
@@ -459,7 +460,7 @@ php artisan module:make-controller <controller> [<module>] [-p|--plain] [--api] 
 
 **Notes**
 
-- Writes `<Name>Controller.php` to the `controller` generator path (`paths.generator.controller.path`, default `app/Http/Controllers`). The command appends `Controller` unless the name already contains `controller`, in any case.
+- Writes `<Name>Controller.php` to the `controller` generator path (`paths.generator.controller.path`, default `app/Http/Controllers`). The command appends `Controller` unless the class name already contains `controller`, in any case. The folders do not count: `Controllers/Match` gives `Controllers/MatchController.php`.
 - Stub precedence (first match wins): `--plain` (`controller-plain.stub`), `--api` (`controller-api.stub`), `--invokable` (`controller.invokable.stub`), `--inertia` (`controller-inertia.stub`), default (`controller.stub`).
 
 ```bash
@@ -610,7 +611,7 @@ This command has no options besides `--force`.
 **Notes**
 
 - Writes `<Name>Factory.php` to the `factory` generator path (`paths.generator.factory.path`, default `database/factories`).
-- Stub: `factory.stub`. The model namespace comes from the `model` generator path.
+- Stub: `factory.stub`. The model namespace is `paths.generator.model.namespace` when set, as `module:make-model` declares it. Otherwise it is the `model` generator path without the app folder, in the path's own casing: `app/domain/Models` gives `domain\Models`, the name PSR-4 finds the file by. A nested name refers to the model in the same sub-namespace: `Admin/Post` gives `database/factories/Admin/PostFactory.php` for the model `Modules\Blog\Models\Admin\Post`.
 
 ```bash
 php artisan module:make-factory Post Blog
@@ -670,7 +671,6 @@ This command has no options besides `--force`.
 **Notes**
 
 - Writes `<Name>.php` to `paths.generator.health.path` when set, otherwise `<paths.app_folder>Health` (default `app/Health`, namespace `Modules\<Module>\Health`). See [Configuration](/laravel-modules/reference/configuration/#default-entries).
-- Each segment of a nested name is converted to StudlyCase, for the folder and for the namespace: `api/v2/Payments` gives `app/Health/Api/V2/Payments.php` in the namespace `Modules\Blog\Health\Api\V2`.
 - Stub: `health-indicator.stub`.
 - The command works without the actuator installed, but the generated class needs the actuator to be used.
 - The command does not edit the module service provider. It prints the line to add to the `$healthIndicators` property. The suggested key is the class name without a trailing `HealthIndicator`, in camel case. See [Report module health with the actuator](/laravel-modules/guides/production/health-checks/).
@@ -867,7 +867,7 @@ php artisan module:make-listener <name> [<module>] [-e|--event=EVENT] [--queued]
 
 - Writes `<Name>.php` to the `listener` generator path (`paths.generator.listener.path`, default `app/Listeners`).
 - Stub: `listener.stub` with `--event`, or `listener-duck.stub` without it (untyped `$event`). With `--queued`: `listener-queued.stub` or `listener-queued-duck.stub`.
-- An event starting with `\`, the application namespace, `Illuminate\`, or the modules namespace is used as a fully qualified class name. Other values resolve to `<modules namespace>\<Module>\<event namespace>\<event>`.
+- An event starting with `\`, the application namespace, `Illuminate\`, or the modules namespace is used as a fully qualified class name. Other values resolve to `<modules namespace>\<Module>\<event namespace>\<event>`, with each segment of the event in studly case, the class `module:make-event` declares for the same name: `--event=admin/post_created` refers to `Modules\Blog\Events\Admin\PostCreated`.
 
 ```bash
 php artisan module:make-listener SendNotification Blog --event=PostPublished --queued
@@ -1020,7 +1020,7 @@ php artisan module:make-model <model> [<module>] [-a|--all] [--attributes] [-c|-
 
 - Writes `<Model>.php` to the `model` generator path (`paths.generator.model.path`, default `app/Models`).
 - Stub: `model.stub`, with the sections `ATTRIBUTES`, `FACTORY` and `PROPERTIES`.
-- The related commands run after the model is written, and only when the model was written. They receive `--force` when it is given. A migration name for `BlogPost` is `create_blog_posts_table`.
+- The related commands run after the model is written, and only when the model was written. They receive `--force` when it is given. A migration name for `BlogPost` is `create_blog_posts_table`, and for `Admin/Post` `create_posts_table`: the folders are left out.
 - The command runs every related command it was asked for. It exits with `1` when one of them fails, for example when the controller file already exists and `--force` is not given. A migration is timestamped, so `-m` adds a new migration file with or without `--force`.
 - `--fillable=title,body` writes `['title','body']` to the model.
 
@@ -1080,7 +1080,8 @@ This command has no options besides `--force`.
 **Notes**
 
 - Writes `<Name>Observer.php` to the `observer` generator path (`paths.generator.observer.path`, default `app/Observers`).
-- Stub: `observer.stub`. The model namespace comes from the `model` generator path.
+- Stub: `observer.stub`. The model namespace is `paths.generator.model.namespace` when set, as `module:make-model` declares it. Otherwise it is the `model` generator path without the app folder, in the path's own casing: `app/domain/Models` gives `domain\Models`, the name PSR-4 finds the file by. A nested name refers to the model in the same sub-namespace: `Admin/Post` gives `app/Observers/Admin/PostObserver.php` for the model `Modules\Blog\Models\Admin\Post`.
+- The event methods take the model as `$<model name in lower case>`, or `$model` for a model named `This`.
 
 ```bash
 php artisan module:make-observer Post Blog
@@ -1355,7 +1356,7 @@ php artisan module:make-seed <name> [<module>] [--master]
 
 - Writes `<Name>Seeder.php` to the `seeder` generator path (`paths.generator.seeder.path`, default `database/seeders`).
 - Stub: `seeder.stub`.
-- The command appends `Seeder` unless the name already contains `Seeder`. With `--master` it appends `Database` first.
+- The command appends `Seeder` unless the class name, as typed, already contains `Seeder` (`seeder` gives `SeederSeeder`). With `--master` it appends `Database` first. The folders do not count: `Seeders/Post` gives `Seeders/PostSeeder.php`, and `Admin/Post/` with `--master` gives `Admin/PostDatabaseSeeder.php`.
 - A name that resolves to the class `Seeder` is rejected: it clashes with the `Illuminate\Database\Seeder` base class.
 - The command clears the module cache before it writes.
 
