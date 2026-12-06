@@ -6,11 +6,13 @@ use Illuminate\Support\Str;
 use Nwidart\Modules\Support\Config\GenerateConfigReader;
 use Nwidart\Modules\Support\Stub;
 use Nwidart\Modules\Traits\ModuleCommandTrait;
+use Nwidart\Modules\Traits\ResolvesModelNamespace;
 use Symfony\Component\Console\Input\InputArgument;
 
 class ObserverMakeCommand extends GeneratorCommand
 {
     use ModuleCommandTrait;
+    use ResolvesModelNamespace;
 
     /**
      * The console command name.
@@ -61,20 +63,6 @@ class ObserverMakeCommand extends GeneratorCommand
             'MODEL_NAMESPACE' => $this->getModelNamespace(),
             'NAME_VARIABLE' => $this->getModelVariable(),
         ]))->render();
-    }
-
-    /**
-     * Get model namespace: the namespace module:make-model uses (the model generator's
-     * configured namespace, else its path), with the folders of the name argument.
-     */
-    public function getModelNamespace(): string
-    {
-        $folder = $this->getClassFolder();
-
-        return $this->module_namespace(
-            $this->module()->getStudlyName(),
-            GenerateConfigReader::read('model')->getNamespace().($folder !== '' ? '\\'.$this->path_namespace($folder) : '')
-        );
     }
 
     /**

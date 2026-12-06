@@ -69,7 +69,8 @@ class ClassMakeCommand extends GeneratorCommand
 
         if ($this->option('suffix') === true) {
             $names = [Str::plural($this->type()), Str::singular($this->type())];
-            $class = Str::of($class)->remove($names, false).Str::of($this->type())->studly();
+            // StudlyCase again: removing the type can leave a lower-case start ("Serviceinvoice" => "invoice").
+            $class = Str::studly(Str::of($class)->remove($names, false).Str::of($this->type())->studly());
         }
 
         return $this->withClassFolder($class);

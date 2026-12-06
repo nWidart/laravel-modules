@@ -197,6 +197,19 @@ class GeneratorDryRunTest extends BaseTestCase
         $this->assertContains(['path' => base_path('modules/Blog/module.json'), 'exists' => true, 'action' => 'create'], $document['files']);
     }
 
+    public function test_module_make_force_dry_run_ignores_a_case_conflict_in_the_module_it_deletes()
+    {
+        $this->createModule('Blog');
+        $provider = base_path('modules/Blog/app/Providers/BlogServiceProvider.php');
+        rename($provider, dirname($provider).'/blogServiceProvider.php');
+
+        [$code, $document] = $this->dryRunJson('module:make', ['name' => ['Blog'], '--force' => true]);
+
+        $this->assertSame(0, $code, (string) json_encode($document['errors']));
+        $this->assertSame([], $document['errors']);
+        $this->assertContains($provider, array_column($document['files'], 'path'));
+    }
+
     public function test_module_make_dry_run_lists_every_module()
     {
         [$code, $document] = $this->dryRunJson('module:make', ['name' => ['Blog', 'Shop']]);

@@ -5,11 +5,13 @@ namespace Nwidart\Modules\Commands\Make;
 use Nwidart\Modules\Support\Config\GenerateConfigReader;
 use Nwidart\Modules\Support\Stub;
 use Nwidart\Modules\Traits\ModuleCommandTrait;
+use Nwidart\Modules\Traits\ResolvesModelNamespace;
 use Symfony\Component\Console\Input\InputArgument;
 
 class FactoryMakeCommand extends GeneratorCommand
 {
     use ModuleCommandTrait;
+    use ResolvesModelNamespace;
 
     /**
      * The name of argument name.
@@ -98,19 +100,5 @@ class FactoryMakeCommand extends GeneratorCommand
     {
         return config('modules.paths.generator.factory.namespace')
             ?? $this->strip_app_folder(config('modules.paths.generator.factory.path', 'Database/Factories'));
-    }
-
-    /**
-     * Get model namespace: the namespace module:make-model uses (the model generator's
-     * configured namespace, else its path), with the folders of the name argument.
-     */
-    public function getModelNamespace(): string
-    {
-        $folder = $this->getClassFolder();
-
-        return $this->module_namespace(
-            $this->module()->getStudlyName(),
-            GenerateConfigReader::read('model')->getNamespace().($folder !== '' ? '\\'.$this->path_namespace($folder) : '')
-        );
     }
 }

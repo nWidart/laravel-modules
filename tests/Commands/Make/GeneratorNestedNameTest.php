@@ -140,6 +140,29 @@ class GeneratorNestedNameTest extends BaseTestCase
         $this->assertStringContainsString("use {$model};", $observer);
     }
 
+    public function test_a_factory_and_observer_refer_to_a_model_in_a_lower_case_folder_as_psr4_loads_it()
+    {
+        config(['modules.paths.generator.model.path' => 'app/domain/Models']);
+
+        $this->artisan('module:make-model', ['model' => 'Admin/Post', 'module' => 'Blog']);
+        $this->artisan('module:make-factory', ['name' => 'Admin/Post', 'module' => 'Blog']);
+        $this->artisan('module:make-observer', ['name' => 'Admin/Post', 'module' => 'Blog']);
+
+        $model = $this->getModuleAppPath().'/domain/Models/Admin/Post.php';
+        $factory = $this->finder->get($this->getModuleBasePath().'/database/factories/Admin/PostFactory.php');
+        $observer = $this->finder->get($this->getModuleAppPath().'/Observers/Admin/PostObserver.php');
+
+        $this->assertSame(1, preg_match('/protected \$model = \\\\(\S+)::class;/', $factory, $fromFactory), $factory);
+        $this->assertSame(1, preg_match('/^use (\S+\\\\Post);$/m', $observer, $fromObserver), $observer);
+
+        foreach ([$fromFactory[1], $fromObserver[1]] as $class) {
+            // PSR-4 builds the path from the name as written, so it must keep the folder's casing.
+            $this->assertSame($model, $this->psr4Path($this->psr4Map(), $class));
+            // PHP compares class names without case, so this is the class the model file declares.
+            $this->assertSame(0, strcasecmp($class, (string) $this->declaredClass($model)));
+        }
+    }
+
     /**
      * The command, its arguments, and the file it must write, relative to the module.
      *
@@ -150,6 +173,7 @@ class GeneratorNestedNameTest extends BaseTestCase
         return [
             'class suffix after a folder holding the type' => ['module:make-class', ['name' => 'AdminServices/Invoice', '--type' => 'service', '--suffix' => true], 'app/Services/AdminServices/InvoiceService.php'],
             'class suffix after a folder named like the type' => ['module:make-class', ['name' => 'Services/Invoice', '--type' => 'service', '--suffix' => true], 'app/Services/Services/InvoiceService.php'],
+            'class suffix leaving a lower-case name' => ['module:make-class', ['name' => 'Admin/Serviceinvoice', '--type' => 'service', '--suffix' => true], 'app/Services/Admin/InvoiceService.php'],
             'controller in a Controllers folder' => ['module:make-controller', ['controller' => 'Controllers/Match'], 'app/Http/Controllers/Controllers/MatchController.php'],
             'master seeder in a folder holding Seeder' => ['module:make-seed', ['name' => 'AdminSeeders/Blog', '--master' => true], 'database/seeders/AdminSeeders/BlogDatabaseSeeder.php'],
             'master seeder with a trailing slash' => ['module:make-seed', ['name' => 'Admin/Post/', '--master' => true], 'database/seeders/Admin/PostDatabaseSeeder.php'],
@@ -172,6 +196,8 @@ class GeneratorNestedNameTest extends BaseTestCase
 
         $this->assertNotNull($class, "{$file} declares no class");
         $this->assertSame($path, $this->psr4Path($this->psr4Map(), $class));
+        // On a case-insensitive filesystem the file reads under any casing: check the name on disk.
+        $this->assertContains(basename($path), scandir(dirname($path)) ?: []);
     }
 
     public function test_a_nested_model_creates_the_migration_for_its_table()
@@ -204,6 +230,56 @@ class GeneratorNestedNameTest extends BaseTestCase
         $this->assertSame(1, preg_match("/view\\('blog::([^']+)'\\)/", $class, $view), $class);
         // Laravel's view finder turns the dots of a view name into folders.
         $this->assertFileExists($this->getModuleBasePath().'/resources/views/'.str_replace('.', '/', $view[1]).'.blade.php');
+    }
+
+    /**
+     * @return array<string, array{string, string}>
+     */
+    public static function componentNamesWithExtraSlashes(): array
+    {
+        return [
+            'double slash' => ['Admin//Post', 'Admin/Post'],
+            'trailing slash' => ['Admin/Post/', 'Admin/Post'],
+        ];
+    }
+
+    #[DataProvider('componentNamesWithExtraSlashes')]
+    public function test_a_component_named_with_extra_slashes_refers_to_the_view_it_generates(string $name, string $class)
+    {
+        $this->artisan('module:make-component', ['name' => $name, 'module' => 'Blog']);
+
+        $code = $this->finder->get($this->getModuleAppPath().'/View/Components/'.$class.'.php');
+        $views = array_map(fn ($file) => $file->getPathname(), $this->finder->allFiles($this->getModuleBasePath().'/resources/views/components/admin', true));
+
+        // Compare as strings: the filesystem would also find "admin//post.blade.php", and
+        // "admin/post/" named the view after a file called ".blade.php".
+        $this->assertStringContainsString("view('blog::components.admin/post')", $code);
+        $this->assertSame([$this->getModuleBasePath().'/resources/views/components/admin/post.blade.php'], $views);
+    }
+
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function eventNames(): array
+    {
+        return [
+            'lower case folders' => ['admin/post_created'],
+            'backslash separators' => ['admin\\post_created'],
+        ];
+    }
+
+    #[DataProvider('eventNames')]
+    public function test_a_listener_refers_to_the_event_module_make_event_declares(string $event)
+    {
+        $this->artisan('module:make-event', ['name' => $event, 'module' => 'Blog']);
+        $this->artisan('module:make-listener', ['name' => 'Admin/Notify', 'module' => 'Blog', '--event' => $event]);
+
+        $class = $this->declaredClass($this->getModuleAppPath().'/Events/Admin/PostCreated.php');
+        $listener = $this->finder->get($this->getModuleAppPath().'/Listeners/Admin/Notify.php');
+
+        $this->assertSame('Modules\\Blog\\Events\\Admin\\PostCreated', $class);
+        $this->assertStringContainsString("use {$class};", $listener);
+        $this->assertStringContainsString('public function handle(PostCreated $event): void {}', $listener);
     }
 
     public function test_a_command_extending_the_health_indicator_generator_places_it_through_get_indicator_name()
@@ -255,6 +331,17 @@ class GeneratorNestedNameTest extends BaseTestCase
         $this->assertNotSame(0, $code);
         $this->assertStringContainsString('Actions/api already exists with a name that differs only in case', Artisan::output());
         $this->assertSame([], $this->finder->allFiles($this->getModuleAppPath().'/Actions'));
+    }
+
+    public function test_a_config_file_is_not_held_up_by_a_folder_whose_name_differs_only_in_case()
+    {
+        // Config files keep the name as typed, so config/services and config/Services are distinct on Linux.
+        $this->finder->ensureDirectoryExists($this->getModuleBasePath().'/config/Services');
+        $this->finder->put($this->getModuleBasePath().'/config/Services/billing.php', "<?php\n\nreturn [];\n");
+
+        $code = $this->artisan('module:make-config', ['name' => 'services/stripe', 'module' => 'Blog']);
+
+        $this->assertSame(0, $code, Artisan::output());
     }
 
     /**

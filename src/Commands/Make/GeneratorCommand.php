@@ -88,7 +88,7 @@ abstract class GeneratorCommand extends Command
 
         $path = str_replace('\\', '/', $this->getDestinationFilePath());
 
-        if (($conflict = $this->findCaseConflict($path)) !== null) {
+        if ($this->generatesClass() && ($conflict = $this->findCaseConflict($path)) !== null) {
             $this->reportError("{$conflict} already exists with a name that differs only in case. Rename or remove it before generating {$path}.");
 
             return E_ERROR;
@@ -226,6 +226,16 @@ abstract class GeneratorCommand extends Command
     }
 
     /**
+     * Whether the file declares a class named by the name argument. Only then can two files whose
+     * names differ only in case clash, since PHP class names ignore case, so only then does
+     * handle() look for one. Views, config files and migrations keep the name as typed.
+     */
+    protected function generatesClass(): bool
+    {
+        return true;
+    }
+
+    /**
      * An existing file or folder on the destination path whose name differs from the generated
      * one only in case, or null. Before names were StudlyCased, "api/payments" wrote
      * "Api/payments.php": generating "Payments.php" next to it would declare the class twice on
@@ -243,7 +253,12 @@ abstract class GeneratorCommand extends Command
 
             foreach (is_dir($dir) ? (scandir($dir) ?: []) : [] as $entry) {
                 if ($entry !== $name && strcasecmp($entry, $name) === 0) {
-                    return $dir.'/'.$entry;
+                    $conflict = $dir.'/'.$entry;
+
+                    // A dry run of module:make --force keeps the module it plans to delete first.
+                    if (GeneratorRun::current()?->existsWhenWritten($conflict, true) ?? true) {
+                        return $conflict;
+                    }
                 }
             }
 

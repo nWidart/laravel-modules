@@ -75,6 +75,16 @@ class ComponentViewMakeCommand extends GeneratorCommand
      */
     private function getFileName()
     {
-        return Str::lower($this->argument('name')).'.blade.php';
+        // Without empty segments: "Admin/Post/" would otherwise write "admin/post/.blade.php".
+        return Str::lower($this->clean_path(str_replace('\\', '/', $this->argument('name')))).'.blade.php';
+    }
+
+    /**
+     * The file is not a class named by the name argument.
+     */
+    #[\Override]
+    protected function generatesClass(): bool
+    {
+        return false;
     }
 }

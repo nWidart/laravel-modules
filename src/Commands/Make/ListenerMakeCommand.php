@@ -91,7 +91,8 @@ class ListenerMakeCommand extends GeneratorCommand
 
         $namespace = $this->module_namespace($module->getStudlyName(), $this->getEventNamespace());
 
-        return $namespace.'\\'.$event;
+        // The class module:make-event declares for the same name: each segment in StudlyCase.
+        return $namespace.'\\'.$this->studly_namespace($event);
     }
 
     /**
@@ -127,7 +128,9 @@ class ListenerMakeCommand extends GeneratorCommand
      */
     protected function getShortEventName()
     {
-        return class_basename($this->option('event'));
+        $event = (string) $this->option('event');
+
+        return $this->isQualifiedEventName(str_replace('/', '\\', $event)) ? class_basename($event) : Str::studly(class_basename($event));
     }
 
     #[\Override]

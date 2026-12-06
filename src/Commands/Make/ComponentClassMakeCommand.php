@@ -91,8 +91,9 @@ class ComponentClassMakeCommand extends GeneratorCommand
             'NAMESPACE' => $this->getClassNamespace($module),
             'CLASS' => $this->getClass(),
             'LOWER_NAME' => $module->getLowerName(),
-            // The view module:make-component-view writes: a backslash separates folders like a slash.
-            'COMPONENT_NAME' => 'components.'.Str::lower(str_replace('\\', '/', $this->argument('name'))),
+            // The view module:make-component-view writes: a backslash separates folders like a
+            // slash, and empty segments ("Admin//Post", "Admin/Post/") are dropped.
+            'COMPONENT_NAME' => 'components.'.Str::lower($this->clean_path(str_replace('\\', '/', $this->argument('name')))),
         ]))->render();
     }
 
