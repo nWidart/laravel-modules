@@ -3,8 +3,10 @@
 namespace Nwidart\Modules\Tests\Commands\Make;
 
 use Illuminate\Filesystem\Filesystem;
+use Illuminate\Foundation\Support\Providers\RouteServiceProvider;
 use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\Tests\BaseTestCase;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use Spatie\Snapshots\MatchesSnapshots;
 
 class RouteProviderMakeCommandTest extends BaseTestCase
@@ -33,6 +35,24 @@ class RouteProviderMakeCommandTest extends BaseTestCase
     {
         $this->app[RepositoryInterface::class]->delete('Blog');
         parent::tearDown();
+    }
+
+    #[RunInSeparateProcess]
+    public function test_the_generated_provider_loads_module_routes_without_reloading_application_routes(): void
+    {
+        require_once $this->modulePath.'/Providers/RouteServiceProvider.php';
+
+        $appRouteLoads = 0;
+        RouteServiceProvider::loadRoutesUsing(function () use (&$appRouteLoads) {
+            $appRouteLoads++;
+        });
+
+        $this->app->register(\Modules\Blog\Providers\RouteServiceProvider::class);
+
+        $routes = $this->app['router']->getRoutes();
+        $this->assertSame('blogs', $routes->getByName('blog.index')->uri());
+        $this->assertSame('api/v1/blogs', $routes->getByName('api.blog.index')->uri());
+        $this->assertSame(0, $appRouteLoads);
     }
 
     public function test_it_generates_a_new_service_provider_class()

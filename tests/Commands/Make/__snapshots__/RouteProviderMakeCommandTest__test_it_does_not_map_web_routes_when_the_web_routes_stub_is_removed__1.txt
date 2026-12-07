@@ -2,21 +2,21 @@
 
 namespace Modules\Blog\Providers;
 
-use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\ServiceProvider;
 
 class RouteServiceProvider extends ServiceProvider
 {
     protected string $name = 'Blog';
 
     /**
-     * Called before routes are registered.
-     *
-     * Register any model bindings or pattern based filters.
+     * Load this module's routes unless Laravel is using the application's route cache.
      */
     public function boot(): void
     {
-        parent::boot();
+        if (! $this->app->routesAreCached()) {
+            $this->map();
+        }
     }
 
     /**

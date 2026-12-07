@@ -21,6 +21,8 @@ See [Add controllers to a module](/laravel-modules/guides/http/controllers/) for
 | `Modules/Blog/routes/web.php` | `Route::resource('blogs', BlogController::class)->names('blog')` | `web` middleware group, no prefix |
 | `Modules/Blog/routes/api.php` | `Route::apiResource('blogs', BlogController::class)->names('blog')` under `auth:sanctum` and prefix `v1` | `api` middleware group, prefix `api`, name prefix `api.` |
 
+The generated provider loads only this module's routes. Laravel's application route provider builds the name and action indexes once, or loads the compiled routes when `route:cache` is active. If every route lives in a module, keep `->withRouting()` in `bootstrap/app.php` even when you pass no route files. Existing modules keep their generated providers when the package is updated. To adopt this change, compare your provider with a newly generated one and keep any custom bindings, prefixes, and middleware.
+
 The generated web route requires no login. The generated API route uses `auth:sanctum`, so requests without Sanctum or a valid token return 401.
 
 <Steps>
