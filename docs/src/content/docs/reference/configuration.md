@@ -116,6 +116,7 @@ Setting `generate` to `false` also skips the `stubs.files` that a key owns:
 | `component-class` | `app/View/Components` | no |
 | `emails` | `app/Emails` | no |
 | `event` | `app/Events` | no |
+| `event-provider` | `app/Providers` | yes |
 | `enums` | `app/Enums` | no |
 | `exceptions` | `app/Exceptions` | no |
 | `jobs` | `app/Jobs` | no |
@@ -154,7 +155,7 @@ Setting `generate` to `false` also skips the `stubs.files` that a key owns:
 
 The `health` key is not in `config/config.php`, but the code reads it. `module:make-health-indicator` defaults to `paths.app_folder` plus `Health` (`app/Health`). Set `modules.paths.generator.health` with `path` and optional `namespace` to override it. A configured `health` path must stay inside `paths.app_folder`, or `module:make` stops.
 
-The `event-provider` key is not in `config/config.php`, but the code reads it. `module:make-event-provider` writes to the `provider` path. `module:make` generates `EventServiceProvider` when `event-provider.generate` is `true`, or when `event-provider` has no `path` and `provider.generate` is `true`.
+`module:make-event-provider` writes to the `provider` path. `module:make` generates `EventServiceProvider` when both `provider.generate` and `event-provider.generate` are `true`. A published config without the `event-provider` key follows `provider.generate`.
 
 ## auto-discover
 

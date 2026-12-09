@@ -176,7 +176,8 @@ php artisan module:make <name>... [-p|--plain] [--api] [--web] [--inertia] [-d|-
 - Resource generators (skipped for `plain` modules):
   - `module:make-seed <Name> --master` (`<Name>DatabaseSeeder`) when `seeder.generate` is `true`.
   - `module:make-provider <Name>ServiceProvider --master` when `provider.generate` is `true`; otherwise removes the `providers` entry from `module.json`.
-  - `module:make-event-provider` and `module:route-provider` when their `generate` flag is `true` (a missing `event-provider` key follows `provider`).
+  - `module:make-event-provider` when `provider.generate` and `event-provider.generate` are both `true` (a missing `event-provider` key follows `provider`).
+  - `module:route-provider` when `route-provider.generate` is `true`.
   - `module:make-controller <Name>Controller` when `controller.generate` is `true` (with `--api` for API modules, `--inertia` for Inertia modules).
   - `module:make-inertia-page` for `Index`, `Create`, `Show`, and `Edit` when `--inertia` is passed.
 - A `plain` module also loses the default service provider from the `providers` list of `module.json`.
@@ -547,7 +548,7 @@ This command has no options besides `--force`.
 
 - Writes `EventServiceProvider.php` to the `provider` generator path (`paths.generator.provider.path`, default `app/Providers`).
 - Stub: `event-provider.stub`.
-- The command has no `name` argument. The `event-provider` generator key is not in `config/config.php`. `module:make` treats a missing key as following the `provider` entry.
+- The command has no `name` argument. `module:make` runs it when `provider.generate` and `event-provider.generate` are both `true`. A config without the `event-provider` key follows the `provider` entry.
 - The generated provider registers only the listeners in its `$listen` array. It never discovers listeners. See [Listener discovery](/laravel-modules/reference/commands/generators/#listener-discovery).
 - Overrides `configureEmailVerification()` with an empty body. Without this override, each module provider would register `SendEmailVerificationNotification` on `Registered` again, sending duplicate verification emails.
 

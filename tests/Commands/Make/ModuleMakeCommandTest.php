@@ -484,6 +484,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->app['config']->set('modules.paths.generator.provider', ['path' => 'app/Providers', 'generate' => false]);
         $this->app['config']->set('modules.paths.generator.route-provider', ['path' => 'app/Providers', 'generate' => false]
         );
+        $this->app['config']->set('modules.paths.generator.event-provider', ['path' => 'app/Providers', 'generate' => false]);
         $this->app['config']->set(
             'modules.paths.generator.controller',
             ['path' => 'app/Http/Controllers', 'generate' => false]
@@ -799,6 +800,24 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertStringContainsString('RouteServiceProvider::class', $content);
     }
 
+    public function test_it_does_not_generate_the_event_provider_when_its_generate_flag_is_false()
+    {
+        $this->app['config']->set('modules.paths.generator.event-provider.generate', false);
+
+        $this->artisan('module:make', ['name' => ['Blog']]);
+
+        $providerPath = $this->getModuleAppPath().'/Providers/BlogServiceProvider.php';
+        $this->assertTrue($this->finder->exists($providerPath));
+
+        $this->assertFalse($this->finder->exists($this->getModuleAppPath().'/Providers/EventServiceProvider.php'));
+        $this->assertTrue($this->finder->exists($this->getModuleAppPath().'/Providers/RouteServiceProvider.php'));
+
+        $content = $this->finder->get($providerPath);
+
+        $this->assertStringNotContainsString('EventServiceProvider::class', $content);
+        $this->assertStringContainsString('RouteServiceProvider::class', $content);
+    }
+
     public function test_it_generate_module_when_provider_is_enable_and_route_and_event_providers_are_disable()
     {
         $this->app['config']->set('modules.paths.generator.provider.generate', true);
@@ -833,6 +852,7 @@ class ModuleMakeCommandTest extends BaseTestCase
 
         $RouteProviderPath = $this->getModuleAppPath().'/Providers/RouteServiceProvider.php';
         $this->assertTrue(! $this->finder->exists($RouteProviderPath));
+        $this->assertFalse($this->finder->exists($this->getModuleAppPath().'/Providers/EventServiceProvider.php'));
 
         $content = $this->finder->get($this->getModuleBasePath().'/module.json');
 
