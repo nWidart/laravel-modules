@@ -5,6 +5,7 @@ namespace Nwidart\Modules\Tests;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Facades\Process;
 use Nwidart\Modules\Contracts\RepositoryInterface;
+use Nwidart\Modules\ModuleManifest;
 
 class BaseTestCaseTest extends BaseTestCase
 {
@@ -82,5 +83,11 @@ class BaseTestCaseTest extends BaseTestCase
     private function calls(): string
     {
         return is_file($this->bin.'/calls') ? (string) file_get_contents($this->bin.'/calls') : '';
+    }
+
+    public function test_the_module_manifest_scans_the_test_modules_path()
+    {
+        // The manifest keeps the scan paths it sees when the package providers register.
+        $this->assertSame([base_path('modules/*')], $this->app[ModuleManifest::class]->paths->all());
     }
 }

@@ -71,13 +71,6 @@ abstract class BaseTestCase extends OrchestraTestCase
      */
     protected function getEnvironmentSetUp($app)
     {
-        $module_config = require __DIR__.'/../config/config.php';
-
-        // enable all generators
-        array_walk($module_config['paths']['generator'], function (&$item) {
-            $item['generate'] = true;
-        });
-
         $app['config']->set('app.asset_url', null);
         $app['config']->set('database.default', 'sqlite');
         $app['config']->set('database.connections.sqlite', [
@@ -85,18 +78,44 @@ abstract class BaseTestCase extends OrchestraTestCase
             'database' => ':memory:',
             'prefix' => '',
         ]);
-        $app['config']->set('modules.paths.modules', base_path('modules'));
-        $app['config']->set('modules.paths', [
-            'modules' => base_path('modules'),
-            'assets' => public_path('modules'),
-            'migration' => base_path('database/migrations'),
-            'app_folder' => $module_config['paths']['app_folder'],
-            'generator' => $module_config['paths']['generator'],
+    }
+
+    /**
+     * Apply the module config before the package providers register.
+     *
+     * Testbench calls getEnvironmentSetUp() after it registers the providers, but the package
+     * reads 'modules.paths' while it registers: ModuleManifest keeps the scan paths it sees then.
+     * Set later, the tests' 'modules' path only matched the package default 'Modules' on a
+     * case-insensitive filesystem such as macOS, so an application created again in a test found
+     * no modules on Linux.
+     *
+     * @param  Application  $app
+     */
+    #[\Override]
+    protected function resolveApplicationConfiguration($app)
+    {
+        parent::resolveApplicationConfiguration($app);
+
+        $module_config = require __DIR__.'/../config/config.php';
+
+        // enable all generators
+        array_walk($module_config['paths']['generator'], function (&$item) {
+            $item['generate'] = true;
+        });
+
+        // Module config a test set already, such as with #[WithConfig(defer: false)], wins.
+        $app['config']->set('modules', [
+            'paths' => [
+                'modules' => base_path('modules'),
+                'assets' => public_path('modules'),
+                'migration' => base_path('database/migrations'),
+                'app_folder' => $module_config['paths']['app_folder'],
+                'generator' => $module_config['paths']['generator'],
+            ],
+            'composer-output' => true,
+            'commands' => ConsoleServiceProvider::defaultCommands()->toArray(),
+            ...$app['config']->get('modules', []),
         ]);
-
-        $app['config']->set('modules.composer-output', true);
-
-        $app['config']->set('modules.commands', ConsoleServiceProvider::defaultCommands()->toArray());
     }
 
     protected function setUpDatabase()
