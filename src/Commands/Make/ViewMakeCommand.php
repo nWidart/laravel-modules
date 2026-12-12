@@ -47,4 +47,13 @@ class ViewMakeCommand extends GeneratorCommand
     {
         return Str::lower($this->argument('name')).'.blade.php';
     }
+
+    /**
+     * The file is not a class named by the name argument.
+     */
+    #[\Override]
+    protected function generatesClass(): bool
+    {
+        return false;
+    }
 }

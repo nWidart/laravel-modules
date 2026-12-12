@@ -150,4 +150,13 @@ class InertiaComponentMakeCommand extends GeneratorCommand
         return config('modules.paths.generator.inertia-components.namespace')
             ?? $this->strip_app_folder(config('modules.paths.generator.inertia-components.path', 'resources/js/Components'));
     }
+
+    /**
+     * The file is not a class named by the name argument.
+     */
+    #[\Override]
+    protected function generatesClass(): bool
+    {
+        return false;
+    }
 }

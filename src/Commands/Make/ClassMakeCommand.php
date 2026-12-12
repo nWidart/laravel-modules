@@ -59,17 +59,21 @@ class ClassMakeCommand extends GeneratorCommand
         return GenerateConfigReader::read('class')->getPath() ?? config('modules.paths.app_folder').'Classes';
     }
 
+    /**
+     * The class path, with the type as a suffix of the class name when --suffix is given.
+     * The suffix only changes the class name: "Services/Invoice" stays in "Services".
+     */
     protected function getFileName(): string
     {
-        $file = Str::studly($this->argument('name'));
+        $class = $this->getClass();
 
         if ($this->option('suffix') === true) {
             $names = [Str::plural($this->type()), Str::singular($this->type())];
-            $file = Str::of($file)->remove($names, false);
-            $file .= Str::of($this->type())->studly();
+            // StudlyCase again: removing the type can leave a lower-case start ("Serviceinvoice" => "invoice").
+            $class = Str::studly(Str::of($class)->remove($names, false).Str::of($this->type())->studly());
         }
 
-        return $file;
+        return $this->withClassFolder($class);
     }
 
     /**

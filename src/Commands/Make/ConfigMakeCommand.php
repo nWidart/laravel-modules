@@ -66,4 +66,13 @@ class ConfigMakeCommand extends GeneratorCommand
     {
         return '/config.stub';
     }
+
+    /**
+     * The file is not a class named by the name argument.
+     */
+    #[\Override]
+    protected function generatesClass(): bool
+    {
+        return false;
+    }
 }

@@ -150,4 +150,13 @@ class InertiaPageMakeCommand extends GeneratorCommand
         return config('modules.paths.generator.inertia.namespace')
             ?? $this->strip_app_folder(config('modules.paths.generator.inertia.path', 'resources/js/Pages'));
     }
+
+    /**
+     * The file is not a class named by the name argument.
+     */
+    #[\Override]
+    protected function generatesClass(): bool
+    {
+        return false;
+    }
 }

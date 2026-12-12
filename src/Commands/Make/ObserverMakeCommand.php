@@ -6,11 +6,13 @@ use Illuminate\Support\Str;
 use Nwidart\Modules\Support\Config\GenerateConfigReader;
 use Nwidart\Modules\Support\Stub;
 use Nwidart\Modules\Traits\ModuleCommandTrait;
+use Nwidart\Modules\Traits\ResolvesModelNamespace;
 use Symfony\Component\Console\Input\InputArgument;
 
 class ObserverMakeCommand extends GeneratorCommand
 {
     use ModuleCommandTrait;
+    use ResolvesModelNamespace;
 
     /**
      * The console command name.
@@ -64,36 +66,22 @@ class ObserverMakeCommand extends GeneratorCommand
     }
 
     /**
-     * Get model namespace.
+     * The model's class name, without its folders.
      */
-    public function getModelNamespace(): string
+    private function getModelName(): string
     {
-        $moduleNamespace = $this->moduleRepository()->config('namespace'); // 'Modules'
-        $moduleName = $this->moduleRepository()->findOrFail($this->getModuleName());
-
-        $path = $this->moduleRepository()->config('paths.generator.model.path', 'Entities'); // current is 'app/Models'
-        $appFolder = $this->moduleRepository()->config('paths.app_folder', 'app/');
-
-        if (str_starts_with($path, $appFolder)) {
-            $path = substr($path, strlen($appFolder)); // has 'Models'
-        }
-
-        $nsPart = trim(str_replace('/', '\\', $path), '\\'); // 'Models'
-
-        return $moduleNamespace.'\\'.$moduleName.'\\'.$nsPart; // Modules\Core\Models
+        return $this->getClass();
     }
 
     /**
-     * @return mixed|string
+     * The model's class name in lower case, as the event methods' parameter. A model named
+     * "This" gets $model instead, since $this cannot be a parameter.
      */
-    private function getModelName()
-    {
-        return Str::studly($this->argument('name'));
-    }
-
     private function getModelVariable(): string
     {
-        return '$'.Str::lower($this->argument('name'));
+        $name = Str::lower($this->getModelName());
+
+        return $name === 'this' ? '$model' : '$'.$name;
     }
 
     /**
@@ -114,7 +102,7 @@ class ObserverMakeCommand extends GeneratorCommand
      */
     private function getFileName()
     {
-        return Str::studly($this->argument('name')).'Observer.php';
+        return $this->getClassPath().'Observer.php';
     }
 
     #[\Override]

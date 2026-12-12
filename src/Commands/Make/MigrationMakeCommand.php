@@ -194,4 +194,13 @@ class MigrationMakeCommand extends GeneratorCommand
 
         return 0;
     }
+
+    /**
+     * The file is not a class named by the name argument.
+     */
+    #[\Override]
+    protected function generatesClass(): bool
+    {
+        return false;
+    }
 }
