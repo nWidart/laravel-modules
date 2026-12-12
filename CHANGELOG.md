@@ -5,6 +5,30 @@ All Notable changes to `laravel-modules` will be documented in this file.
 See https://github.com/nWidart/laravel-modules/releases for the latest releases.
 From 11.0.11 until the first automated release (made by `.github/workflows/release.yml`), this file is incomplete: those releases are documented in GitHub Releases.
 
+## 13.6.1 - 2026-12-12
+
+### Bug Fixes
+
+- **config:** Add the event-provider generator key ([2db6fb0](https://github.com/nWidart/laravel-modules/commit/2db6fb0fa8e9c576fafeae622cf85803818aa6e6))
+- **make:** Build the file path, class and namespace from one path ([#2320](https://github.com/nWidart/laravel-modules/pull/2320)) ([c51223f](https://github.com/nWidart/laravel-modules/commit/c51223f65d97f965d7791d2ffd007e756a2d9067))
+- **routes:** Limit generated web and API resources to the index action ([#2328](https://github.com/nWidart/laravel-modules/pull/2328)) ([283ea90](https://github.com/nWidart/laravel-modules/commit/283ea90d3caf8cc98861d73c4f374008bd41736d))
+
+### Performance
+
+- **routes:** Stop each module from reloading the application's routes ([#2326](https://github.com/nWidart/laravel-modules/pull/2326)) ([5eca006](https://github.com/nWidart/laravel-modules/commit/5eca006452033ca9be997a7ecbc0166875414b8b))
+
+### Documentation
+
+- Link mortise from the readme ([#2319](https://github.com/nWidart/laravel-modules/pull/2319)) ([58b125d](https://github.com/nWidart/laravel-modules/commit/58b125df24e2e9ce4dbf3be1b617e805e2a7fae9))
+- **agents:** Drop incident note from the git stash rule ([#2324](https://github.com/nWidart/laravel-modules/pull/2324)) ([889806b](https://github.com/nWidart/laravel-modules/commit/889806b34c009e6d4b85b746b8dc66aad34bb2bf))
+
+### Other
+
+- **bench:** Add a benchmark harness and benchmark PR labels ([#2315](https://github.com/nWidart/laravel-modules/pull/2315)) ([5c6fadb](https://github.com/nWidart/laravel-modules/commit/5c6fadb805230c100f499a1b330fd218de56d94c))
+- Fake composer dump-autoload so module:make tests never overwrite the package autoloader ([#2318](https://github.com/nWidart/laravel-modules/pull/2318)) ([96e3f18](https://github.com/nWidart/laravel-modules/commit/96e3f184250b9dbc89276a96c3685e0f94ae9bcc))
+- Remove the PR Agent workflow ([#2325](https://github.com/nWidart/laravel-modules/pull/2325)) ([f729fbc](https://github.com/nWidart/laravel-modules/commit/f729fbc75baf97ef06844e195378616f31d71ef8))
+- Apply the module config before the package providers register ([#2327](https://github.com/nWidart/laravel-modules/pull/2327)) ([dd8cbba](https://github.com/nWidart/laravel-modules/commit/dd8cbba11925fc53f8afc24ca77c41654f7e4ade))
+
 ## 13.6.0 - 2026-11-26
 
 ### Upgrade notes
