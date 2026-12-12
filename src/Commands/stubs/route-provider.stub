@@ -10,12 +10,14 @@ class $CLASS$ extends ServiceProvider
     protected string $name = '$MODULE$';
 
     /**
-     * Load this module's routes unless Laravel is using the application's route cache.
+     * Register any model bindings or pattern based filters before the routes load.
+     *
+     * The routes load after the application's routes, unless Laravel uses the route cache.
      */
     public function boot(): void
     {
         if (! $this->app->routesAreCached()) {
-            $this->map();
+            $this->app->booted(fn () => $this->map());
         }
     }
 

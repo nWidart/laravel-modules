@@ -4,6 +4,7 @@ namespace Nwidart\Modules\Tests\Commands\Make;
 
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider;
+use Illuminate\Support\Facades\Route;
 use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\Tests\BaseTestCase;
 use PHPUnit\Framework\Attributes\RunInSeparateProcess;
@@ -23,12 +24,26 @@ class RouteProviderMakeCommandTest extends BaseTestCase
      */
     private $modulePath;
 
+    /**
+     * Whether the next application registers the application route provider, as withRouting() does.
+     */
+    private bool $withApplicationRoutes = false;
+
     protected function setUp(): void
     {
         parent::setUp();
         $this->finder = $this->app['files'];
         $this->createModule();
         $this->modulePath = $this->getModuleAppPath();
+    }
+
+    protected function getEnvironmentSetUp($app)
+    {
+        parent::getEnvironmentSetUp($app);
+
+        if ($this->withApplicationRoutes) {
+            $app->booting(fn () => $app->register(RouteServiceProvider::class, force: true));
+        }
     }
 
     protected function tearDown(): void
@@ -53,6 +68,52 @@ class RouteProviderMakeCommandTest extends BaseTestCase
         $this->assertSame('blogs', $routes->getByName('blog.index')->uri());
         $this->assertSame('api/v1/blogs', $routes->getByName('api.blog.index')->uri());
         $this->assertSame(0, $appRouteLoads);
+    }
+
+    #[RunInSeparateProcess]
+    public function test_application_routes_keep_precedence_over_module_routes(): void
+    {
+        $modulePath = $this->app['modules']->find('Blog')->getPath();
+        $this->finder->put($modulePath.'/routes/web.php', <<<'PHP'
+            <?php
+
+            use Illuminate\Support\Facades\Route;
+
+            Route::get('blogs/{blog}', fn () => 'module');
+            PHP);
+        $psr4 = json_decode($this->finder->get($modulePath.'/composer.json'), true)['autoload']['psr-4'];
+        spl_autoload_register(function (string $class) use ($psr4, $modulePath) {
+            foreach ($psr4 as $prefix => $directory) {
+                $file = $modulePath.'/'.rtrim($directory, '/').'/'.str_replace('\\', '/', substr($class, strlen($prefix))).'.php';
+
+                if (str_starts_with($class, $prefix) && is_file($file)) {
+                    require $file;
+
+                    return;
+                }
+            }
+        });
+
+        // Boot a new application the way withRouting() does: the module providers register
+        // with the package, and the application route provider registers when the app boots.
+        RouteServiceProvider::loadRoutesUsing(fn () => Route::get('blogs/special', fn () => 'application'));
+        $this->withApplicationRoutes = true;
+        $this->refreshApplication();
+
+        $this->withoutMiddleware();
+        $this->get('blogs/special')->assertContent('application');
+        $this->get('blogs/first')->assertContent('module');
+    }
+
+    #[RunInSeparateProcess]
+    public function test_the_generated_provider_loads_no_routes_when_routes_are_cached(): void
+    {
+        require_once $this->modulePath.'/Providers/RouteServiceProvider.php';
+        $this->app->instance('routes.cached', true);
+
+        $this->app->register(\Modules\Blog\Providers\RouteServiceProvider::class);
+
+        $this->assertNull($this->app['router']->getRoutes()->getByName('blog.index'));
     }
 
     public function test_it_generates_a_new_service_provider_class()

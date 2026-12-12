@@ -89,7 +89,7 @@ Each module's `ModuleServiceProvider::boot()` then registers:
 - module health indicators (`registerHealthIndicators()`);
 - module migrations (`loadMigrationsFrom()`).
 
-The module's route provider extends Laravel's `RouteServiceProvider` and maps its route files. See [Module service provider](/laravel-modules/reference/api/module-service-provider/) for each step.
+The module's route provider maps its route files once the application has booted, after the application's routes. It skips them when `route:cache` is active. See [Module service provider](/laravel-modules/reference/api/module-service-provider/) for each step.
 
 For the enabled/disabled filter in step 2, see [Module status and activators](/laravel-modules/concepts/status-and-activators/).
 
