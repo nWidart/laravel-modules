@@ -31,7 +31,7 @@ Commit messages must follow Conventional Commits (`fix(scope): description`, see
 
 ## Git worktrees
 
-Never use `git stash` in a git worktree of this repo. The stash list is stored once per repository and shared by every worktree. When agents work in parallel worktrees, one agent's `git stash pop` can apply another agent's changes. This has happened.
+Never use `git stash` in a git worktree of this repo. The stash list is stored once per repository and shared by every worktree. When agents work in parallel worktrees, one agent's `git stash pop` can apply another agent's changes.
 
 Instead:
 
