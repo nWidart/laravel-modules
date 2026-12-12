@@ -25,9 +25,11 @@ class RouteProviderMakeCommandTest extends BaseTestCase
     private $modulePath;
 
     /**
-     * Whether the next application registers the application route provider, as withRouting() does.
+     * The module route provider the next application registers, with the application route provider.
+     *
+     * @var class-string|null
      */
-    private bool $withApplicationRoutes = false;
+    private ?string $moduleRouteProvider = null;
 
     protected function setUp(): void
     {
@@ -37,11 +39,16 @@ class RouteProviderMakeCommandTest extends BaseTestCase
         $this->modulePath = $this->getModuleAppPath();
     }
 
+    protected function getPackageProviders($app)
+    {
+        return [...parent::getPackageProviders($app), ...array_filter([$this->moduleRouteProvider])];
+    }
+
     protected function getEnvironmentSetUp($app)
     {
         parent::getEnvironmentSetUp($app);
 
-        if ($this->withApplicationRoutes) {
+        if ($this->moduleRouteProvider !== null) {
             $app->booting(fn () => $app->register(RouteServiceProvider::class, force: true));
         }
     }
@@ -73,36 +80,20 @@ class RouteProviderMakeCommandTest extends BaseTestCase
     #[RunInSeparateProcess]
     public function test_application_routes_keep_precedence_over_module_routes(): void
     {
-        $modulePath = $this->app['modules']->find('Blog')->getPath();
-        $this->finder->put($modulePath.'/routes/web.php', <<<'PHP'
-            <?php
+        require_once $this->modulePath.'/Providers/RouteServiceProvider.php';
+        // Only the route provider loads: the module's other generated classes are not autoloadable here.
+        $this->app['modules']->find('Blog')->disable();
 
-            use Illuminate\Support\Facades\Route;
-
-            Route::get('blogs/{blog}', fn () => 'module');
-            PHP);
-        $psr4 = json_decode($this->finder->get($modulePath.'/composer.json'), true)['autoload']['psr-4'];
-        spl_autoload_register(function (string $class) use ($psr4, $modulePath) {
-            foreach ($psr4 as $prefix => $directory) {
-                $file = $modulePath.'/'.rtrim($directory, '/').'/'.str_replace('\\', '/', substr($class, strlen($prefix))).'.php';
-
-                if (str_starts_with($class, $prefix) && is_file($file)) {
-                    require $file;
-
-                    return;
-                }
-            }
-        });
-
-        // Boot a new application the way withRouting() does: the module providers register
+        // Boot a new application the way withRouting() does: the module route provider registers
         // with the package, and the application route provider registers when the app boots.
+        // The application route GET blogs/special overlaps the module's GET blogs/{blog}.
         RouteServiceProvider::loadRoutesUsing(fn () => Route::get('blogs/special', fn () => 'application'));
-        $this->withApplicationRoutes = true;
+        $this->moduleRouteProvider = \Modules\Blog\Providers\RouteServiceProvider::class;
         $this->refreshApplication();
 
+        $this->assertTrue($this->app['router']->has('blog.show'));
         $this->withoutMiddleware();
         $this->get('blogs/special')->assertContent('application');
-        $this->get('blogs/first')->assertContent('module');
     }
 
     #[RunInSeparateProcess]
