@@ -60,7 +60,7 @@ class RouteProviderMakeCommandTest extends BaseTestCase
     }
 
     #[RunInSeparateProcess]
-    public function test_the_generated_provider_loads_module_routes_without_reloading_application_routes(): void
+    public function test_the_generated_provider_loads_only_the_two_index_routes_without_reloading_application_routes(): void
     {
         require_once $this->modulePath.'/Providers/RouteServiceProvider.php';
 
@@ -69,9 +69,11 @@ class RouteProviderMakeCommandTest extends BaseTestCase
             $appRouteLoads++;
         });
 
+        $before = count($this->app['router']->getRoutes());
         $this->app->register(\Modules\Blog\Providers\RouteServiceProvider::class);
 
         $routes = $this->app['router']->getRoutes();
+        $this->assertCount($before + 2, $routes);
         $this->assertSame('blogs', $routes->getByName('blog.index')->uri());
         $this->assertSame('api/v1/blogs', $routes->getByName('api.blog.index')->uri());
         $this->assertSame(0, $appRouteLoads);
@@ -87,6 +89,7 @@ class RouteProviderMakeCommandTest extends BaseTestCase
         // Boot a new application the way withRouting() does: the module route provider registers
         // with the package, and the application route provider registers when the app boots.
         // The application route GET blogs/special overlaps the module's GET blogs/{blog}.
+        $this->finder->append($this->getModuleBasePath().'/routes/web.php', "\nRoute::get('blogs/{blog}', fn () => 'module')->name('blog.show');\n");
         RouteServiceProvider::loadRoutesUsing(fn () => Route::get('blogs/special', fn () => 'application'));
         $this->moduleRouteProvider = \Modules\Blog\Providers\RouteServiceProvider::class;
         $this->refreshApplication();

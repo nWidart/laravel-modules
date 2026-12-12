@@ -77,7 +77,7 @@ In this tutorial, you build a `Blog` module that lists posts from the database. 
    [Enabled] Blog ........................... /path/to/app/Modules/Blog [0]
    ```
 
-3. Open `Modules/Blog/routes/web.php`. It holds one resource route for the generated controller, with no middleware:
+3. Open `Modules/Blog/routes/web.php`. It registers the generated controller's `index` action under the `web` middleware group. You can visit it without logging in.
 
    ```php
    <?php
@@ -85,7 +85,7 @@ In this tutorial, you build a `Blog` module that lists posts from the database. 
    use Illuminate\Support\Facades\Route;
    use Modules\Blog\Http\Controllers\BlogController;
 
-   Route::resource('blogs', BlogController::class)->names('blog');
+   Route::resource('blogs', BlogController::class)->only('index')->names('blog');
    ```
 
    List the index route. `--except-path=api` leaves out the API routes of the module, which are under `api/`:

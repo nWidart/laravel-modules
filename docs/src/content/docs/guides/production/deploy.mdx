@@ -89,6 +89,8 @@ Commit three things before deploying:
    php artisan optimize
    ```
 
+   If `optimize` runs out of memory while caching routes, check `php artisan route:list` for unused resource routes. In older modules, limit each resource to the actions you use, for example [`->only('index')`](/laravel-modules/guides/http/routes/). Updating the package leaves your existing route files in place.
+
    With cached config, module providers skip scanning module `config/` directories on web requests. Re-run `php artisan optimize` whenever you enable, disable, or add a module on a server with cached routes.
 
 </Steps>

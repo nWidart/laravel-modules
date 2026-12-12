@@ -18,16 +18,20 @@ See [Add controllers to a module](/laravel-modules/guides/http/controllers/) for
 
 | File | Generated routes | Applied by `RouteServiceProvider` |
 | --- | --- | --- |
-| `Modules/Blog/routes/web.php` | `Route::resource('blogs', BlogController::class)->names('blog')` | `web` middleware group, no prefix |
-| `Modules/Blog/routes/api.php` | `Route::apiResource('blogs', BlogController::class)->names('blog')` under `auth:sanctum` and prefix `v1` | `api` middleware group, prefix `api`, name prefix `api.` |
+| `Modules/Blog/routes/web.php` | `Route::resource('blogs', BlogController::class)->only('index')->names('blog')` | `web` middleware group, no prefix |
+| `Modules/Blog/routes/api.php` | `Route::apiResource('blogs', BlogController::class)->only('index')->names('blog')` under `auth:sanctum` and prefix `v1` | `api` middleware group, prefix `api`, name prefix `api.` |
 
 The generated provider loads only this module's routes, after the application has booted. Your application's routes load first, so an application route such as `/blogs/special` still wins over a module route such as `/blogs/{blog}`. Laravel's application route provider builds the name and action indexes once, or loads the compiled routes when `route:cache` is active. If every route lives in a module, keep `->withRouting()` in `bootstrap/app.php` even when you pass no route files. Existing modules keep their generated providers when the package is updated. To adopt this change, compare your provider with a newly generated one and keep any custom bindings, prefixes, and middleware.
 
-The generated web route requires no login. The generated API route uses `auth:sanctum`, so requests without Sanctum or a valid token return 401.
+The web route requires no login. The API route uses `auth:sanctum`.
+
+New modules register only the two `index` routes to keep the route cache small. To add an action, change `->only('index')` to `->only(['index', 'show'])` in the relevant route file. Remove `->only('index')` to register all seven web or five API resource routes. Make sure the controller implements each action you enable.
+
+Updating the package leaves existing modules and published stubs unchanged.
 
 <Steps>
 
-1. Add a web route for `PostController` in `Modules/Blog/routes/web.php`. Keep the generated `Route::resource()` line if you still need the `blogs` routes.
+1. Add a web route for `PostController` in `Modules/Blog/routes/web.php`. Keep the generated `Route::resource()` line if you still need the `blogs` index.
 
    ```php title="Modules/Blog/routes/web.php"
    <?php
@@ -36,7 +40,7 @@ The generated web route requires no login. The generated API route uses `auth:sa
    use Modules\Blog\Http\Controllers\BlogController;
    use Modules\Blog\Http\Controllers\PostController;
 
-   Route::resource('blogs', BlogController::class)->names('blog');
+   Route::resource('blogs', BlogController::class)->only('index')->names('blog');
    Route::get('posts', [PostController::class, 'index'])->name('blog.posts.index');
    ```
 
