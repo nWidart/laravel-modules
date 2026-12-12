@@ -5,7 +5,7 @@ description: Generate a controller in a module with module:make-controller and r
 
 import { Steps } from '@astrojs/starlight/components';
 
-To serve posts from a controller in the `Blog` module, generate `PostController` and add a route for it. You need an enabled `Blog` module. A new module already includes `BlogController` and a `Route::resource()` route in `routes/web.php` (see [Add routes to a module](/laravel-modules/guides/http/routes/)).
+To serve posts from a controller in the `Blog` module, generate `PostController` and add a route for it. You need an enabled `Blog` module. A new module already includes `BlogController` and a resource route for its `index` action in `routes/web.php` (see [Add routes to a module](/laravel-modules/guides/http/routes/)).
 
 <Steps>
 
@@ -26,7 +26,7 @@ To serve posts from a controller in the `Blog` module, generate `PostController`
    use Modules\Blog\Http\Controllers\BlogController;
    use Modules\Blog\Http\Controllers\PostController;
 
-   Route::resource('blogs', BlogController::class)->names('blog');
+   Route::resource('blogs', BlogController::class)->only('index')->names('blog');
    Route::get('posts', [PostController::class, 'index'])->name('blog.posts.index');
    ```
 

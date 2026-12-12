@@ -84,7 +84,7 @@ Status / Name ........................................ Path / priority
 [Enabled] Blog ................................... Modules/Blog [0]
 ```
 
-Modules created with `--disabled` show `[Disabled]`. For web and API modules, run `php artisan route:list --name=blog` to see the generated `blog.*` web routes (no authentication required) and `api.blog.*` API routes (protected by `auth:sanctum`).
+Modules created with `--disabled` show `[Disabled]`. For web and API modules, run `php artisan route:list --name=blog` to see the generated `blog.index` web route (no authentication required) and `api.blog.index` API route (protected by `auth:sanctum`). See [Add routes to a module](/laravel-modules/guides/http/routes/) to enable more resource actions.
 
 ## Related
 
