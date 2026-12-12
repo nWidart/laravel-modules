@@ -7,6 +7,26 @@ From 11.0.11 until the first automated release (made by `.github/workflows/relea
 
 ## 13.6.1 - 2026-12-12
 
+### Upgrade notes
+
+Most apps need no changes. Open the block if you generate classes into nested folders or extend the generators.
+
+<details><summary>Show upgrade notes</summary>
+
+#### Action may be required
+- `module:make-*` now StudlyCases every folder of a nested name (`api/v2/Payments` goes to `Api/V2/Payments.php`, namespace `...\Api\V2`). If a folder or file already exists with a name that differs only in case (`Api/v2`), the generator stops with an error: rename it first ([#2320](https://github.com/nWidart/laravel-modules/pull/2320))
+
+#### Behaviour changes
+- Nested factory and observer names now refer to the model in the same folder: `Admin/Post` uses `Modules\Blog\Models\Admin\Post` ([#2320](https://github.com/nWidart/laravel-modules/pull/2320))
+- New modules get web and API routes for the `index` action only. Remove `->only('index')` from the module's route files to get the full resource ([#2328](https://github.com/nWidart/laravel-modules/pull/2328))
+- New modules get a route provider that extends `Illuminate\Support\ServiceProvider` and loads its routes after the application's routes, and not when the route cache is on. Existing modules keep their provider; see the routes guide to adopt the new one and cut boot time ([#2326](https://github.com/nWidart/laravel-modules/pull/2326))
+- New `paths.generator.event-provider` config key. Set its `generate` to `false` to stop `module:make` from writing an event service provider ([2db6fb0](https://github.com/nWidart/laravel-modules/commit/2db6fb0fa8e9c576fafeae622cf85803818aa6e6))
+
+#### Extending the package
+- `GeneratorCommand::getClass()` and `getClassNamespace()` now come from the new `getClassPath()`. Custom generators should call `getClassPath()` instead of `Str::studly($this->argument('name'))`, and override `generatesClass()` to return `false` when the name is not a class ([#2320](https://github.com/nWidart/laravel-modules/pull/2320))
+
+</details>
+
 ### Bug Fixes
 
 - **config:** Add the event-provider generator key ([2db6fb0](https://github.com/nWidart/laravel-modules/commit/2db6fb0fa8e9c576fafeae622cf85803818aa6e6))
