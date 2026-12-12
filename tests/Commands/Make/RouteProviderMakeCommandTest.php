@@ -3,8 +3,11 @@
 namespace Nwidart\Modules\Tests\Commands\Make;
 
 use Illuminate\Filesystem\Filesystem;
+use Illuminate\Foundation\Support\Providers\RouteServiceProvider;
+use Illuminate\Support\Facades\Route;
 use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\Tests\BaseTestCase;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use Spatie\Snapshots\MatchesSnapshots;
 
 class RouteProviderMakeCommandTest extends BaseTestCase
@@ -21,6 +24,13 @@ class RouteProviderMakeCommandTest extends BaseTestCase
      */
     private $modulePath;
 
+    /**
+     * The module route provider the next application registers, with the application route provider.
+     *
+     * @var class-string|null
+     */
+    private ?string $moduleRouteProvider = null;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -29,10 +39,72 @@ class RouteProviderMakeCommandTest extends BaseTestCase
         $this->modulePath = $this->getModuleAppPath();
     }
 
+    protected function getPackageProviders($app)
+    {
+        return [...parent::getPackageProviders($app), ...array_filter([$this->moduleRouteProvider])];
+    }
+
+    protected function getEnvironmentSetUp($app)
+    {
+        parent::getEnvironmentSetUp($app);
+
+        if ($this->moduleRouteProvider !== null) {
+            $app->booting(fn () => $app->register(RouteServiceProvider::class, force: true));
+        }
+    }
+
     protected function tearDown(): void
     {
         $this->app[RepositoryInterface::class]->delete('Blog');
         parent::tearDown();
+    }
+
+    #[RunInSeparateProcess]
+    public function test_the_generated_provider_loads_module_routes_without_reloading_application_routes(): void
+    {
+        require_once $this->modulePath.'/Providers/RouteServiceProvider.php';
+
+        $appRouteLoads = 0;
+        RouteServiceProvider::loadRoutesUsing(function () use (&$appRouteLoads) {
+            $appRouteLoads++;
+        });
+
+        $this->app->register(\Modules\Blog\Providers\RouteServiceProvider::class);
+
+        $routes = $this->app['router']->getRoutes();
+        $this->assertSame('blogs', $routes->getByName('blog.index')->uri());
+        $this->assertSame('api/v1/blogs', $routes->getByName('api.blog.index')->uri());
+        $this->assertSame(0, $appRouteLoads);
+    }
+
+    #[RunInSeparateProcess]
+    public function test_application_routes_keep_precedence_over_module_routes(): void
+    {
+        require_once $this->modulePath.'/Providers/RouteServiceProvider.php';
+        // Only the route provider loads: the module's other generated classes are not autoloadable here.
+        $this->app['modules']->find('Blog')->disable();
+
+        // Boot a new application the way withRouting() does: the module route provider registers
+        // with the package, and the application route provider registers when the app boots.
+        // The application route GET blogs/special overlaps the module's GET blogs/{blog}.
+        RouteServiceProvider::loadRoutesUsing(fn () => Route::get('blogs/special', fn () => 'application'));
+        $this->moduleRouteProvider = \Modules\Blog\Providers\RouteServiceProvider::class;
+        $this->refreshApplication();
+
+        $this->assertTrue($this->app['router']->has('blog.show'));
+        $this->withoutMiddleware();
+        $this->get('blogs/special')->assertContent('application');
+    }
+
+    #[RunInSeparateProcess]
+    public function test_the_generated_provider_loads_no_routes_when_routes_are_cached(): void
+    {
+        require_once $this->modulePath.'/Providers/RouteServiceProvider.php';
+        $this->app->instance('routes.cached', true);
+
+        $this->app->register(\Modules\Blog\Providers\RouteServiceProvider::class);
+
+        $this->assertNull($this->app['router']->getRoutes()->getByName('blog.index'));
     }
 
     public function test_it_generates_a_new_service_provider_class()
