@@ -9,6 +9,7 @@ use Nwidart\Modules\Constants\ModuleEvent;
 use Nwidart\Modules\Contracts\ActivatorInterface;
 use Nwidart\Modules\Json;
 use Nwidart\Modules\Laravel\Module;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class LaravelModuleTest extends BaseTestCase
 {
@@ -86,6 +87,42 @@ class LaravelModuleTest extends BaseTestCase
 
         $this->assertSame('5', $module->getPriority());
         $this->assertSame('A bare module', $module->getDescription());
+    }
+
+    public function test_it_is_a_php_module_without_a_route_prefix_by_default()
+    {
+        $this->assertSame('php', $this->module->getLanguage());
+        $this->assertTrue($this->module->isPhp());
+        $this->assertNull($this->module->getRoutePrefix());
+    }
+
+    public function test_it_gets_language_and_route_prefix_from_module_json()
+    {
+        $module = $this->moduleWithJson(['name' => 'Payments', 'language' => 'Rust', 'routes' => ['prefix' => '/billing/payments/']]);
+
+        $this->assertSame('rust', $module->getLanguage());
+        $this->assertFalse($module->isPhp());
+        $this->assertSame('billing/payments', $module->getRoutePrefix());
+    }
+
+    #[DataProvider('unusableLanguageAndRoutes')]
+    public function test_it_ignores_an_unusable_language_and_route_prefix(mixed $language, mixed $routes)
+    {
+        $module = $this->moduleWithJson(['name' => 'Bare', 'language' => $language, 'routes' => $routes]);
+
+        $this->assertSame('php', $module->getLanguage());
+        $this->assertNull($module->getRoutePrefix());
+    }
+
+    public static function unusableLanguageAndRoutes(): array
+    {
+        return [
+            'null' => [null, null],
+            'empty' => ['', ['prefix' => '']],
+            'blank' => [' ', ['prefix' => ' / ']],
+            'another type' => [['rust'], ['prefix' => ['payments']]],
+            'routes as text' => [5, 'payments'],
+        ];
     }
 
     public function test_it_gets_module_path()

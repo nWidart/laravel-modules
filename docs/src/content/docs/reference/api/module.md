@@ -55,8 +55,11 @@ $blog->isEnabled(); // true
 | `getComposerAttr(string $key, mixed $default = null)` | `mixed` | A key of the module `composer.json`. |
 | `getDescription()` | `string` | The `description` field, or an empty string when it is missing. |
 | `getPriority()` | `string` | The `priority` field as a string, or `'0'` when it is missing. |
+| `getLanguage()` | `string` | The `language` field in lower case, or `'php'` when it is missing. |
+| `isPhp()` | `bool` | Whether the module is written in PHP, so the package loads it. |
+| `getRoutePrefix()` | `?string` | The `routes.prefix` field without surrounding slashes, or `null` when it is missing. |
 
-Both methods look up a top-level key. A key with dots is not split.
+`get()` and `getComposerAttr()` look up a top-level key. A key with dots is not split.
 
 ```php
 $blog->get('providers', []);

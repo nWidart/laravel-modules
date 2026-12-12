@@ -144,6 +144,7 @@ class LaravelModulesServiceProvider extends ModulesServiceProvider
         $this->app->resolving(Migrator::class, function (Migrator $migrator) {
             $migration_path = $this->app->make(ConfigRepository::class)->get('modules.paths.generator.migration.path');
             collect(Module::allEnabled())
+                ->filter(fn (\Nwidart\Modules\Module $module) => $module->isPhp())
                 ->each(function (\Nwidart\Modules\Module $module) use ($migration_path, $migrator) {
                     $migrator->path($module->getExtraPath($migration_path));
                 });
@@ -195,6 +196,7 @@ class LaravelModulesServiceProvider extends ModulesServiceProvider
             }
 
             collect(Module::allEnabled())
+                ->filter(fn (\Nwidart\Modules\Module $module) => $module->isPhp())
                 ->each(function (\Nwidart\Modules\Module $module) use ($translator) {
                     $path = $module->getExtraPath($this->app->make(ConfigRepository::class)->get('modules.paths.generator.lang.path'));
                     $translator->addNamespace($module->getLowerName(), $path);

@@ -153,6 +153,16 @@ class SkipBrokenModulesTest extends BaseTestCase
         $this->assertTrue($this->app->bound('broken-modules.cart'));
     }
 
+    public function test_a_module_in_another_language_is_not_broken_by_a_missing_provider_class()
+    {
+        config(['modules.skip_broken_modules' => true]);
+        $this->writeModule('Cart', ['name' => 'Cart', 'language' => 'go', 'providers' => [self::MISSING_PROVIDER]]);
+
+        $this->registerModules();
+
+        $this->assertSame([], $this->app->make(BrokenModules::class)->missingProviders());
+    }
+
     public function test_an_invalid_module_json_is_labelled_by_its_directory_when_a_module_has_its_folder_name()
     {
         config(['modules.skip_broken_modules' => true]);

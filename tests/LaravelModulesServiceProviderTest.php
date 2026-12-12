@@ -120,6 +120,16 @@ class LaravelModulesServiceProviderTest extends BaseTestCase
         $this->assertNotContains($this->moduleMigrationPath('Blog'), $this->freshMigratorPaths());
     }
 
+    #[WithConfig('modules.auto-discover.translations', true, defer: false)]
+    public function test_it_discovers_no_migrations_or_translations_of_a_module_in_another_language()
+    {
+        $this->createModule('Blog');
+        $this->setModuleJson('Blog', ['language' => 'rust']);
+
+        $this->assertNotContains($this->moduleLangPath('Blog'), $this->resolveFreshTranslator()->getLoader()->jsonPaths());
+        $this->assertNotContains($this->moduleMigrationPath('Blog'), $this->freshMigratorPaths());
+    }
+
     #[WithConfig('modules.auto-discover', [], defer: false)]
     public function test_it_uses_discovery_defaults_for_missing_nested_keys()
     {

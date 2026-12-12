@@ -31,7 +31,7 @@ class ModuleManifest
     public ?string $manifestPath;
 
     /**
-     * The enabled modules data, sorted by priority.
+     * The data of the enabled PHP modules, sorted by priority.
      *
      * @var Collection<array-key, non-empty-array<string, mixed>>|null
      */
@@ -155,7 +155,9 @@ class ModuleManifest
     }
 
     /**
-     * Get the data of every enabled module, sorted by priority.
+     * Get the data of every enabled PHP module, sorted by priority.
+     *
+     * A module whose module.json sets another 'language' holds nothing PHP can load, so it is left out.
      *
      * When the module repository scans the same paths, the data is built from the module.json
      * files the repository already read, so each file is found and read once per application.
@@ -244,7 +246,7 @@ class ModuleManifest
     }
 
     /**
-     * Keep the enabled modules and sort them by priority.
+     * Keep the enabled modules written in PHP and sort them by priority.
      *
      * Module names are matched case-insensitively, so of several module.json files with the same
      * name only the last one in scan order is kept: the one FileRepository::scan() exposes.
@@ -260,7 +262,8 @@ class ModuleManifest
         $modules = $modules
             ->keyBy(fn ($module) => strtolower((string) $module['name']))
             ->values()
-            ->filter(fn ($module) => $this->activator->hasStatus($module['name'], true));
+            ->filter(fn ($module) => Module::parseLanguage($module['language'] ?? null) === 'php'
+                && $this->activator->hasStatus($module['name'], true));
 
         if ($skipBroken) {
             $modules = $modules->reject(fn ($module) => $this->hasMissingProvider($module));

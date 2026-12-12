@@ -113,6 +113,30 @@ class ModuleManifestTest extends BaseTestCase
         ], $manifest->getModulesData()->values()->all());
     }
 
+    public function test_it_loads_nothing_from_a_module_in_another_language()
+    {
+        $php = ['providers' => ['BlogProvider'], 'aliases' => ['Blog' => 'BlogAlias'], 'files' => []];
+        $location = $this->makeLocation([
+            'Blog' => ['name' => 'Blog', 'language' => 'PHP', ...$php],
+            'Payments' => ['name' => 'Payments', 'language' => 'rust', 'providers' => ['PaymentsProvider'], 'aliases' => ['Payments' => 'PaymentsAlias'], 'files' => ['missing.php']],
+        ]);
+        $repository = $this->bindRepository($location);
+        $this->activator->setActiveByName('Blog', true);
+        $this->activator->setActiveByName('Payments', true);
+
+        $manifests = ['from the repository' => $this->makeManifest(new Filesystem, $repository->getScanPaths())];
+        $this->assertSame(['blog', 'payments'], array_keys($repository->allEnabled()));
+
+        $this->bindRepository(__DIR__.'/stubs/valid');
+        $manifests['from its own paths'] = $this->makeManifest(new Filesystem, [$location.'/*']);
+
+        foreach ($manifests as $source => $manifest) {
+            $this->assertSame(['BlogProvider'], $manifest->getProviders(), $source);
+            $this->assertSame(['Blog' => 'BlogAlias'], $manifest->getAliases(), $source);
+            $manifest->registerFiles();
+        }
+    }
+
     public function test_it_boots_only_the_module_the_repository_exposes_when_two_share_a_name_in_another_case()
     {
         $first = $this->makeLocation(['Blog' => ['name' => 'Blog', 'providers' => ['FirstBlogProvider'], 'files' => ['first.php']]]);

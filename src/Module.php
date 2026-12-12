@@ -152,6 +152,43 @@ abstract class Module
     }
 
     /**
+     * Get the language the module is written in, in lower case, or 'php' when module.json has none.
+     */
+    public function getLanguage(): string
+    {
+        return self::parseLanguage($this->get('language'));
+    }
+
+    /**
+     * Determine whether the module is written in PHP, so the package loads it.
+     */
+    public function isPhp(): bool
+    {
+        return $this->getLanguage() === 'php';
+    }
+
+    /**
+     * Read the 'language' value of a module.json file.
+     *
+     * @internal
+     */
+    public static function parseLanguage(mixed $language): string
+    {
+        return is_string($language) && trim($language) !== '' ? strtolower(trim($language)) : 'php';
+    }
+
+    /**
+     * Get the URL prefix the module owns, without surrounding slashes, or null when module.json has none.
+     */
+    public function getRoutePrefix(): ?string
+    {
+        $routes = $this->get('routes');
+        $prefix = is_array($routes) ? ($routes['prefix'] ?? null) : null;
+
+        return is_string($prefix) && trim($prefix, '/ ') !== '' ? trim($prefix, '/ ') : null;
+    }
+
+    /**
      * Get path.
      */
     public function getPath(): string
