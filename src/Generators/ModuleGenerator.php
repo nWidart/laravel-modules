@@ -46,6 +46,7 @@ class ModuleGenerator extends Generator
         'component-class',
         'emails',
         'event',
+        'event-provider',
         'enums',
         'exceptions',
         'health',
@@ -668,7 +669,7 @@ class ModuleGenerator extends Generator
             $this->clearModuleJsonProviders();
         }
 
-        if (GenerateConfigReader::read('event-provider')->generatesWith($providerGenerator->generate())) {
+        if ($providerGenerator->generate() && GenerateConfigReader::read('event-provider')->generatesWith(true)) {
             $this->console->call('module:make-event-provider', [
                 'module' => $this->getName(),
             ]);
