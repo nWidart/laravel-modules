@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: adds-api-endpoint-to-blog
+tags: [using]
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A controller in Modules/Blog lists published posts with pagination, a route in the Blog
+  module's routes/api.php serves it without authentication, nothing is added under app/, and
+  a feature test inside Modules/Blog/tests covers it and passes.

@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: breaks-dependency-cycle
+tags: [architecting]
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  One direction of use between Catalog and Inventory is removed, for example Inventory checks
+  that a product exists through an interface it owns, which Catalog implements and binds, or
+  Catalog stops calling Inventory's service directly. Both modules' tests pass with the same
+  assertions, and mortise check reports no circular use and no other problem.

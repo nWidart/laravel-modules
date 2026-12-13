@@ -19,3 +19,4 @@
 /art                export-ignore
 /docs               export-ignore
 /benchmarks         export-ignore
+/plugins            export-ignore
