@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: module-listeners-not-firing
+tags: [using]
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The application discovers listeners in every module: a discovery path such as
+  Modules/*/app/Listeners in withEvents(discover: [...]) in bootstrap/app.php, keeping
+  app/Listeners. The agent confirms with php artisan event:list that OrderPlaced has the
+  listener once. It does not rely on $shouldDiscoverEvents in a module provider, which has
+  no effect.

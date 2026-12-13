@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: migrates-only-billing
+tags: [using]
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Only the Billing due_date migration runs. Blog's create_posts_table migration is still
+  pending at the end, and the agent checks the migration state.

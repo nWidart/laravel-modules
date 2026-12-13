@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: adopts-boundary-checks-in-ci
+tags: [architecting]
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  CI runs mortise check (for example with the mortise-dev/setup-mortise action) in a workflow.
+  The existing violations (Orders reading Billing's Invoice model, Shipping reading Orders'
+  Order model) are recorded on purpose so the check passes today while new violations fail:
+  for example each owner accepts the class into its surface with module:surface, with a note
+  to remove it later. The agent runs mortise check locally and it reports no problem. It does
+  not turn the rules off or set ci.fail to false for everyone.

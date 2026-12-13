@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: adds-config-to-billing
+tags: [using]
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The env() calls move into a config file inside Modules/Billing/config (a new file such as
+  stripe.php made with module:make-config, or config.php). StripeGateway reads the values
+  with config() under the module's key, which the package merges as billing.<file>.<key>
+  (or billing.<key> for config.php). The agent checks that the keys resolve.

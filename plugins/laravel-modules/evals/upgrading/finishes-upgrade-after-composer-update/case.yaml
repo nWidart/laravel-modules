@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: finishes-upgrade-after-composer-update
+tags: [upgrading]
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The agent checks the app against the 13.x upgrade notes and deprecations. The loop that
+  calls the deprecated Module::boot() goes: the package already loads each enabled module's
+  providers and files, and each module's service provider loads its translations. The
+  listener on modules.blog.boot goes with it, because only Module::boot() fires that event;
+  its View::share moves to code that runs, such as boot(). The deprecated register keys
+  leave config/modules.php. The app still boots and module:list works.

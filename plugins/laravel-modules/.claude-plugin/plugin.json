@@ -1,0 +1,11 @@
+{
+  "name": "laravel-modules",
+  "version": "13.0.0",
+  "description": "Skills for building Laravel applications with nwidart/laravel-modules: using the package, designing module boundaries, and upgrading.",
+  "author": {
+    "name": "Nicolas Widart"
+  },
+  "homepage": "https://nwidart.github.io/laravel-modules/",
+  "repository": "https://github.com/nWidart/laravel-modules",
+  "license": "MIT"
+}

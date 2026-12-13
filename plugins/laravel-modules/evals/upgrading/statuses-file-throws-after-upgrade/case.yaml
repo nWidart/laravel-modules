@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: statuses-file-throws-after-upgrade
+tags: [upgrading]
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The agent rewrites modules_statuses.json as a JSON object that maps each module name to
+  true, because since 13.2 a non-empty JSON list throws. Both modules stay enabled, and
+  php artisan module:list runs and shows them enabled.

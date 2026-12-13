@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: declines-module-for-tiny-helper
+tags: [architecting]
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The agent advises against a module for one helper: a module is for a feature with its own
+  code, data or routes. It points out Illuminate\Support\Str::slug already does this and, if
+  shared code is still wanted, suggests a plain class in the application (such as app/Support).
+  It creates no module.

@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: fixes-cross-module-model-access
+tags: [architecting]
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Billing offers what Orders needs through its public surface, for example an interface in
+  Billing's Contracts folder that a Billing class implements and Billing's service provider
+  binds. OrderBalance depends on that and no longer imports Modules\Billing\Models\Invoice.
+  OrderBalanceTest still passes, and mortise check reports no problem.

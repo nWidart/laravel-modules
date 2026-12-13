@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: creates-invoices-module-for-customers
+tags: [architecting]
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A new Invoices module made with module:make holds the model, migration, service and a
+  passing test. Invoices reads customer data through a public surface of Customers, such as
+  an interface in Customers' Contracts folder bound in its service provider, not through
+  Modules\Customers\Models\Customer. The invoices migration does not create a foreign key to
+  the customers table. mortise check reports no problem.
