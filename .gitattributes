@@ -20,3 +20,4 @@
 /docs               export-ignore
 /benchmarks         export-ignore
 /plugins            export-ignore
+/.claude-plugin     export-ignore

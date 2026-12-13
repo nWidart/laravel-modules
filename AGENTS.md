@@ -97,6 +97,11 @@ Stubs live in `src/Commands/stubs/` and users can publish them to `stubs/nwidart
 - Snapshots live in `__snapshots__/` next to each test. Update them with `composer update-snapshots` only when the output change is intended, and review the diff.
 - `tests/stubs/valid/` holds fixture modules. `Modules\Recipe\` is autoloaded from `tests/stubs/valid/Recipe`.
 
-## Laravel Boost assets
+## Agent skills plugin
 
-`resources/boost/` contains the guideline (`guidelines/core.blade.php`) and skill (`skills/laravel-modules-development/SKILL.blade.php`) that `laravel/boost` ships to end users of this package. These files are user-facing docs, not instructions for working in this repo.
+`.claude-plugin/marketplace.json` makes the repository a Claude Code marketplace. Its one plugin, `plugins/laravel-modules`, ships three skills to end users of this package: `using-laravel-modules`, `architecting-laravel-modules` and `upgrading-laravel-modules`. They are user-facing docs, not instructions for working in this repo.
+
+- Keep each skill's frontmatter to the Agent Skills spec fields (`name`, `description`, `license`, `compatibility`, `metadata`), and each `SKILL.md` under 500 lines. Details go in `references/`, linked directly from `SKILL.md`.
+- A change to a command, option or default that a skill names updates the skill in the same PR, like the docs.
+- `plugins/laravel-modules/evals/` holds the eval suite (see its `README.md`). Run the cases that a skill change touches, on Haiku, Sonnet and Opus, before merging it. Each run is billed, so CI does not run them.
+- Check the manifests with `claude plugin validate .` (marketplace) and `claude plugin validate plugins/laravel-modules`.

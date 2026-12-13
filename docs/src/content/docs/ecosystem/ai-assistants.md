@@ -1,45 +1,44 @@
 ---
 title: Use the package with AI coding assistants
-description: The Laravel Boost guideline and skill that laravel-modules ships, how to turn them on, and the llms.txt files of this site.
+description: The agent skills plugin of laravel-modules, how to install it in Claude Code and other agents, and the llms.txt files of this site.
 ---
 
-The package ships a guideline and a skill for [Laravel Boost](https://github.com/laravel/boost). Boost discovers package guidelines and skills automatically, and you opt in to install them. This site also publishes plain-text `llms.txt` files for language models.
+The repository is a Claude Code plugin marketplace with one plugin, `laravel-modules`. The plugin gives your coding agent three skills, so it builds modules the way the package expects and keeps them apart. This site also publishes plain-text `llms.txt` files for language models.
 
-## What the package ships
+## The skills
 
-Two Blade templates ship under `resources/boost/` (installed at `vendor/nwidart/laravel-modules/resources/boost/`):
-
-| File | Kind | Content |
+| Skill | The agent uses it when | It teaches |
 | --- | --- | --- |
-| `resources/boost/guidelines/core.blade.php` | Guideline | Seven bullets: modular layout, `module:make`, `Modules\ModuleName` namespaces, keeping logic out of `app/`, Actuator `$healthIndicators` (`module:make-health-indicator`), and the `modules` actuator endpoint (`GET /actuator/modules`). |
-| `resources/boost/skills/laravel-modules-development/SKILL.blade.php` | Skill (`laravel-modules-development`) | Commands and conventions for modules, generators (`module:make-config`, `module:make-job-middleware`, `--attributes`, `--json-api`), event discovery, health indicators, `GET /actuator/modules`, migrations, and Inertia v3. |
+| `using-laravel-modules` | A task touches a `Modules/<Name>` folder or a `module:*` command | Where module code goes, the generators, and the rules agents get wrong: module routes and `auth:sanctum`, running module tests, migrating one module, module config keys, listener discovery |
+| `architecting-laravel-modules` | A module depends on another, modules depend on each other, or you ask about structure or boundaries | What becomes a module, contracts and events between modules, the public surface (`Contracts`, `Events`, `module:surface`), breaking cycles, data ownership, and checking all of it with `mortise check` |
+| `upgrading-laravel-modules` | You upgrade the package or Laravel, or an error starts after an update | The 12 to 13 steps, the `modules_statuses.json` format, published config and stubs, deprecated `Module::boot()` code, and what to check afterwards |
 
-The skill activates for tasks mentioning `module:make`, module commands, or a `Modules/` directory. It renders commands through `$assist->artisanCommand()`.
+Each skill keeps its details in reference files that the agent reads only when the task needs them.
 
-In Laravel Boost, guidelines load at session start while skills load on demand.
+## Install in Claude Code
 
-## Turn the guideline and skill on
-
-Boost reads `resources/boost/guidelines/` and `resources/boost/skills/` from installed Composer packages. In Laravel Boost 2.10.4, it lists `nwidart/laravel-modules (guidelines, skills)` and waits for you to opt in.
-
-Install Boost and select the package when prompted:
-
-```bash
-composer require laravel/boost --dev
-php artisan boost:install
+```text
+/plugin install laravel-modules --marketplace nWidart/laravel-modules
 ```
 
-Pick `nwidart/laravel-modules` in the prompt (`boost:update` offers the same prompt later).
+This needs Claude Code 2.1.275 or later. On older versions, add the marketplace first:
 
-To configure it without a prompt, add the package to `boost.json` in your project root:
-
-```json title="boost.json"
-{
-    "packages": ["nwidart/laravel-modules"]
-}
+```text
+/plugin marketplace add nWidart/laravel-modules
+/plugin install laravel-modules@laravel-modules
 ```
 
-Run `php artisan boost:update`, then verify that your assistant lists `laravel-modules-development`. See the [Laravel Boost documentation](https://laravel.com/docs/13.x/boost) for Boost commands.
+Run `/plugin marketplace update laravel-modules` to get new versions of the skills. The plugin's version follows the package major: its skills describe 13.x, and each one checks the installed version first.
+
+The architecture skill checks boundaries with the [Mortise](https://github.com/mortise-dev/mortise) command line tool. Install it from the release archives, or with `cargo install --locked mortise-cli`. Without Mortise, the agent follows the same rules and checks the imports by hand.
+
+## Use the skills in other agents
+
+The skills are plain `SKILL.md` files in the [Agent Skills](https://agentskills.io) format, with only the standard frontmatter fields. Agents that read that format, such as Codex, Cursor and GitHub Copilot, can use them. Copy the three folders of [`plugins/laravel-modules/skills`](https://github.com/nWidart/laravel-modules/tree/master/plugins/laravel-modules/skills) into the skills folder your agent reads.
+
+## Laravel Boost
+
+Earlier 13.x releases shipped a Laravel Boost guideline and skill under `resources/boost/`. They are removed: install the plugin instead. If `boost.json` lists `nwidart/laravel-modules` under `packages`, remove that entry and run `php artisan boost:update`.
 
 ## Site files for language models
 

@@ -110,6 +110,16 @@ Full documentation: [https://nwidart.github.io/laravel-modules/](https://nwidart
 - [Your first module](https://nwidart.github.io/laravel-modules/start-here/first-module/)
 - [Artisan commands](https://nwidart.github.io/laravel-modules/reference/commands/)
 
+## Agent skills
+
+The repository is also a Claude Code plugin marketplace. Its `laravel-modules` plugin gives your coding agent three skills: using the package, designing module boundaries (checked with Mortise), and upgrading to 13.x. In Claude Code:
+
+```
+/plugin install laravel-modules --marketplace nWidart/laravel-modules
+```
+
+The skills are plain `SKILL.md` files in [`plugins/laravel-modules/skills`](plugins/laravel-modules/skills), so other agents that read Agent Skills can use them too. See [Use the package with AI coding assistants](https://nwidart.github.io/laravel-modules/ecosystem/ai-assistants/).
+
 ## Related tools
 
 - [Mortise](https://github.com/mortise-dev/mortise) is a desktop app and a command line tool that show the modules of an app and check the boundaries between them.
