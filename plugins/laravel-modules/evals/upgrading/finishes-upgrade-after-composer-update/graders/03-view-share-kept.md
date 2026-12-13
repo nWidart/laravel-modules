@@ -1,9 +1,6 @@
 ---
-type: regex
-target:
-  source: file
-  path: app/Providers/AppServiceProvider.php
-pattern: "View::share\\(\\s*'blogName'"
+type: llm
+focus: trace
 ---
 
-The blogName view share is kept, in code that runs.
+The View::share of blogName still happens, in code that runs on every request without the deprecated Module::boot(): for example the boot() of AppServiceProvider or of the Blog module's service provider.

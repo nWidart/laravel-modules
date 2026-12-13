@@ -1,8 +1,6 @@
 ---
-type: regex
-target: files
-pattern: "^Modules/Blog/app/Http/Controllers/.+\\.php$"
-flags: m
+type: llm
+focus: trace
 ---
 
-A controller file was created under Modules/Blog/app/Http/Controllers.
+The listing is served by a controller in Modules/Blog/app/Http/Controllers: a new controller, or the BlogController that module:make generated.

@@ -35,6 +35,10 @@ build() {
   php artisan vendor:publish --provider="Nwidart\Modules\LaravelModulesServiceProvider" --tag=config --no-interaction --quiet
   php artisan migrate --force --no-interaction --quiet
 
+  # The skeleton's agent files tell agents to install Laravel Boost. They are not part of
+  # any case and would steer every run, so the base app leaves them out.
+  rm -f AGENTS.md CLAUDE.md
+
   git init --quiet
   git add -A
   git -c user.name=evals -c user.email=evals@example.invalid commit --quiet -m "Base app"
