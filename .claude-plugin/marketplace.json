@@ -1,0 +1,17 @@
+{
+  "name": "laravel-modules",
+  "owner": {
+    "name": "Nicolas Widart"
+  },
+  "metadata": {
+    "description": "Agent skills for Laravel apps built with nwidart/laravel-modules."
+  },
+  "plugins": [
+    {
+      "name": "laravel-modules",
+      "source": "./plugins/laravel-modules",
+      "description": "Skills for using nwidart/laravel-modules, designing module boundaries checked with Mortise, and upgrading to 13.x.",
+      "category": "development"
+    }
+  ]
+}
