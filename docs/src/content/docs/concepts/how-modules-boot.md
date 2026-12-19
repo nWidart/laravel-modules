@@ -47,7 +47,7 @@ Finally, it registers `ConsoleServiceProvider` and hooks migration and translati
 
 `registerModules()` asks `ModuleManifest` for the data of enabled modules. The manifest:
 
-1. Finds every `module.json` in the scan paths. By default, that is `modules.paths.modules`, plus `modules.scan.paths` when `modules.scan.enabled` is `true`. The package appends `/*` to any path that does not end with it and reads `<path>/module.json`. The default `vendor/*/*` entry therefore finds `vendor/acme/blog/module.json`. See [Load modules from extra locations](/laravel-modules/guides/modules/scan-extra-locations/).
+1. Loads the optional [metadata cache](#what-is-cached) or finds every `module.json` in the scan paths. By default, that is `modules.paths.modules`, plus `modules.scan.paths` when `modules.scan.enabled` is `true`. The package appends `/*` to any path that does not end with it and reads `<path>/module.json`. The default `vendor/*/*` entry therefore finds `vendor/acme/blog/module.json`. See [Load modules from extra locations](/laravel-modules/guides/modules/scan-extra-locations/).
 2. Keeps modules that the activator marks enabled.
 3. Sorts them in ascending order by `priority` in `module.json` (a missing priority counts as `0`). Lower numbers register first. Equal priorities keep scan order: configured scan paths first, then alphabetical folder order within each path.
 
@@ -146,14 +146,15 @@ The older `Module::boot()` and `Module::register()` methods handled this work th
 
 ## What is cached
 
-The package maintains two separate caches:
+The package maintains these caches:
 
 | Cache | Where | Lifetime | Holds |
 | --- | --- | --- | --- |
 | Providers manifest | `bootstrap/cache/modules.php` | On disk until the provider list changes | Enabled module providers stored by Laravel's `ProviderRepository`. |
 | Scan | Memory, in repository and manifest instances | One PHP process | Decoded `module.json` files and the `Module` objects built from them. |
+| Optional metadata | `bootstrap/cache/module-metadata.cache` beside the providers manifest | Until rebuilt or cleared | Ordered paths and decoded metadata for all modules, including disabled modules. |
 
-The package writes no other cache file and has no `module:cache` command. Writing the scan to disk saved about 2 ms at 200 modules while adding stale-cache risk. Earlier versions skipped the in-memory scan cache in tests, so each `module_path()` call re-read every `module.json`. Caching the scan in 13.3.0 cut a 200-module test from 3.3 s to 249 ms.
+Run [`module:cache`](/laravel-modules/reference/commands/module-management/#modulecache) during deployment to skip filesystem discovery on web requests. The activator, priority sort, aliases and provider checks still run on each boot. Invalid JSON skipped during the build is recorded again at boot and throws if you turn off `skip_broken_modules`. Rebuild after repairing the file.
 
 Laravel's route cache is separate from the package. With cached routes, a disabled module keeps its routes and a new module has none until `php artisan optimize` runs again. See [Deploy an application that uses modules](/laravel-modules/guides/production/deploy/).
 
@@ -161,13 +162,13 @@ Both the repository and the manifest are container singletons. The manifest reus
 
 ### Why `Module::resetModules()` exists
 
-The scan cache lives per repository instance for the lifetime of one PHP process. A new web request or `php artisan` invocation always starts fresh. Long-lived processes, such as queue workers or tests, keep their scan and go stale if module folders change underneath them. Call `Module::resetModules()` to clear the cache so the next call rescans disk.
+The scan cache lives per repository instance for the lifetime of one PHP process. A new web request can populate it from the optional metadata cache. Artisan always scans disk. Long-lived processes, such as queue workers or tests, keep their scan and go stale if module folders change underneath them. Call `Module::resetModules()` to clear the cache so the next call rescans disk.
 
-The package calls `resetModules()` automatically after `module:make`, `module:delete`, `module:install`, and `addLocation()`. Code that adds or removes module folders directly — such as a test copying a fixture module — must call it manually. Until then, `all()` and `count()` return the previous list. A lookup by name that misses rescans once if the configured scan paths changed.
+The package forgets its in-memory scan after `module:make`, `module:delete`, `module:install`, and `addLocation()`. Code that adds or removes module folders directly — such as a test copying a fixture module — must call it manually. Until then, `all()` and `count()` return the previous list. A lookup by name that misses rescans once if the configured scan paths changed.
 
 ## What a disabled module costs
 
-The scan reads every `module.json`, including disabled modules. A disabled module costs one file read and one activator lookup. Its providers never load, so it adds no provider registration, routes, views, or migration paths.
+Without the optional cache, the scan reads every `module.json`, including disabled modules. A disabled module costs one file read and one activator lookup. Its providers never load, so it adds no provider registration, routes, views, or migration paths.
 
 Provider registration accounts for most module boot overhead. With 200 generated modules (`php artisan optimize`, Xdebug off, OPcache on), a web request took about 77 ms versus 32 ms with no modules. Most of that gap came from Laravel booting three providers per module. Absolute timings vary by machine, but disabling unused modules removes their providers from every request.
 

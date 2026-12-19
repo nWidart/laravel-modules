@@ -69,7 +69,7 @@ Enabling and disabling fire the module events. See [Events](/laravel-modules/ref
 | --- | --- | --- |
 | `getPath()` | `string` | The folder that holds the modules: the `$path` given to the constructor, else `modules.paths.modules`, else `base_path('Modules')`. |
 | `getPaths()` | `array<int, string>` | The extra module folders added with `addLocation()`. Not in the interface. |
-| `addLocation(string $path)` | `static` | Adds a module folder and calls `resetModules()`. Not in the interface. |
+| `addLocation(string $path)` | `static` | Adds a module folder and forgets the in-memory scan. Not in the interface. |
 | `getScanPaths()` | `array<int, string>` | Every scanned folder, each ending in `/*`: extra locations, `getPath()`, and `modules.scan.paths` (when `modules.scan.enabled` is `true`). |
 | `getModulePath(string $moduleName)` | `string` | The module folder, with a trailing `/`. For a missing module, returns `<getPath()>/<StudlyName>/`. Never throws. |
 | `assetPath(string $module)` | `string` | `modules.paths.assets`, `/`, and the module name as given. |
@@ -112,6 +112,8 @@ Module::asset('blog:css/app.css'); // //example.test/modules/blog/css/app.css
 ### Scan cache
 
 `scan()` and `ModuleManifest` keep their results per instance, not in static properties. Both are container singletons, so an application reads each `module.json` once. A new test application starts with an empty cache.
+
+With [`module:cache`](/laravel-modules/reference/commands/module-management/#modulecache), web requests can load that scan from disk. `resetModules()` bypasses the snapshot for the rest of this repository instance. It leaves the file in place for other requests. After external changes, rebuild or clear it too.
 
 | Operation | Effect on the cache |
 | --- | --- |

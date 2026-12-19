@@ -15,6 +15,7 @@ use Nwidart\Modules\Exceptions\ModuleNotFoundException;
 use Nwidart\Modules\FileRepository;
 use Nwidart\Modules\Support\Config\GenerateConfigReader;
 use Nwidart\Modules\Support\GeneratorRun;
+use Nwidart\Modules\Support\ModuleMetadataCache;
 use Nwidart\Modules\Support\ReplacementKeyCommand;
 use Nwidart\Modules\Support\Stub;
 use Nwidart\Modules\Traits\PathNamespace;
@@ -434,6 +435,7 @@ class ModuleGenerator extends Generator
         }
 
         if (! $dryRun) {
+            ModuleMetadataCache::invalidate();
             Event::dispatch(sprintf('modules.%s.%s', strtolower($name), ModuleEvent::CREATING));
         }
 

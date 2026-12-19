@@ -22,6 +22,7 @@ use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\Exceptions\InvalidActivatorClass;
 use Nwidart\Modules\Facades\Module;
 use Nwidart\Modules\Support\ListenerClassNameGuesser;
+use Nwidart\Modules\Support\ModuleMetadataCache;
 use Nwidart\Modules\Support\Stub;
 
 class LaravelModulesServiceProvider extends ModulesServiceProvider
@@ -122,6 +123,10 @@ class LaravelModulesServiceProvider extends ModulesServiceProvider
         });
         $this->app->alias(RepositoryInterface::class, 'modules');
         $this->registerBrokenModules();
+        $this->app->singleton(ModuleMetadataCache::class, fn () => new ModuleMetadataCache(
+            dirname($this->getCachedModulePath()).DIRECTORY_SEPARATOR.'module-metadata.cache',
+            ! $this->app->runningInConsole(),
+        ));
 
         $this->app->singleton(
             ModuleManifest::class,

@@ -7,7 +7,7 @@ This page lists the commands that manage existing modules. `module:make` and the
 
 ## Shared behaviour
 
-`BaseCommand` runs one action per selected module (see [Contracts and base classes](/laravel-modules/reference/api/contracts/#basecommand)). Eight commands here extend it: `module:enable`, `module:disable`, `module:delete`, `module:use`, `module:update`, `module:dump`, `module:lang`, and `module:list-commands`. The other six (`module:list`, `module:unuse`, `module:install`, `module:surface`, `module:prune`, and `module:model-show`) define their own arguments.
+`BaseCommand` runs one action per selected module (see [Contracts and base classes](/laravel-modules/reference/api/contracts/#basecommand)). Eight commands here extend it: `module:enable`, `module:disable`, `module:delete`, `module:use`, `module:update`, `module:dump`, `module:lang`, and `module:list-commands`. The other seven (`module:cache`, `module:list`, `module:unuse`, `module:install`, `module:surface`, `module:prune`, and `module:model-show`) define their own arguments.
 
 ### Arguments and options of `BaseCommand` commands
 
@@ -32,6 +32,19 @@ An action that fails does not stop the remaining modules. The command exits with
 ### Confirmation
 
 `module:delete` is the only confirmable command on this page: it has a `--force` option and asks for confirmation. See [ConfirmableCommand](/laravel-modules/reference/api/contracts/#confirmablecommand).
+
+## module:cache
+
+```bash
+php artisan module:cache
+php artisan module:cache --clear
+```
+
+Builds an optional snapshot for web requests using the file repository. The command scans disk from scratch, writes a temporary file beside the providers manifest, then replaces `module-metadata.cache` atomically. A failed build leaves the previous file in place. `--clear` removes it and succeeds if it is already absent. Neither `optimize` nor `optimize:clear` manages this file.
+
+A missing, unreadable, corrupt or incompatible snapshot falls back to normal discovery. The ordered scan paths must match exactly. Artisan bypasses the snapshot so you can rebuild after removing a provider. If broken source files prevent Artisan from booting, fix them first or remove the cache file manually.
+
+See [deployment instructions](/laravel-modules/guides/production/deploy/#optional-module-metadata-cache) for when to rebuild.
 
 ## module:list
 

@@ -10,6 +10,7 @@ use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\FileRepository;
 use Nwidart\Modules\Module;
 use Nwidart\Modules\Support\JsonObjectEditor;
+use Nwidart\Modules\Support\ModuleMetadataCache;
 use Nwidart\Modules\Traits\WritesJsonOutput;
 use RuntimeException;
 use stdClass;
@@ -493,6 +494,7 @@ class SurfaceCommand extends Command
     {
         // Write in place, like the package's other module.json writes: the file keeps its owner,
         // group, mode and ACLs, and a symlinked module.json stays a symlink.
+        ModuleMetadataCache::invalidate();
         if ($files->put($path, $json, true) === false) {
             throw new RuntimeException('the file could not be written.');
         }

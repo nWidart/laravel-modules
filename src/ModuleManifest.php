@@ -77,10 +77,11 @@ class ModuleManifest
     public function getProviders(): array
     {
         if (! empty($this->manifest)) {
-            return $this->manifest;
+            // A repository reset can replace the source and invalidate the provider list.
+            $this->getModulesData();
         }
 
-        return $this->manifest = $this->build();
+        return $this->manifest ?: ($this->manifest = $this->build());
     }
 
     /**
@@ -195,6 +196,7 @@ class ModuleManifest
         $files = $repository->getModuleJsonFiles();
 
         if ($this->manifestData === null || $this->manifestSource !== $files) {
+            $this->manifest = [];
             $this->manifestSource = $files;
             $this->manifestData = $this->buildModulesData(
                 collect($files)->map(fn (array $file) => [

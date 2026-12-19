@@ -7,6 +7,7 @@ use Illuminate\Support\Str;
 use InvalidArgumentException;
 use LogicException;
 use Nwidart\Modules\Contracts\RepositoryInterface;
+use Nwidart\Modules\Support\ModuleMetadataCache;
 use Symfony\Component\Process\Process;
 
 class Installer
@@ -125,6 +126,7 @@ class Installer
 
         $console = $this->console;
 
+        ModuleMetadataCache::invalidate();
         $process->run($console === null ? null : function ($type, $line) use ($console) {
             $console->line($line);
         });

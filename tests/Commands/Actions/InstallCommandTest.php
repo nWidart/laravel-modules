@@ -8,6 +8,7 @@ use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Facades\Artisan;
 use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\Laravel\LaravelFileRepository;
+use Nwidart\Modules\Support\ModuleMetadataCache;
 use Nwidart\Modules\Tests\BaseTestCase;
 use Nwidart\Modules\Tests\Process\Concerns\CreatesLocalGitRepository;
 use Symfony\Component\Process\Process;
@@ -349,6 +350,10 @@ class InstallCommandTest extends BaseTestCase
 
     public function test_no_update_skips_the_module_lookup()
     {
+        $cache = $this->tmpDir.'/metadata.cache';
+        $this->app->instance(ModuleMetadataCache::class, new ModuleMetadataCache($cache, false));
+        $this->assertSame(0, $this->artisan('module:cache'));
+        $this->assertFileExists($cache);
         $destination = $this->tmpDir.DIRECTORY_SEPARATOR.'elsewhere'.DIRECTORY_SEPARATOR.'Blog';
 
         $code = $this->artisan('module:install', [
@@ -360,6 +365,7 @@ class InstallCommandTest extends BaseTestCase
         ]);
 
         $this->assertSame(0, $code);
+        $this->assertFileDoesNotExist($cache);
         $this->assertSame([], $this->updateCommand->updated);
     }
 
