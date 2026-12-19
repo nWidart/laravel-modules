@@ -32,6 +32,7 @@ class ConsoleServiceProvider extends ServiceProvider
     {
         return collect([
             // Actions Commands
+            Commands\Actions\CacheMetadataCommand::class,
             Commands\Actions\CheckLangCommand::class,
             Commands\Actions\DisableCommand::class,
             Commands\Actions\DumpCommand::class,

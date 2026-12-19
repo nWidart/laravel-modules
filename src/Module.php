@@ -11,6 +11,7 @@ use Illuminate\Support\Traits\Macroable;
 use Laravel\Lumen\Application;
 use Nwidart\Modules\Constants\ModuleEvent;
 use Nwidart\Modules\Contracts\ActivatorInterface;
+use Nwidart\Modules\Support\ModuleMetadataCache;
 
 abstract class Module
 {
@@ -387,6 +388,7 @@ abstract class Module
 
         $this->activator->delete($this);
 
+        ModuleMetadataCache::invalidate();
         $result = $this->json()->getFilesystem()->deleteDirectory($this->getPath());
 
         $this->fireEvent(ModuleEvent::DELETED);

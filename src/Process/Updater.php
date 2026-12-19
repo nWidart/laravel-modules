@@ -3,6 +3,7 @@
 namespace Nwidart\Modules\Process;
 
 use Nwidart\Modules\Module;
+use Nwidart\Modules\Support\ModuleMetadataCache;
 use RuntimeException;
 use stdClass;
 
@@ -19,6 +20,7 @@ class Updater extends Runner
 
         chdir(base_path());
 
+        ModuleMetadataCache::invalidate();
         $this->installRequires($module);
         $this->installDevRequires($module);
         $this->copyScriptsToMainComposerJson($module);

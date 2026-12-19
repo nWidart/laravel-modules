@@ -19,6 +19,8 @@ use Nwidart\Modules\Process\Installer;
 use Nwidart\Modules\Process\Updater;
 use Nwidart\Modules\Support\BrokenModules;
 use Nwidart\Modules\Support\GeneratorRun;
+use Nwidart\Modules\Support\ModuleMetadataCache;
+use RuntimeException;
 use Symfony\Component\Process\Process;
 
 abstract class FileRepository implements Countable, RepositoryInterface
@@ -83,6 +85,8 @@ abstract class FileRepository implements Countable, RepositoryInterface
      */
     private ?array $moduleJsonFiles = null;
 
+    private bool $forceFreshScan = false;
+
     /**
      * The modules built from the module.json files, keyed by lower case name.
      *
@@ -111,7 +115,7 @@ abstract class FileRepository implements Countable, RepositoryInterface
     {
         $this->paths[] = $path;
 
-        $this->resetModules();
+        $this->forgetScan();
 
         return $this;
     }
@@ -203,23 +207,30 @@ abstract class FileRepository implements Countable, RepositoryInterface
 
         $this->modules = null;
 
+        $cached = null;
+        if (! $this->forceFreshScan && $this->app->bound(ModuleMetadataCache::class)) {
+            $cached = $this->app->make(ModuleMetadataCache::class)->read($paths);
+        }
+
         $files = [];
         $jsons = [];
+        foreach ($cached ?? $this->discoverMetadata($paths) as $entry) {
+            $manifest = $entry['path'];
+            $attributes = $entry['attributes'];
 
-        foreach ($paths as $path) {
-            $manifests = (array) $this->getFiles()->glob("{$path}/module.json");
-
-            foreach ($manifests as $manifest) {
-                // Overlapping scan paths can list the same file twice: read it once.
-                if (! array_key_exists($manifest, $jsons)) {
-                    $jsons[$manifest] = $this->readModuleJson($manifest);
+            if (is_string($attributes)) {
+                $exception = new InvalidJsonException($attributes);
+                if (! $this->config('skip_broken_modules', false)) {
+                    throw $exception;
                 }
 
-                // A broken module.json is skipped when 'skip_broken_modules' is true.
-                if ($jsons[$manifest] !== null) {
-                    $files[] = ['path' => $manifest, 'json' => $jsons[$manifest]];
-                }
+                $this->app->make(BrokenModules::class)->recordInvalidJson($manifest, $exception);
+
+                continue;
             }
+
+            $jsons[$manifest] ??= new Json($manifest, $this->getFiles(), $attributes);
+            $files[] = ['path' => $manifest, 'json' => $jsons[$manifest]];
         }
 
         $this->scannedPaths = $paths;
@@ -228,25 +239,50 @@ abstract class FileRepository implements Countable, RepositoryInterface
     }
 
     /**
-     * Decode a module.json file.
+     * Always rebuild from disk, even if this repository has already scanned.
      *
-     * When 'skip_broken_modules' is true, a file that is not valid JSON is recorded in the
-     * BrokenModules store and null is returned. Otherwise the exception is thrown.
-     *
-     * @throws InvalidJsonException
+     * @internal
      */
-    private function readModuleJson(string $manifest): ?Json
+    public function cacheMetadata(ModuleMetadataCache $cache): void
     {
-        try {
-            return Json::make($manifest, $this->getFiles());
-        } catch (InvalidJsonException $exception) {
-            if (! $this->config('skip_broken_modules', false)) {
-                throw $exception;
+        $paths = $this->getScanPaths();
+        $cache->write($paths, iterator_to_array($this->discoverMetadata($paths, true)));
+    }
+
+    /**
+     * Keep repeated paths in scan order, decoding each file only once.
+     * An invalid file stores its diagnostic so each app can report it.
+     *
+     * @param  array<int, string>  $paths
+     * @return \Generator<int, array{path: string, attributes: array<string, mixed>|string}>
+     */
+    private function discoverMetadata(array $paths, bool $building = false): \Generator
+    {
+        $decoded = [];
+        foreach ($paths as $path) {
+            /** @var array<int, string>|false $manifests */
+            $manifests = $this->getFiles()->glob("{$path}/module.json");
+            if ($manifests === false) {
+                if ($building) {
+                    throw new RuntimeException("Cannot scan modules in {$path}.");
+                }
+
+                continue;
             }
 
-            $this->app->make(BrokenModules::class)->recordInvalidJson($manifest, $exception);
+            foreach ($manifests as $manifest) {
+                try {
+                    $decoded[$manifest] ??= Json::readAttributes($this->getFiles(), $manifest);
+                } catch (InvalidJsonException $exception) {
+                    if ($building && ! $this->config('skip_broken_modules', false)) {
+                        throw $exception;
+                    }
 
-            return null;
+                    $decoded[$manifest] = $exception->getMessage();
+                }
+
+                yield ['path' => $manifest, 'attributes' => $decoded[$manifest]];
+            }
         }
     }
 
@@ -435,7 +471,7 @@ abstract class FileRepository implements Countable, RepositoryInterface
         // The scan is kept per instance. On a miss, scan again if the scan paths changed
         // since (config set after the scan), so a lookup never pays for the path check.
         if ($module === null && $this->modules !== null && $this->scannedPaths !== $this->getScanPaths()) {
-            $this->resetModules();
+            $this->forgetScan();
 
             $module = $this->findScanned($name);
         }
@@ -748,6 +784,13 @@ abstract class FileRepository implements Countable, RepositoryInterface
      * Forget the scanned modules, so the next call scans the module.json files again.
      */
     public function resetModules(): static
+    {
+        $this->forceFreshScan = true;
+
+        return $this->forgetScan();
+    }
+
+    private function forgetScan(): static
     {
         $this->scannedPaths = [];
         $this->moduleJsonFiles = null;

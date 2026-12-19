@@ -95,6 +95,14 @@ Commit three things before deploying:
 
 </Steps>
 
+## Optional module metadata cache
+
+For applications with many modules, run `php artisan module:cache` after `optimize` in each release at its final path. Use absolute scan paths. The snapshot lives beside the providers manifest and contains module paths and all decoded metadata. Keep it private and out of version control. Build before switching traffic and avoid concurrent edits during the build.
+
+Web requests skip directory scans and individual metadata reads. The package does not check timestamps or discover external changes on a hit. **Rebuild after editing, adding, removing or moving modules**, including Composer installs and updates. Run `php artisan module:cache --clear` to return to live discovery. Restart long-running workers after deployment.
+
+Module creation, deletion, installation, dependency updates, `module:surface` writes and saving `module.json` through the package invalidate the snapshot. Rebuild to resume caching. Changing module status alone requires no metadata rebuild. Laravel's route and configuration caches still need their usual refresh.
+
 ## The providers manifest
 
 Laravel caches enabled module providers in `bootstrap/cache/modules.php` during boot and rebuilds it automatically whenever the provider list changes. Ensure `bootstrap/cache` is writable by the application user, and do not commit this file.

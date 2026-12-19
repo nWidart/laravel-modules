@@ -5,6 +5,7 @@ namespace Nwidart\Modules;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Collection;
 use Nwidart\Modules\Exceptions\InvalidJsonException;
+use Nwidart\Modules\Support\ModuleMetadataCache;
 
 /** @phpstan-consistent-constructor */
 class Json
@@ -30,12 +31,13 @@ class Json
      * The constructor.
      *
      * @param  string  $path
+     * @param  array<string, mixed>|null  $attributes
      */
-    public function __construct($path, ?Filesystem $filesystem = null)
+    public function __construct($path, ?Filesystem $filesystem = null, ?array $attributes = null)
     {
         $this->path = (string) $path;
         $this->filesystem = $filesystem ?: new Filesystem;
-        $this->attributes = Collection::make($this->getAttributes());
+        $this->attributes = Collection::make($attributes ?? $this->getAttributes());
     }
 
     /**
@@ -101,11 +103,21 @@ class Json
      */
     public function decodeContents(): array
     {
-        $attributes = $this->filesystem->json($this->getPath());
+        return self::readAttributes($this->filesystem, $this->getPath());
+    }
+
+    /**
+     * @internal
+     *
+     * @return array<string, mixed>
+     */
+    public static function readAttributes(Filesystem $files, string $path): array
+    {
+        $attributes = $files->json($path);
 
         // any JSON parsing errors should throw an exception
         if (json_last_error() > 0) {
-            throw new InvalidJsonException('Error processing file: '.$this->getPath().'. Error: '.json_last_error_msg());
+            throw new InvalidJsonException('Error processing file: '.$path.'. Error: '.json_last_error_msg());
         }
 
         return $attributes;
@@ -173,6 +185,10 @@ class Json
      */
     public function save(): bool
     {
+        if (basename($this->getPath()) === 'module.json') {
+            ModuleMetadataCache::invalidate();
+        }
+
         return $this->filesystem->put($this->getPath(), $this->toJsonPretty());
     }
 
