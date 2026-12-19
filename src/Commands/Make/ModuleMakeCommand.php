@@ -73,6 +73,7 @@ class ModuleMakeCommand extends Command implements PromptsForMissingInput
                 ->setForce($this->option('force'))
                 ->setType($this->getModuleType())
                 ->setInertia((bool) $this->option('inertia'))
+                ->setWithoutEventProvider((bool) $this->option('without-event-provider'))
                 ->setActive(! $this->option('disabled'))
                 ->setVendor($this->option('author-vendor'))
                 ->setAuthor($this->option('author-name'), $this->option('author-email'))
@@ -152,6 +153,7 @@ class ModuleMakeCommand extends Command implements PromptsForMissingInput
             ['api', null, InputOption::VALUE_NONE, 'Generate an api module.'],
             ['web', null, InputOption::VALUE_NONE, 'Generate a web module (default).'],
             ['inertia', null, InputOption::VALUE_NONE, 'Generate an Inertia module (Inertia controller + JS pages, no Blade views).'],
+            ['without-event-provider', null, InputOption::VALUE_NONE, 'Skip generating and registering the module event provider.'],
             ['disabled', 'd', InputOption::VALUE_NONE, 'Do not enable the module at creation.'],
             ['force', null, InputOption::VALUE_NONE, 'Force the operation to run when the module already exists.'],
             ['author-name', null, InputOption::VALUE_OPTIONAL, 'Author name.'],

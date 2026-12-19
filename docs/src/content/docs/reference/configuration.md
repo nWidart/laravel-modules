@@ -157,6 +157,8 @@ The `health` key is not in `config/config.php`, but the code reads it. `module:m
 
 `module:make-event-provider` writes to the `provider` path. `module:make` generates `EventServiceProvider` when both `provider.generate` and `event-provider.generate` are `true`. A published config without the `event-provider` key follows `provider.generate`.
 
+For modules with no listener mappings, run `php artisan module:make Catalog --without-event-provider` to skip the empty provider and its registration. To skip it by default for new modules, set `paths.generator.event-provider.generate` to `false` in `config/modules.php` and keep the `path` entry. Neither setting changes existing modules. Custom `scaffold/provider.stub` files should use `$PROVIDERS$` in the provider array. If the stub hard-codes `EventServiceProvider::class`, `module:make --without-event-provider` stops before writing any files. Update the stub first.
+
 ## auto-discover
 
 | Key | Default | Description |

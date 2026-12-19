@@ -64,6 +64,7 @@ class ProviderMakeCommand extends GeneratorCommand
     protected function getOptions()
     {
         return [
+            ['without-event-provider', null, InputOption::VALUE_NONE, 'Omit the event provider from the master provider.'],
             ['master', null, InputOption::VALUE_NONE, 'Indicates the master service provider', null],
         ];
     }
@@ -100,7 +101,7 @@ class ProviderMakeCommand extends GeneratorCommand
     private function getProvidersReplacement(): string
     {
         $providers = array_filter([
-            'EventServiceProvider' => GenerateConfigReader::read('event-provider')->generatesWith(true),
+            'EventServiceProvider' => ! $this->option('without-event-provider') && GenerateConfigReader::read('event-provider')->generatesWith(true),
             'RouteServiceProvider' => GenerateConfigReader::read('route-provider')->generatesWith(true),
         ]);
 

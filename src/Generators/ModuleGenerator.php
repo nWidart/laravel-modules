@@ -146,6 +146,8 @@ class ModuleGenerator extends Generator
      */
     protected bool $inertia = false;
 
+    private bool $withoutEventProvider = false;
+
     /**
      * Enables the module.
      */
@@ -199,6 +201,13 @@ class ModuleGenerator extends Generator
     public function setType(string $type): self
     {
         $this->type = $type;
+
+        return $this;
+    }
+
+    public function setWithoutEventProvider(bool $withoutEventProvider): self
+    {
+        $this->withoutEventProvider = $withoutEventProvider;
 
         return $this;
     }
@@ -357,7 +366,13 @@ class ModuleGenerator extends Generator
      */
     public function getFolders(): array
     {
-        return $this->module->config('paths.generator');
+        $folders = $this->module->config('paths.generator');
+
+        if ($this->withoutEventProvider) {
+            unset($folders['event-provider']);
+        }
+
+        return $folders;
     }
 
     /**
@@ -397,6 +412,13 @@ class ModuleGenerator extends Generator
         // or one with another name) still marks the folder as a module: never write over it without --force.
         if (! $this->force && ($exists || $this->filesystem->exists($this->module->getModulePath($name).'module.json'))) {
             $this->reportError("Module [{$name}] already exists!");
+
+            return E_ERROR;
+        }
+
+        if ($this->withoutEventProvider && $this->type !== 'plain' && GenerateConfigReader::read('provider')->generate()
+            && $this->stubRegistersEventProvider()) {
+            $this->reportError('Use $PROVIDERS$ instead of hard-coded provider entries in scaffold/provider.stub before using --without-event-provider.');
 
             return E_ERROR;
         }
@@ -469,6 +491,26 @@ class ModuleGenerator extends Generator
         $this->fireEvent(ModuleEvent::CREATED);
 
         return 0;
+    }
+
+    /**
+     * Older published stubs can register the missing class directly. Ignore comments,
+     * strings and qualified references to other providers with the same basename.
+     */
+    private function stubRegistersEventProvider(): bool
+    {
+        $contents = (new Stub('/scaffold/provider.stub'))->getContents();
+        $tokens = array_values(array_filter(\PhpToken::tokenize($contents), fn (\PhpToken $token) => ! $token->isIgnorable()));
+
+        foreach ($tokens as $i => $token) {
+            if ($token->is(T_STRING) && strcasecmp($token->text, 'EventServiceProvider') === 0
+                && ($tokens[$i + 1]->id ?? null) === T_DOUBLE_COLON
+                && ($tokens[$i + 2]->id ?? null) === T_CLASS) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**
@@ -665,13 +707,13 @@ class ModuleGenerator extends Generator
                 'name' => $this->getName().'ServiceProvider',
                 'module' => $this->getName(),
                 '--master' => true,
-            ]);
+            ] + ($this->withoutEventProvider ? ['--without-event-provider' => true] : []));
         } else {
             // No service provider is generated, so module.json must not register one.
             $this->clearModuleJsonProviders();
         }
 
-        if ($providerGenerator->generate() && GenerateConfigReader::read('event-provider')->generatesWith(true)) {
+        if (! $this->withoutEventProvider && $providerGenerator->generate() && GenerateConfigReader::read('event-provider')->generatesWith(true)) {
             $this->console->call('module:make-event-provider', [
                 'module' => $this->getName(),
             ]);

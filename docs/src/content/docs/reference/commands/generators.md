@@ -130,7 +130,7 @@ An error that stops the run before any file leaves `files` empty:
 Creates one or more modules: the folder structure, `module.json`, `composer.json` and the starting classes.
 
 ```bash
-php artisan module:make <name>... [-p|--plain] [--api] [--web] [--inertia] [-d|--disabled] [--force] [--dry-run] [--json] [--author-name=AUTHOR-NAME] [--author-email=AUTHOR-EMAIL] [--author-vendor=AUTHOR-VENDOR]
+php artisan module:make <name>... [-p|--plain] [--api] [--web] [--inertia] [--without-event-provider] [-d|--disabled] [--force] [--dry-run] [--json] [--author-name=AUTHOR-NAME] [--author-email=AUTHOR-EMAIL] [--author-vendor=AUTHOR-VENDOR]
 ```
 
 **Arguments**
@@ -147,6 +147,7 @@ php artisan module:make <name>... [-p|--plain] [--api] [--web] [--inertia] [-d|-
 | `--api` |  | `false` | Generate an API module (`module:make-controller --api` using `controller-api.stub`). All other `stubs.files` (views, routes, assets) are still written. |
 | `--web` |  | `false` | Generate a web module (default). Wins over `--plain` and `--api`. |
 | `--inertia` |  | `false` | Generate an Inertia module: an Inertia controller and four Inertia pages, no Blade views. |
+| `--without-event-provider` |  | `false` | Skip the event provider file and its registration for every module in this invocation. |
 | `--disabled` | `-d` | `false` | Create the module in the disabled state. |
 | `--force` |  | `false` | Recreate the module when it already exists. |
 | `--dry-run` |  | `false` | List the files the command would write, and write nothing. See [Dry run and JSON output](#dry-run-and-json-output). |
@@ -178,7 +179,7 @@ php artisan module:make <name>... [-p|--plain] [--api] [--web] [--inertia] [-d|-
 - Resource generators (skipped for `plain` modules):
   - `module:make-seed <Name> --master` (`<Name>DatabaseSeeder`) when `seeder.generate` is `true`.
   - `module:make-provider <Name>ServiceProvider --master` when `provider.generate` is `true`; otherwise removes the `providers` entry from `module.json`.
-  - `module:make-event-provider` when `provider.generate` and `event-provider.generate` are both `true` (a missing `event-provider` key follows `provider`).
+  - `module:make-event-provider` when both `provider.generate` and `event-provider.generate` are `true` and you omit `--without-event-provider` (a missing `event-provider` key follows `provider`).
   - `module:route-provider` when `route-provider.generate` is `true`.
   - `module:make-controller <Name>Controller` when `controller.generate` is `true` (with `--api` for API modules, `--inertia` for Inertia modules).
   - `module:make-inertia-page` for `Index`, `Create`, `Show`, and `Edit` when `--inertia` is passed.
@@ -190,6 +191,8 @@ php artisan module:make <name>... [-p|--plain] [--api] [--web] [--inertia] [-d|-
 ```bash
 php artisan module:make Blog Shop --api
 # Modules/Blog/ and Modules/Shop/
+
+php artisan module:make Catalog --without-event-provider
 ```
 
 ## module:make-action
@@ -550,7 +553,8 @@ This command has no options besides `--force`.
 
 - Writes `EventServiceProvider.php` to the `provider` generator path (`paths.generator.provider.path`, default `app/Providers`).
 - Stub: `event-provider.stub`.
-- The command has no `name` argument. `module:make` runs it when `provider.generate` and `event-provider.generate` are both `true`. A config without the `event-provider` key follows the `provider` entry.
+- This command writes only the class. If you skipped it at creation, add `EventServiceProvider::class` to the main provider's `$providers` array and [map the listeners](/laravel-modules/guides/console-and-events/events-and-listeners/).
+- The command has no `name` argument. `module:make` runs it when both `provider.generate` and `event-provider.generate` are `true` and you omit `--without-event-provider`. A config without the `event-provider` key follows the `provider` entry.
 - The generated provider registers only the listeners in its `$listen` array. It never discovers listeners. See [Listener discovery](/laravel-modules/reference/commands/generators/#listener-discovery).
 - Overrides `configureEmailVerification()` with an empty body. Without this override, each module provider would register `SendEmailVerificationNotification` on `Registered` again, sending duplicate verification emails.
 
@@ -1124,7 +1128,7 @@ php artisan module:make-policy PostPolicy Blog
 Creates a service provider in a module.
 
 ```bash
-php artisan module:make-provider <name> [<module>] [--master]
+php artisan module:make-provider <name> [<module>] [--master] [--without-event-provider]
 ```
 
 **Arguments**
@@ -1138,6 +1142,7 @@ php artisan module:make-provider <name> [<module>] [--master]
 
 | Name | Shortcut | Default | Description |
 | --- | --- | --- | --- |
+| `--without-event-provider` |  | `false` | With `--master`, omit the event provider from `$PROVIDERS$`. |
 | `--master` |  | `false` | Generate the main provider of the module, which registers the other providers. |
 
 **Notes**
