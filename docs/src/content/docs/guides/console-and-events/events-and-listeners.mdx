@@ -5,7 +5,9 @@ description: Generate an event and a listener in a module, map them in the modul
 
 import { Steps } from '@astrojs/starlight/components';
 
-To run a listener when the `Blog` module publishes a post, generate the event and listener and map them in the module's `EventServiceProvider`. You need an enabled `Blog` module; `module:make` creates `Modules/Blog/app/Providers/EventServiceProvider.php` and registers it in the main provider.
+To run a listener when the `Blog` module publishes a post, generate the event and listener and map them in the module's `EventServiceProvider`. You need an enabled `Blog` module. By default, `module:make` creates `Modules/Blog/app/Providers/EventServiceProvider.php` and registers it in the main provider.
+
+If you created the module with `--without-event-provider` or disabled the generator in config, run `php artisan module:make-event-provider Blog`. Add `EventServiceProvider::class` to the `$providers` array in `Modules/Blog/app/Providers/BlogServiceProvider.php`. Keep the other providers in the array.
 
 <Steps>
 

@@ -34,6 +34,7 @@ class GeneratorDryRunTest extends BaseTestCase
     {
         return [
             'web' => [[]],
+            'without event provider' => [['--without-event-provider' => true]],
             'api' => [['--api' => true]],
             'plain' => [['--plain' => true]],
             'inertia' => [['--inertia' => true]],

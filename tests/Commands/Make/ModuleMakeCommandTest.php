@@ -780,6 +780,97 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertStringContainsString('EventServiceProvider::class', $content);
     }
 
+    #[RunInSeparateProcess]
+    public function test_omitting_the_event_provider_is_local_to_one_run_and_keeps_route_registration(): void
+    {
+        $this->app['config']->set('modules.paths.generator.event-provider.path', 'app/EventProviders');
+        $this->assertSame(0, $this->artisan('module:make', [
+            'name' => ['Blog', 'Shop'],
+            '--without-event-provider' => true,
+        ]));
+
+        foreach (['Blog', 'Shop'] as $name) {
+            $path = $this->getModuleAppPath($name).'/Providers';
+            $this->assertDirectoryDoesNotExist($this->getModuleAppPath($name).'/EventProviders');
+            $this->assertFileDoesNotExist($path.'/EventServiceProvider.php');
+            $this->assertStringNotContainsString('EventServiceProvider', $this->finder->get("$path/{$name}ServiceProvider.php"));
+            require "$path/RouteServiceProvider.php";
+            require "$path/{$name}ServiceProvider.php";
+            $this->app->register("Modules\\{$name}\\Providers\\{$name}ServiceProvider");
+            $this->assertTrue($this->app->providerIsLoaded("Modules\\{$name}\\Providers\\RouteServiceProvider"));
+            $this->assertFalse($this->app->providerIsLoaded("Modules\\{$name}\\Providers\\EventServiceProvider"));
+        }
+
+        $this->assertSame(0, $this->artisan('module:make', ['name' => ['News']]));
+        $news = $this->getModuleAppPath('News').'/Providers';
+        $this->assertFileExists($news.'/EventServiceProvider.php');
+        $this->assertStringContainsString('EventServiceProvider::class', $this->finder->get($news.'/NewsServiceProvider.php'));
+    }
+
+    #[RunInSeparateProcess]
+    public function test_a_skipped_provider_can_be_added_later_with_a_custom_listener_mapping(): void
+    {
+        $this->app['config']->set('modules.paths.generator.route-provider.generate', false);
+        $this->assertSame(0, $this->artisan('module:make', ['name' => ['Blog'], '--api' => true, '--without-event-provider' => true]));
+        $path = $this->getModuleAppPath().'/Providers';
+        $master = $this->finder->get($path.'/BlogServiceProvider.php');
+        $this->assertStringContainsString('protected array $providers = [];', $master);
+        $this->assertFileDoesNotExist($path.'/EventServiceProvider.php');
+
+        $stub = (new Stub('/event-provider.stub'))->getContents();
+        $this->finder->ensureDirectoryExists(base_path('custom-stubs'));
+        $this->finder->put(base_path('custom-stubs/event-provider.stub'), str_replace(
+            'protected $listen = [];',
+            'protected $listen = ["blog.saved" => ["SendNotification"]];',
+            $stub
+        ));
+        Stub::setBasePath(base_path('custom-stubs'));
+        $this->assertSame(0, $this->artisan('module:make-event-provider', ['module' => 'Blog']));
+        $this->assertSame($master, $this->finder->get($path.'/BlogServiceProvider.php'));
+
+        $this->finder->put($path.'/BlogServiceProvider.php', str_replace('$providers = [];', '$providers = [EventServiceProvider::class];', $master));
+        require $path.'/EventServiceProvider.php';
+        require $path.'/BlogServiceProvider.php';
+        $this->app->register('Modules\Blog\Providers\BlogServiceProvider');
+        $this->assertTrue($this->app['events']->hasListeners('blog.saved'));
+    }
+
+    public function test_the_event_provider_option_preserves_custom_master_provider_entries(): void
+    {
+        $this->finder->ensureDirectoryExists(base_path('custom-stubs/scaffold'));
+        $this->finder->put(base_path('custom-stubs/scaffold/provider.stub'), <<<'STUB'
+            <?php
+            namespace $NAMESPACE$;
+
+            class $CLASS$ extends \Nwidart\Modules\Support\ModuleServiceProvider
+            {
+                // Add EventServiceProvider::class later if needed.
+                protected array $providers = [$PROVIDERS$ BillingProvider::class];
+            }
+            STUB);
+        Stub::setBasePath(base_path('custom-stubs'));
+
+        $this->assertSame(0, $this->artisan('module:make', ['name' => ['Blog'], '--without-event-provider' => true]));
+        $master = $this->finder->get($this->getModuleAppPath().'/Providers/BlogServiceProvider.php');
+        $this->assertStringContainsString('BillingProvider::class', $master);
+        $this->assertStringContainsString('RouteServiceProvider::class', $master);
+        $this->assertStringNotContainsString('EventServiceProvider::class,', $master);
+    }
+
+    public function test_a_hard_coded_event_registration_stops_the_opt_out_before_force_deletes_the_module(): void
+    {
+        $this->assertSame(0, $this->artisan('module:make', ['name' => ['Blog']]));
+        $path = $this->getModuleAppPath().'/Providers/EventServiceProvider.php';
+        $this->finder->put($path, 'existing listener mappings');
+        $this->finder->ensureDirectoryExists(base_path('custom-stubs/scaffold'));
+        $this->finder->put(base_path('custom-stubs/scaffold/provider.stub'), '<?php class $CLASS$ { protected array $providers = [EventServiceProvider::class]; }');
+        Stub::setBasePath(base_path('custom-stubs'));
+
+        $this->assertSame(E_ERROR, $this->artisan('module:make', ['name' => ['Blog'], '--force' => true, '--without-event-provider' => true]));
+        $this->assertStringContainsString('$PROVIDERS$', Artisan::output());
+        $this->assertSame('existing listener mappings', $this->finder->get($path));
+    }
+
     public function test_it_generate_module_when_provider_is_enable_and_event_provider_is_disable()
     {
         $this->app['config']->set('modules.paths.generator.provider.generate', true);

@@ -36,6 +36,8 @@ php artisan module:make-test PostIndexTest Blog --feature      # the name must e
 php artisan module:make-config stripe Blog                     # Modules/Blog/config/stripe.php
 ```
 
+For a module without listener mappings, `php artisan module:make Catalog --without-event-provider` skips the empty provider and its registration. To add it later, run `php artisan module:make-event-provider Catalog` and add `EventServiceProvider::class` to the main provider's `$providers` array.
+
 For the full list, with arguments and options, ask the installed package instead of guessing:
 
 ```bash
