@@ -15,6 +15,8 @@ The repository is a Claude Code plugin marketplace with one plugin, `laravel-mod
 
 Each skill keeps its details in reference files that the agent reads only when the task needs them.
 
+For sample prompts for each skill, see [Work with a coding agent](/laravel-modules/start-here/work-with-an-agent/).
+
 ## Install in Claude Code
 
 ```text
