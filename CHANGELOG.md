@@ -7,6 +7,21 @@ From 11.0.11 until the first automated release (made by `.github/workflows/relea
 
 ## 13.7.0 - 2026-12-22
 
+### Upgrade notes
+
+Most apps need no changes. Open the block if you use Laravel Boost or want the new module metadata cache.
+
+<details><summary>Show upgrade notes</summary>
+
+#### Action may be required
+- The Laravel Boost guideline and skill (`resources/boost/`) are removed. If `boost.json` lists `nwidart/laravel-modules` under `packages`, remove that entry and run `php artisan boost:update`. Install the [agent skills plugin](https://nwidart.github.io/laravel-modules/ecosystem/ai-assistants/) instead ([#2333](https://github.com/nWidart/laravel-modules/pull/2333))
+
+#### Behaviour changes
+- `php artisan module:cache` is opt-in. If you use it, run it on every deploy and after every module or Composer change: web requests do not detect edits made outside the package. `optimize` and `optimize:clear` do not manage it; clear it with `module:cache --clear` ([#2335](https://github.com/nWidart/laravel-modules/pull/2335))
+- `module:make --without-event-provider` stops with an error if your published `scaffold/provider.stub` hard-codes `EventServiceProvider::class`. Use `$PROVIDERS$` in the stub. Without the flag, nothing changes ([#2334](https://github.com/nWidart/laravel-modules/pull/2334))
+
+</details>
+
 ### Features
 
 - **skills:** Ship agent skills as a Claude Code plugin ([#2333](https://github.com/nWidart/laravel-modules/pull/2333)) ([f155eb3](https://github.com/nWidart/laravel-modules/commit/f155eb3b326c93723b528e764bec7ce822a0263f))
