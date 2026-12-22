@@ -5,6 +5,36 @@ All Notable changes to `laravel-modules` will be documented in this file.
 See https://github.com/nWidart/laravel-modules/releases for the latest releases.
 From 11.0.11 until the first automated release (made by `.github/workflows/release.yml`), this file is incomplete: those releases are documented in GitHub Releases.
 
+## 13.7.0 - 2026-12-22
+
+### Upgrade notes
+
+Most apps need no changes. Open the block if you use Laravel Boost or want the new module metadata cache.
+
+<details><summary>Show upgrade notes</summary>
+
+#### Action may be required
+- The Laravel Boost guideline and skill (`resources/boost/`) are removed. If `boost.json` lists `nwidart/laravel-modules` under `packages`, remove that entry and run `php artisan boost:update`. Install the [agent skills plugin](https://nwidart.github.io/laravel-modules/ecosystem/ai-assistants/) instead ([#2333](https://github.com/nWidart/laravel-modules/pull/2333))
+
+#### Behaviour changes
+- `php artisan module:cache` is opt-in. If you use it, run it on every deploy and after every module or Composer change: web requests do not detect edits made outside the package. `optimize` and `optimize:clear` do not manage it; clear it with `module:cache --clear` ([#2335](https://github.com/nWidart/laravel-modules/pull/2335))
+- `module:make --without-event-provider` stops with an error if your published `scaffold/provider.stub` hard-codes `EventServiceProvider::class`. Use `$PROVIDERS$` in the stub. Without the flag, nothing changes ([#2334](https://github.com/nWidart/laravel-modules/pull/2334))
+
+</details>
+
+### Features
+
+- **skills:** Ship agent skills as a Claude Code plugin ([#2333](https://github.com/nWidart/laravel-modules/pull/2333)) ([f155eb3](https://github.com/nWidart/laravel-modules/commit/f155eb3b326c93723b528e764bec7ce822a0263f))
+- **generators:** Allow new modules to skip the event provider ([#2334](https://github.com/nWidart/laravel-modules/pull/2334)) ([963ef82](https://github.com/nWidart/laravel-modules/commit/963ef821a6214339e28b238cf6952cae893ec22d))
+
+### Performance
+
+- **discovery:** Add opt-in module metadata caching for web requests ([#2335](https://github.com/nWidart/laravel-modules/pull/2335)) ([883097c](https://github.com/nWidart/laravel-modules/commit/883097c35068319be757265ee7da68cf7d858070))
+
+### Other
+
+- **skills:** Add eval cases that measure what agents get wrong with modules ([#2332](https://github.com/nWidart/laravel-modules/pull/2332)) ([a313373](https://github.com/nWidart/laravel-modules/commit/a313373b498683f4a885ec6e95fa57b70a49fceb))
+
 ## 13.6.1 - 2026-12-12
 
 ### Upgrade notes
