@@ -1,0 +1,114 @@
+---
+title: Work with a coding agent
+description: Install the laravel-modules agent skills, then ask your coding agent to build modules, design the boundaries between them, and upgrade the package.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+If you use a coding agent such as Claude Code, Codex or Cursor, give it the `laravel-modules` skills first. Without them, an agent writes modules like ordinary Laravel code: it creates folders by hand, registers routes in the wrong place, or lets one module use another module's models. With them, it uses the generators and keeps the modules apart.
+
+## Install the skills
+
+<Steps>
+
+1. In Claude Code, install the plugin:
+
+   ```text
+   /plugin install laravel-modules --marketplace nWidart/laravel-modules
+   ```
+
+   This needs Claude Code 2.1.275 or later. For older versions and for other agents, see [Use the package with AI coding assistants](/laravel-modules/ecosystem/ai-assistants/#install-in-claude-code).
+
+2. Optional: install [Mortise](https://github.com/mortise-dev/mortise) to let the agent check module boundaries automatically.
+
+   ```bash
+   cargo install --locked mortise-cli
+   ```
+
+3. Start a new session in your Laravel app.
+
+</Steps>
+
+You do not call the skills yourself. The agent loads `using-laravel-modules`, `architecting-laravel-modules` or `upgrading-laravel-modules` when your request matches it, even when the request does not say "module". Each skill checks the installed package version first.
+
+## Build in a module
+
+Ask for the feature and name the module. The agent creates the module with `module:make`, generates classes with `module:make-*`, and runs only that module's tests and migrations.
+
+```text
+Create a Blog module that lists posts from the database at /blogs. Add a Post
+model with a title and a body, a seeder with two posts, and a feature test for
+the page.
+```
+
+```text
+Add a public JSON API endpoint to the Blog module that lists published posts,
+newest first, 15 per page. A post is published when published_at is set and not
+in the future. Add a feature test for it and make sure it passes.
+```
+
+```text
+Billing's StripeGateway reads env() directly for the Stripe secret, webhook
+secret and currency. Move these into configuration for the Billing module and
+make StripeGateway read from it.
+```
+
+```text
+I added a migration to the Billing module that adds a due_date to invoices. Run
+it on my local database. Blog also has a new migration that isn't ready yet, so
+leave that one pending.
+```
+
+## Design the boundaries between modules
+
+Ask when one module needs data or behaviour from another. The agent lets modules talk only through contracts and events, stores another module's id instead of adding a model relation, and checks the result with `mortise check`.
+
+```text
+Create an Invoices module. An invoice belongs to a customer from the Customers
+module and stores an amount in cents and a due date. Add a service in Invoices
+that creates an invoice for a customer and copies the customer's name and
+billing email onto the invoice. Cover the service with a test.
+```
+
+```text
+The Orders module reaches straight into Billing's Invoice model to work out an
+order's outstanding balance. Fix the boundary between the two modules without
+changing behaviour. The existing tests have to keep passing.
+```
+
+```text
+Catalog and Inventory depend on each other. Untangle them so the dependency only
+goes one way. Keep the behaviour the same and the existing tests passing.
+```
+
+```text
+I want CI to catch modules reaching into each other's internals from now on. We
+already have a couple of violations we can't fix this sprint, so don't turn the
+build red today, but hold anything new to the rules.
+```
+
+## Upgrade the package
+
+Ask after `composer update`, or paste the error you get. The agent walks the [upgrade guide](/laravel-modules/upgrading/upgrade-to-13/) against your app and changes only what applies.
+
+```text
+We just moved from nwidart/laravel-modules 12 to 13. composer update went
+through and the app boots. What else do we need to change in our own code and
+config for 13? Make the changes.
+```
+
+```text
+Since upgrading laravel-modules to 13, every artisan command fails with an
+InvalidJsonException about modules_statuses.json. Blog and Shop were both
+enabled before the upgrade. Fix it.
+```
+
+## Write prompts that work
+
+- Name the modules. "Add an endpoint to the Blog module" is clearer than "add an endpoint for posts".
+- Say what must not change: existing tests, other modules' migrations, the public behaviour.
+- Ask for a test, and ask the agent to run it.
+- Say when a record "belongs to" another module. The agent then designs the link between the modules instead of adding a model relation across them.
+- Review the diff. When the agent and the [Artisan commands](/laravel-modules/reference/commands/) or [Configuration](/laravel-modules/reference/configuration/) reference disagree, trust the reference.
+
+To learn the package step by step without an agent, follow [Your first module](/laravel-modules/start-here/first-module/).

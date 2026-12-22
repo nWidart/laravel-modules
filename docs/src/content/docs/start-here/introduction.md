@@ -57,7 +57,7 @@ The package adds Artisan commands in five groups (see [Artisan commands](/larave
 
 ## Where to go next
 
-- **Start here:** [Installation](/laravel-modules/start-here/installation/) sets up the package and autoloading. [Your first module](/laravel-modules/start-here/first-module/) builds a `Blog` module step by step.
+- **Start here:** [Installation](/laravel-modules/start-here/installation/) sets up the package and autoloading. [Your first module](/laravel-modules/start-here/first-module/) builds a `Blog` module step by step. [Work with a coding agent](/laravel-modules/start-here/work-with-an-agent/) installs the agent skills and gives sample prompts.
 - **Concepts:** [Anatomy of a module](/laravel-modules/concepts/module-anatomy/) and [How modules boot](/laravel-modules/concepts/how-modules-boot/) explain how the parts fit together.
 - **Guides:** task-based steps, including [Create a module](/laravel-modules/guides/modules/create-a-module/), [Add routes to a module](/laravel-modules/guides/http/routes/), and [Deploy an application that uses modules](/laravel-modules/guides/production/deploy/).
 - **Reference:** [Artisan commands](/laravel-modules/reference/commands/), [Configuration](/laravel-modules/reference/configuration/), [module.json](/laravel-modules/reference/module-json/), and [Module facade and repository](/laravel-modules/reference/api/repository/).

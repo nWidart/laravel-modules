@@ -52,6 +52,7 @@ export default defineConfig({
                         'start-here/introduction',
                         'start-here/installation',
                         'start-here/first-module',
+                        'start-here/work-with-an-agent',
                     ],
                 },
                 {
