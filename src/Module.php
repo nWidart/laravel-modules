@@ -423,7 +423,7 @@ abstract class Module
     private function loadTranslationsFrom(string $path, string $namespace): void
     {
         // Use afterResolving to ensure translations are registered when translator becomes available
-        $this->app->afterResolving('translator', function ($translator) use ($path, $namespace) {
+        $this->app->afterResolving('translator', function ($translator) use ($path, $namespace): void {
             $translator->addNamespace($namespace, $path);
         });
     }

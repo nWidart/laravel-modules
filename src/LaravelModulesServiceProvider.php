@@ -81,7 +81,7 @@ class LaravelModulesServiceProvider extends ModulesServiceProvider
      */
     public function setupStubPath()
     {
-        $this->app->booted(function (Application $app) {
+        $this->app->booted(function (Application $app): void {
             $config = $app->make(ConfigRepository::class);
             $path = $config->get('modules.stubs.enabled') === true ? $config->get('modules.stubs.path') : null;
 
@@ -146,10 +146,10 @@ class LaravelModulesServiceProvider extends ModulesServiceProvider
             return;
         }
 
-        $this->app->resolving(Migrator::class, function (Migrator $migrator) {
+        $this->app->resolving(Migrator::class, function (Migrator $migrator): void {
             $migration_path = $this->app->make(ConfigRepository::class)->get('modules.paths.generator.migration.path');
             collect(Module::allEnabled())
-                ->each(function (\Nwidart\Modules\Module $module) use ($migration_path, $migrator) {
+                ->each(function (\Nwidart\Modules\Module $module) use ($migration_path, $migrator): void {
                     $migrator->path($module->getExtraPath($migration_path));
                 });
         });
@@ -194,13 +194,13 @@ class LaravelModulesServiceProvider extends ModulesServiceProvider
         if (! $this->app->make(ConfigRepository::class)->get('modules.auto-discover.translations')) {
             return;
         }
-        $this->callAfterResolving('translator', function (TranslatorContract $translator) {
+        $this->callAfterResolving('translator', function (TranslatorContract $translator): void {
             if (! $translator instanceof Translator) {
                 return;
             }
 
             collect(Module::allEnabled())
-                ->each(function (\Nwidart\Modules\Module $module) use ($translator) {
+                ->each(function (\Nwidart\Modules\Module $module) use ($translator): void {
                     $path = $module->getExtraPath($this->app->make(ConfigRepository::class)->get('modules.paths.generator.lang.path'));
                     $translator->addNamespace($module->getLowerName(), $path);
                     $translator->addJsonPath($path);

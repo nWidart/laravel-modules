@@ -135,7 +135,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         // The Testbench skeleton has no App\Http\Controllers\Controller, which the generated controller extends.
         class_alias(Controller::class, 'App\Http\Controllers\Controller');
         $psr4 = json_decode($this->finder->get($this->modulePath.'/composer.json'), true)['autoload']['psr-4'];
-        spl_autoload_register(function (string $class) use ($psr4) {
+        spl_autoload_register(function (string $class) use ($psr4): void {
             foreach ($psr4 as $prefix => $directory) {
                 $file = $this->modulePath.'/'.rtrim($directory, '/').'/'.str_replace('\\', '/', substr($class, strlen($prefix))).'.php';
 

@@ -144,7 +144,7 @@ class ModuleManifest
     {
         // todo check this section store on module.php or not?
         $this->getModulesData()
-            ->each(function (array $manifest) {
+            ->each(function (array $manifest): void {
                 if (empty($manifest['files'])) {
                     return;
                 }

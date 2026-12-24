@@ -48,7 +48,7 @@ class UnUseCommand extends Command
             return self::SUCCESS;
         }
 
-        $this->components->task("Forget Using <fg=cyan;options=bold>{$used}</> Module", function () use ($repository) {
+        $this->components->task("Forget Using <fg=cyan;options=bold>{$used}</> Module", function () use ($repository): void {
             $repository->forgetUsed();
         });
 

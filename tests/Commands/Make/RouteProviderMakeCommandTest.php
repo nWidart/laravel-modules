@@ -65,7 +65,7 @@ class RouteProviderMakeCommandTest extends BaseTestCase
         require_once $this->modulePath.'/Providers/RouteServiceProvider.php';
 
         $appRouteLoads = 0;
-        RouteServiceProvider::loadRoutesUsing(function () use (&$appRouteLoads) {
+        RouteServiceProvider::loadRoutesUsing(function () use (&$appRouteLoads): void {
             $appRouteLoads++;
         });
 

@@ -38,7 +38,7 @@ class PathNamespaceTest extends BaseTestCase
     {
         $this->app['config']->set('modules.namespace', 'Modules');
 
-        set_error_handler(function (int $errno, string $errstr) {
+        set_error_handler(function (int $errno, string $errstr): void {
             throw new \ErrorException($errstr, 0, $errno);
         }, E_DEPRECATED);
 

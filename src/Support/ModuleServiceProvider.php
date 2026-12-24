@@ -122,8 +122,8 @@ abstract class ModuleServiceProvider extends ServiceProvider
         }
 
         // Wait for boot so configureSchedules() still runs after every provider has booted.
-        $this->app->booted(function () {
-            $this->callAfterResolving(Schedule::class, function (Schedule $schedule) {
+        $this->app->booted(function (): void {
+            $this->callAfterResolving(Schedule::class, function (Schedule $schedule): void {
                 $before = count($this->scheduledEvents($schedule));
 
                 $this->configureSchedules($schedule);

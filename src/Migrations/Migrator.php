@@ -339,7 +339,7 @@ class Migrator
     {
         $connection = $this->resolveConnection($migration);
 
-        $queries = $connection->pretend(function () use ($connection, $migration, $method) {
+        $queries = $connection->pretend(function () use ($connection, $migration, $method): void {
             if (method_exists($migration, $method)) {
                 $this->runMethod($connection, $migration, $method);
             }

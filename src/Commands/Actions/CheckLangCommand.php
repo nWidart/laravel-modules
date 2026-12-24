@@ -216,7 +216,7 @@ class CheckLangCommand extends BaseCommand
      */
     private function reportMissingFiles(string $moduleName, array $missingFiles): void
     {
-        collect($missingFiles)->groupBy('locale')->each(function (Collection $missing, $locale) use ($moduleName) {
+        collect($missingFiles)->groupBy('locale')->each(function (Collection $missing, $locale) use ($moduleName): void {
             $this->components->error("Missing language files in $locale directory");
 
             $this->components->bulletList(
@@ -234,7 +234,7 @@ class CheckLangCommand extends BaseCommand
      */
     private function reportMissingKeys(string $moduleName, array $missingKeys): void
     {
-        collect($missingKeys)->groupBy('locale')->each(function (Collection $missing, $locale) use ($moduleName) {
+        collect($missingKeys)->groupBy('locale')->each(function (Collection $missing, $locale) use ($moduleName): void {
             $this->components->error("Missing language keys for directory $locale:");
 
             $this->components->bulletList(

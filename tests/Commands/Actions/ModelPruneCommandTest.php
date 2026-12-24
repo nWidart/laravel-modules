@@ -595,7 +595,7 @@ class ModelPruneCommandTest extends BaseTestCase
             return;
         }
 
-        $this->autoloader = function (string $class) {
+        $this->autoloader = function (string $class): void {
             foreach ($this->autoload_map as $prefix => $directory) {
                 if (! str_starts_with($class, $prefix)) {
                     continue;

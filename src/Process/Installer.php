@@ -127,7 +127,7 @@ class Installer
         $console = $this->console;
 
         ModuleMetadataCache::invalidate();
-        $process->run($console === null ? null : function ($type, $line) use ($console) {
+        $process->run($console === null ? null : function ($type, $line) use ($console): void {
             $console->line($line);
         });
 

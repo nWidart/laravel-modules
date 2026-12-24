@@ -680,7 +680,7 @@ class ModuleGenerator extends Generator
             // Render before the task so stub warnings do not break the task line.
             $contents = $this->renderedStubs[$stub] ?? $this->getStubContents($stub);
 
-            $this->component->task("Generating file {$path}", function () use ($contents, $path) {
+            $this->component->task("Generating file {$path}", function () use ($contents, $path): void {
                 $this->writeFile($path, $contents);
             });
         }
@@ -1001,7 +1001,7 @@ class ModuleGenerator extends Generator
         // Render before the task so stub warnings do not break the task line.
         $contents = $this->renderedStubs['json'] ?? $this->getStubContents('json');
 
-        $this->component->task("Generating file $path", function () use ($contents, $path) {
+        $this->component->task("Generating file $path", function () use ($contents, $path): void {
             $this->writeFile($path, $contents);
         });
     }
