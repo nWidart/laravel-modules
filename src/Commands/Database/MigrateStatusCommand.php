@@ -150,7 +150,7 @@ class MigrateStatusCommand extends BaseCommand
 
         $migrator = $this->laravelMigrator();
 
-        $this->batches = $migrator->usingConnection($this->option('database'), function () use ($migrator) {
+        $this->batches = $migrator->usingConnection($this->option('database'), function () use ($migrator): ?array {
             if (! $migrator->repositoryExists()) {
                 return null;
             }

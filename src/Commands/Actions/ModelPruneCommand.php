@@ -295,7 +295,7 @@ class ModelPruneCommand extends PruneCommand implements PromptsForMissingInput
         $app_folder = $this->app_path().'/';
 
         return collect(Finder::create()->in($models_path)->files()->name('*.php'))
-            ->mapWithKeys(function (SplFileInfo $file) use ($module_root, $namespace, $app_folder) {
+            ->mapWithKeys(function (SplFileInfo $file) use ($module_root, $namespace, $app_folder): array {
                 $relative_path = str_replace(
                     DIRECTORY_SEPARATOR,
                     '/',

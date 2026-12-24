@@ -134,7 +134,7 @@ class ListenerClassNameGuesserTest extends BaseTestCase
     public function test_it_delegates_non_module_files_to_a_callback_set_before_it()
     {
         $calls = [];
-        DiscoverEvents::guessClassNamesUsing(function (SplFileInfo $file, string $basePath) use (&$calls) {
+        DiscoverEvents::guessClassNamesUsing(function (SplFileInfo $file, string $basePath) use (&$calls): string {
             $calls[] = $file->getFilename();
 
             return 'Custom\\'.$file->getBasename('.php');

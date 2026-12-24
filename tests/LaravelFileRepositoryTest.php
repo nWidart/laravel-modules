@@ -361,7 +361,7 @@ class LaravelFileRepositoryTest extends BaseTestCase
 
     public function test_it_calls_macros_on_modules()
     {
-        Module::macro('getReverseName', function () {
+        Module::macro('getReverseName', function (): string {
             return strrev($this->getLowerName());
         });
 

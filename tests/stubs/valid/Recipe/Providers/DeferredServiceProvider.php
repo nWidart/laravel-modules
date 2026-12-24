@@ -14,7 +14,7 @@ class DeferredServiceProvider extends ServiceProvider implements DeferrableProvi
      */
     public function register()
     {
-        app()->bind('foo', function () {
+        app()->bind('foo', function (): string {
             return 'bar';
         });
 
