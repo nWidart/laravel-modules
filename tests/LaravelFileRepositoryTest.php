@@ -233,7 +233,7 @@ class LaravelFileRepositoryTest extends BaseTestCase
         $this->assertFileDoesNotExist(storage_path('app/modules/modules.used'));
         Event::assertDispatched(
             'modules.recipe.'.ModuleEvent::UNUSED,
-            fn (string $event, array $payload) => $payload[0] instanceof Module && $payload[0]->getName() === 'Recipe'
+            fn (string $event, array $payload): bool => $payload[0] instanceof Module && $payload[0]->getName() === 'Recipe'
         );
     }
 

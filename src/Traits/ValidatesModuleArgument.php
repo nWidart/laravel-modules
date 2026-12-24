@@ -45,7 +45,7 @@ trait ValidatesModuleArgument
     protected function validateModules(): bool
     {
         $unknown = collect($this->moduleNamesToValidate())
-            ->reject(fn ($module) => $module instanceof Module || $this->moduleRepository()->find((string) $module) !== null)
+            ->reject(fn ($module): bool => $module instanceof Module || $this->moduleRepository()->find((string) $module) !== null)
             ->values();
 
         if ($unknown->isEmpty()) {

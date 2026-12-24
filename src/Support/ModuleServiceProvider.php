@@ -282,7 +282,7 @@ abstract class ModuleServiceProvider extends ServiceProvider
             }
         }
 
-        uksort($files, fn (string $a, string $b) => [$a !== 'config.php', $a] <=> [$b !== 'config.php', $b]);
+        uksort($files, fn (string $a, string $b): int => [$a !== 'config.php', $a] <=> [$b !== 'config.php', $b]);
 
         return $files;
     }

@@ -229,8 +229,8 @@ class SurfaceCommand extends Command
      */
     private function usageError(): ?string
     {
-        $listed = array_values(array_filter(self::LISTS, fn (string $option) => $this->option($option) !== []));
-        $listed = implode(', ', array_map(fn (string $option) => "--{$option}", $listed));
+        $listed = array_values(array_filter(self::LISTS, fn (string $option): bool => $this->option($option) !== []));
+        $listed = implode(', ', array_map(fn (string $option): string => "--{$option}", $listed));
 
         return match (true) {
             $this->option('set') && $this->option('clear') => 'Use either --set or --clear, not both.',

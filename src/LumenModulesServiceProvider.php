@@ -65,7 +65,7 @@ class LumenModulesServiceProvider extends ModulesServiceProvider
     protected function registerServices()
     {
         $this->registerBrokenModules();
-        $this->app->singleton(Contracts\RepositoryInterface::class, fn ($app) => new Lumen\LumenFileRepository($app));
+        $this->app->singleton(Contracts\RepositoryInterface::class, fn ($app): Lumen\LumenFileRepository => new Lumen\LumenFileRepository($app));
         $this->app->singleton(Contracts\ActivatorInterface::class, function (Container $app) {
             $config = $app->make(ConfigRepository::class);
             $activator = $config->get('modules.activator');

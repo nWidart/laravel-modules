@@ -142,11 +142,11 @@ class CheckLangCommand extends BaseCommand
         /** @var array<int, string> $directories */
         $directories = $this->laravel->make(Filesystem::class)->directories($path);
 
-        return collect($directories)->map(fn ($directory) => [
+        return collect($directories)->map(fn ($directory): array => [
             'name' => basename($directory),
             'module' => $module->getStudlyName(),
             'path' => $directory,
-            'files' => array_map(fn ($file) => basename($file), File::glob($directory.DIRECTORY_SEPARATOR.'*')),
+            'files' => array_map(fn ($file): string => basename($file), File::glob($directory.DIRECTORY_SEPARATOR.'*')),
         ]);
     }
 
@@ -220,7 +220,7 @@ class CheckLangCommand extends BaseCommand
             $this->components->error("Missing language files in $locale directory");
 
             $this->components->bulletList(
-                $missing->map(fn ($file) => " $moduleName - Missing language file: {$file['locale']}/{$file['file']}")->all()
+                $missing->map(fn ($file): string => " $moduleName - Missing language file: {$file['locale']}/{$file['file']}")->all()
             );
 
             $this->newLine();
@@ -238,7 +238,7 @@ class CheckLangCommand extends BaseCommand
             $this->components->error("Missing language keys for directory $locale:");
 
             $this->components->bulletList(
-                $missing->map(fn ($key) => " $moduleName - Missing language key: {$key['locale']}/{$key['file']} | key: {$key['key']}")->all()
+                $missing->map(fn ($key): string => " $moduleName - Missing language key: {$key['locale']}/{$key['file']} | key: {$key['key']}")->all()
             );
 
             $this->newLine();
@@ -271,7 +271,7 @@ class CheckLangCommand extends BaseCommand
             $document[$locale] = [
                 'missing_files' => array_values(array_map(
                     fn ($missing) => $missing['file'],
-                    array_filter($findings['missing_files'], fn ($missing) => $missing['locale'] === $locale),
+                    array_filter($findings['missing_files'], fn ($missing): bool => $missing['locale'] === $locale),
                 )),
                 'missing_keys' => (object) $missingKeys,
             ];

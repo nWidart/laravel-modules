@@ -148,7 +148,7 @@ class Migrator
 
         $registered = array_filter(
             $paths,
-            fn ($path) => is_string($path) && Str::startsWith($path, [$modulePath.'/', $modulePath.DIRECTORY_SEPARATOR])
+            fn ($path): bool => is_string($path) && Str::startsWith($path, [$modulePath.'/', $modulePath.DIRECTORY_SEPARATOR])
         );
 
         return array_values(array_unique([$this->getPath(), ...$registered]));
@@ -557,7 +557,7 @@ class Migrator
 
         $result = $query->orderBy('migration', 'desc')->get();
 
-        return collect($result)->map(fn ($item) => (array) $item)->pluck('migration');
+        return collect($result)->map(fn ($item): array => (array) $item)->pluck('migration');
     }
 
     /**

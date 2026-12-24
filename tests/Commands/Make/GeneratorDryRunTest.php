@@ -141,7 +141,7 @@ class GeneratorDryRunTest extends BaseTestCase
         $this->assertSame([], $document['errors']);
         $this->assertCount(8, $document['files']);
 
-        $replaced = array_filter($document['files'], fn (array $file) => array_key_exists($file['path'], $before));
+        $replaced = array_filter($document['files'], fn (array $file): bool => array_key_exists($file['path'], $before));
 
         // Every file but the migration, whose name holds the current second, exists already.
         $this->assertGreaterThanOrEqual(7, count($replaced));
@@ -347,7 +347,7 @@ class GeneratorDryRunTest extends BaseTestCase
     {
         return array_combine(
             array_keys(self::GENERATOR_ARGUMENTS),
-            array_map(fn (string $name) => [$name], array_keys(self::GENERATOR_ARGUMENTS)),
+            array_map(fn (string $name): array => [$name], array_keys(self::GENERATOR_ARGUMENTS)),
         );
     }
 
@@ -371,7 +371,7 @@ class GeneratorDryRunTest extends BaseTestCase
 
         $this->assertSame($realCode, $code, 'The dry run exit code differs from the real run.');
 
-        $created = array_filter($document['files'], fn (array $file) => $file['action'] === 'create');
+        $created = array_filter($document['files'], fn (array $file): bool => $file['action'] === 'create');
         $this->assertEqualsCanonicalizing(
             $this->withoutMigrationDates($this->createdFiles($modulesBefore, $this->listing(base_path('modules')))),
             $this->withoutMigrationDates(array_column($created, 'path')),

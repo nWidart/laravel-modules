@@ -52,7 +52,7 @@ class ListCommand extends Command
         // A module with an invalid module.json is not in the repository, so its status is unknown:
         // it is listed only when no --only filter is given.
         if ($this->option('only') === null) {
-            $names = array_map(fn (Module $module) => $module->getName(), array_values($this->moduleRepository()->all()));
+            $names = array_map(fn (Module $module): string => $module->getName(), array_values($this->moduleRepository()->all()));
 
             foreach ($this->brokenModules()->invalidJson($names) as $label => $module) {
                 $this->components->twoColumnDetail('['.self::BROKEN_STATUS."] {$label}", $module['reason']);

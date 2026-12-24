@@ -39,7 +39,7 @@ trait ResolvesInertiaFrontend
     {
         $given = array_values(array_filter(
             self::INERTIA_FRONTENDS,
-            fn (string $frontend) => (bool) $this->option($frontend),
+            fn (string $frontend): bool => (bool) $this->option($frontend),
         ));
 
         if (count($given) < 2) {
@@ -48,7 +48,7 @@ trait ResolvesInertiaFrontend
 
         $message = sprintf(
             'The %s options cannot be used together. Pass only one of --vue, --react or --svelte.',
-            Arr::join(array_map(fn (string $frontend) => '--'.$frontend, $given), ', ', ' and '),
+            Arr::join(array_map(fn (string $frontend): string => '--'.$frontend, $given), ', ', ' and '),
         );
 
         $this->components->error($message);

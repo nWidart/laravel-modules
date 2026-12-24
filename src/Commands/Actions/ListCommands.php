@@ -80,9 +80,9 @@ class ListCommands extends BaseCommand
         // The paths overlap (Console contains Console/Commands, and the app path is the
         // module root when the app folder does not exist), so list each file only once.
         $files = collect($possiblePaths)
-            ->filter(fn (string $path) => is_dir($path))
+            ->filter(fn (string $path): bool => is_dir($path))
             ->flatMap(fn (string $path) => File::allFiles($path))
-            ->filter(fn ($file) => $file->getExtension() === 'php')
+            ->filter(fn ($file): bool => $file->getExtension() === 'php')
             ->unique(fn ($file) => $file->getRealPath());
 
         $modulePath = str_replace('\\', '/', realpath($module->getPath()) ?: $module->getPath());

@@ -304,7 +304,7 @@ abstract class FileRepository implements Countable, RepositoryInterface
             return [];
         }
 
-        return $brokenModules->all(array_map(fn (Module $module) => $module->getName(), array_values($this->all())));
+        return $brokenModules->all(array_map(fn (Module $module): string => $module->getName(), array_values($this->all())));
     }
 
     /**

@@ -394,13 +394,13 @@ class GeneratorNestedNameTest extends BaseTestCase
      */
     private function psr4Path(array $psr4, string $class): ?string
     {
-        $matches = array_filter(array_keys($psr4), fn (string $prefix) => str_starts_with($class, $prefix));
+        $matches = array_filter(array_keys($psr4), fn (string $prefix): bool => str_starts_with($class, $prefix));
 
         if ($matches === []) {
             return null;
         }
 
-        usort($matches, fn (string $a, string $b) => strlen($b) <=> strlen($a));
+        usort($matches, fn (string $a, string $b): int => strlen($b) <=> strlen($a));
         $prefix = $matches[0];
 
         return $this->getModuleBasePath().'/'.rtrim($psr4[$prefix], '/').'/'

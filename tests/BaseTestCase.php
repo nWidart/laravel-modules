@@ -44,7 +44,7 @@ abstract class BaseTestCase extends OrchestraTestCase
             public function newPendingProcess()
             {
                 return (new PendingProcess($this))->withFakeHandlers($this->fakeHandlers + [
-                    'composer dump-autoload*' => fn () => new FakeProcessResult,
+                    'composer dump-autoload*' => fn (): FakeProcessResult => new FakeProcessResult,
                 ]);
             }
         });

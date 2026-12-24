@@ -92,7 +92,7 @@ class ModuleManifest
     public function build(): array
     {
         return $this->getModulesData()
-            ->flatMap(fn (array $module) => self::providersOf($module))
+            ->flatMap(fn (array $module): array => self::providersOf($module))
             ->values()
             ->all();
     }
@@ -121,7 +121,7 @@ class ModuleManifest
         /** @var array<string, class-string> $aliases */
         $aliases = $this->getModulesData()
             ->pluck('aliases')
-            ->filter(fn ($aliases) => is_array($aliases))
+            ->filter(fn ($aliases): bool => is_array($aliases))
             ->collapse()
             ->all();
 
@@ -183,7 +183,7 @@ class ModuleManifest
                 // Filesystem::glob() returns false on error, despite its array return type.
                 $manifests = $this->files->glob("{$path}/module.json") ?: [];
 
-                return collect($manifests)->map(fn ($manifest) => $this->readModuleJson($manifest, $skipBroken));
+                return collect($manifests)->map(fn ($manifest): ?array => $this->readModuleJson($manifest, $skipBroken));
             });
 
             /** @var Collection<array-key, non-empty-array<string, mixed>> $modules */
@@ -199,7 +199,7 @@ class ModuleManifest
             $this->manifest = [];
             $this->manifestSource = $files;
             $this->manifestData = $this->buildModulesData(
-                collect($files)->map(fn (array $file) => [
+                collect($files)->map(fn (array $file): array => [
                     'module_directory' => dirname($file['path']),
                     ...$file['json']->getAttributes(),
                 ]),
@@ -260,12 +260,12 @@ class ModuleManifest
     private function buildModulesData(Collection $modules, bool $skipBroken): Collection
     {
         $modules = $modules
-            ->keyBy(fn ($module) => strtolower((string) $module['name']))
+            ->keyBy(fn ($module): string => strtolower((string) $module['name']))
             ->values()
-            ->filter(fn ($module) => $this->activator->hasStatus($module['name'], true));
+            ->filter(fn ($module): bool => $this->activator->hasStatus($module['name'], true));
 
         if ($skipBroken) {
-            $modules = $modules->reject(fn ($module) => $this->hasMissingProvider($module));
+            $modules = $modules->reject(fn ($module): bool => $this->hasMissingProvider($module));
         }
 
         return $modules->sortBy(fn ($module) => $module['priority'] ?? 0);

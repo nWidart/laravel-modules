@@ -98,7 +98,7 @@ class ModelPruneCommand extends PruneCommand implements PromptsForMissingInput
             $selected_item = multiselect(
                 label   : 'Select Modules',
                 options : collect(Module::allEnabled())
-                    ->map(fn (\Nwidart\Modules\Module $module) => $module->getName())
+                    ->map(fn (\Nwidart\Modules\Module $module): string => $module->getName())
                     ->prepend(self::ALL)
                     ->values()
                     ->toArray(),
@@ -178,8 +178,8 @@ class ModelPruneCommand extends PruneCommand implements PromptsForMissingInput
         }
 
         return $this->modules
-            ->flatMap(fn (\Nwidart\Modules\Module $module) => $this->modelsInModule($module))
-            ->when(! empty($this->except), fn (Collection $models) => $models->reject(fn ($model) => in_array($model, $this->except)))
+            ->flatMap(fn (\Nwidart\Modules\Module $module): Collection => $this->modelsInModule($module))
+            ->when(! empty($this->except), fn (Collection $models) => $models->reject(fn ($model): bool => in_array($model, $this->except)))
             ->filter(fn ($model) => $this->isPrunable($model))
             ->values();
     }
@@ -204,9 +204,9 @@ class ModelPruneCommand extends PruneCommand implements PromptsForMissingInput
 
         $available = $this->modules
             ->flatMap(fn (\Nwidart\Modules\Module $module) => $this->modelsInModuleByName($module)
-                ->map(fn (string $class, string $name) => ['name' => strtolower($name), 'class' => $class])
+                ->map(fn (string $class, string $name): array => ['name' => strtolower($name), 'class' => $class])
                 ->values())
-            ->filter(fn (array $model) => class_exists($model['class']));
+            ->filter(fn (array $model): bool => class_exists($model['class']));
 
         $models = [];
         $unknown = [];
@@ -239,7 +239,7 @@ class ModelPruneCommand extends PruneCommand implements PromptsForMissingInput
     {
         return array_values(array_filter(
             (array) $this->argument('module'),
-            fn ($module) => $module !== self::ALL,
+            fn ($module): bool => $module !== self::ALL,
         ));
     }
 
@@ -260,7 +260,7 @@ class ModelPruneCommand extends PruneCommand implements PromptsForMissingInput
             : $names->map(fn (string $name) => Module::findOrFail($name));
 
         return $modules
-            ->unique(fn (\Nwidart\Modules\Module $module) => $module->getName())
+            ->unique(fn (\Nwidart\Modules\Module $module): string => $module->getName())
             ->values();
     }
 

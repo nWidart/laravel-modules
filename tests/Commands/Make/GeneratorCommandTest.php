@@ -43,7 +43,7 @@ class GeneratorCommandTest extends BaseTestCase
     public function test_every_generator_has_a_force_option()
     {
         $generators = ConsoleServiceProvider::defaultCommands()
-            ->filter(fn (string $class) => is_subclass_of($class, GeneratorCommand::class));
+            ->filter(fn (string $class): bool => is_subclass_of($class, GeneratorCommand::class));
 
         $this->assertNotEmpty($generators);
 
@@ -58,7 +58,7 @@ class GeneratorCommandTest extends BaseTestCase
     public function test_every_generator_describes_its_force_option()
     {
         $generators = ConsoleServiceProvider::defaultCommands()
-            ->filter(fn (string $class) => is_subclass_of($class, GeneratorCommand::class));
+            ->filter(fn (string $class): bool => is_subclass_of($class, GeneratorCommand::class));
 
         foreach ($generators as $class) {
             $description = $this->app->make($class)->getDefinition()->getOption('force')->getDescription();
@@ -343,7 +343,7 @@ class GeneratorCommandTest extends BaseTestCase
     private function generators()
     {
         return ConsoleServiceProvider::defaultCommands()
-            ->filter(fn (string $class) => is_subclass_of($class, GeneratorCommand::class))
+            ->filter(fn (string $class): bool => is_subclass_of($class, GeneratorCommand::class))
             ->values();
     }
 

@@ -207,10 +207,10 @@ abstract class Publisher implements PublisherInterface
 
         if ($copied) {
             if ($this->showMessage === true) {
-                $this->console->outputComponents()->task($this->module->getStudlyName(), fn () => true);
+                $this->console->outputComponents()->task($this->module->getStudlyName(), fn (): true => true);
             }
         } else {
-            $this->console->outputComponents()->task($this->module->getStudlyName(), fn () => false);
+            $this->console->outputComponents()->task($this->module->getStudlyName(), fn (): false => false);
             $this->console->outputComponents()->error($this->error);
         }
     }

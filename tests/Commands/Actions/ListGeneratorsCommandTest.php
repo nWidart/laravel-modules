@@ -50,7 +50,7 @@ class ListGeneratorsCommandTest extends BaseTestCase
     public function test_every_package_generator_has_a_group()
     {
         $names = ConsoleServiceProvider::defaultCommands()
-            ->filter(fn (string $class) => is_subclass_of($class, GeneratorCommand::class) || $class === ModuleMakeCommand::class)
+            ->filter(fn (string $class): bool => is_subclass_of($class, GeneratorCommand::class) || $class === ModuleMakeCommand::class)
             ->map(fn (string $class) => $this->app->make($class)->getName())
             ->sort()
             ->values()

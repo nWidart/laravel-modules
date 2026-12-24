@@ -99,7 +99,7 @@ class LaravelModulesServiceProvider extends ModulesServiceProvider
     {
         // No fixed path: the repository is resolved during register(), and getPath() must keep
         // reading modules.paths.modules lazily so later config changes are still picked up.
-        $this->app->singleton(RepositoryInterface::class, fn ($app) => new Laravel\LaravelFileRepository($app));
+        $this->app->singleton(RepositoryInterface::class, fn ($app): Laravel\LaravelFileRepository => new Laravel\LaravelFileRepository($app));
         $this->app->singleton(ActivatorInterface::class, function (Application $app) {
             $config = $app->make(ConfigRepository::class);
             $activator = $config->get('modules.activator');
@@ -123,14 +123,14 @@ class LaravelModulesServiceProvider extends ModulesServiceProvider
         });
         $this->app->alias(RepositoryInterface::class, 'modules');
         $this->registerBrokenModules();
-        $this->app->singleton(ModuleMetadataCache::class, fn () => new ModuleMetadataCache(
+        $this->app->singleton(ModuleMetadataCache::class, fn (): ModuleMetadataCache => new ModuleMetadataCache(
             dirname($this->getCachedModulePath()).DIRECTORY_SEPARATOR.'module-metadata.cache',
             ! $this->app->runningInConsole(),
         ));
 
         $this->app->singleton(
             ModuleManifest::class,
-            fn () => new ModuleManifest(
+            fn (): ModuleManifest => new ModuleManifest(
                 new Filesystem,
                 app(RepositoryInterface::class)->getScanPaths(),
                 $this->getCachedModulePath(),

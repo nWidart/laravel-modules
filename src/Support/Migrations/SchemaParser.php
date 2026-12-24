@@ -113,7 +113,7 @@ class SchemaParser implements Arrayable
 
         $schemas = $this->split($this->removeWhitespace($this->schema), ',');
 
-        return array_values(array_filter($schemas, fn (string $schema) => $schema !== ''));
+        return array_values(array_filter($schemas, fn (string $schema): bool => $schema !== ''));
     }
 
     /**
@@ -273,7 +273,7 @@ class SchemaParser implements Arrayable
             return $field."('".$column."')";
         }
 
-        $arguments = array_filter($this->split($matches[2], ','), fn (string $argument) => $argument !== '');
+        $arguments = array_filter($this->split($matches[2], ','), fn (string $argument): bool => $argument !== '');
 
         return $matches[1].'('.implode(', ', ["'".$column."'", ...$arguments]).')';
     }
