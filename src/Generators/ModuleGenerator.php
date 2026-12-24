@@ -624,7 +624,7 @@ class ModuleGenerator extends Generator
      */
     private function composerJsonUsesAppFolder(): bool
     {
-        if ($this->type === 'plain' || ! array_key_exists('composer', (array) $this->getFiles())) {
+        if ($this->type === 'plain' || ! array_key_exists('composer', $this->getFiles())) {
             return false;
         }
 
