@@ -35,8 +35,6 @@ abstract class BaseCommand extends Command implements PromptsForMissingInput
 
     /**
      * Create a new console command instance.
-     *
-     * @return void
      */
     public function __construct()
     {
