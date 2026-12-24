@@ -81,7 +81,7 @@ class UpdatePhpunitCoverage extends Command
         // The entries this command writes: the app folder of a module in the modules path.
         $app = trim($appFolder, '/');
         $moduleEntry = '#^'.preg_quote($this->normalizePath($modulesPath), '#').'/[^/]+'.($app === '' ? '' : '/'.preg_quote($app, '#')).'$#';
-        $remove = array_filter($existing, fn ($path) => preg_match($moduleEntry, $path) === 1 && ! in_array($path, $wanted, true));
+        $remove = array_filter($existing, fn (string $path) => preg_match($moduleEntry, $path) === 1 && ! in_array($path, $wanted, true));
         $add = array_map(
             fn ($path) => '<directory suffix=".php">'.(preg_match('#^([A-Za-z]:)?/#', $path) === 1 ? '' : './').htmlspecialchars($path, ENT_XML1).'/</directory>',
             array_values(array_diff($wanted, $existing))

@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Artisan;
 use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\Tests\BaseTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Symfony\Component\Finder\SplFileInfo;
 
 class InertiaComponentMakeCommandTest extends BaseTestCase
 {
@@ -100,7 +101,7 @@ class InertiaComponentMakeCommandTest extends BaseTestCase
     private function moduleFiles(): array
     {
         return array_map(
-            fn ($file) => $file->getPathname(),
+            fn (SplFileInfo $file) => $file->getPathname(),
             $this->finder->allFiles($this->modulePath)
         );
     }
