@@ -2,7 +2,6 @@
 
 namespace Nwidart\Modules\Tests;
 
-use Illuminate\Filesystem\Filesystem;
 use Illuminate\Foundation\Vite;
 use Illuminate\Support\Str;
 use Nwidart\Modules\Contracts\RepositoryInterface;
@@ -10,22 +9,10 @@ use Nwidart\Modules\Exceptions\ModuleNotFoundException;
 
 class HelpersTest extends BaseTestCase
 {
-    /**
-     * @var Filesystem
-     */
-    private $finder;
-
-    /**
-     * @var string
-     */
-    private $modulePath;
-
     protected function setUp(): void
     {
         parent::setUp();
-        $this->finder = $this->app['files'];
         $this->createModule();
-        $this->modulePath = $this->getModuleAppPath();
     }
 
     protected function tearDown(): void
