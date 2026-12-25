@@ -82,7 +82,7 @@ The package does not scan `vendor/` by default. Enable scanning in the consuming
    ],
    ```
 
-   Use `base_path('vendor/acme/*')` to narrow the scan to your own vendor folder. See [Load modules from extra locations](/laravel-modules/guides/modules/scan-extra-locations/) for path matching rules.
+   Use `base_path('vendor/acme/*')` to narrow the scan to your own vendor folder. See [Load modules from extra locations](/guides/modules/scan-extra-locations/) for path matching rules.
 
 3. Remove any local `Modules/Blog` folder first, then install the package.
 
@@ -110,8 +110,8 @@ php artisan module:list
 
 ## Related
 
-- [`scan`](/laravel-modules/reference/configuration/#scan)
-- [`module.json` and the module `composer.json`](/laravel-modules/reference/module-json/)
-- [`module:enable`](/laravel-modules/reference/commands/module-management/#moduleenable)
-- [Install and update modules](/laravel-modules/guides/distribute/install-modules/)
-- [Load modules from extra locations](/laravel-modules/guides/modules/scan-extra-locations/)
+- [`scan`](/reference/configuration/#scan)
+- [`module.json` and the module `composer.json`](/reference/module-json/)
+- [`module:enable`](/reference/commands/module-management/#moduleenable)
+- [Install and update modules](/guides/distribute/install-modules/)
+- [Load modules from extra locations](/guides/modules/scan-extra-locations/)

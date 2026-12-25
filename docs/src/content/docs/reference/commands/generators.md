@@ -3,7 +3,7 @@ title: Generator commands
 description: Artisan commands that create modules and generate classes and files inside a module.
 ---
 
-This page lists `module:make`, the 41 `module:make-*` generators and `module:route-provider`. It also documents `module:generators`, which lists them. Commands that manage existing modules are in [Module management commands](/laravel-modules/reference/commands/module-management/).
+This page lists `module:make`, the 41 `module:make-*` generators and `module:route-provider`. It also documents `module:generators`, which lists them. Commands that manage existing modules are in [Module management commands](/reference/commands/module-management/).
 
 ## Shared behaviour
 
@@ -15,7 +15,7 @@ Except for `module:make` (which creates a whole module), every command on this p
 ### Arguments
 
 - `name` is the first argument. `module:make-controller` names it `controller` and `module:make-model` names it `model`. `module:make-event-provider` and `module:route-provider` take no name argument.
-- `module` is optional on every generator except `module:make-class`, where it is required. When omitted, the command uses the module stored by [`module:use`](/laravel-modules/reference/commands/module-management/#moduleuse). If none is stored or the stored module is missing, the command prints `No module given, and no module is set with module:use. Pass the module name, or run php artisan module:use <module> first.`, writes nothing, and exits with `1`.
+- `module` is optional on every generator except `module:make-class`, where it is required. When omitted, the command uses the module stored by [`module:use`](/reference/commands/module-management/#moduleuse). If none is stored or the stored module is missing, the command prints `No module given, and no module is set with module:use. Pass the module name, or run php artisan module:use <module> first.`, writes nothing, and exits with `1`.
 - An unknown module name prints `Module [Nope] does not exist.`, writes nothing, and exits with `1`.
 - Generators do not check whether the module is enabled.
 
@@ -27,7 +27,7 @@ Except for `module:make` (which creates a whole module), every command on this p
 
 ### Path and namespace
 
-- Target folder: `<module path>/<paths.generator.<key>.path>`. Each command's `<key>` is in its notes. See [Configuration](/laravel-modules/reference/configuration/#pathsgenerator).
+- Target folder: `<module path>/<paths.generator.<key>.path>`. Each command's `<key>` is in its notes. See [Configuration](/reference/configuration/#pathsgenerator).
 - Namespace: `<namespace>\<Module>\<generator namespace>`. The generator namespace uses `paths.generator.<key>.namespace` when set, else the generator path without `paths.app_folder`. Two exceptions apply:
   - `module:make-observer` ignores `paths.generator.observer.namespace` and always derives its namespace from `paths.generator.observer.path`.
   - `module:make-scope` derives its namespace from the last segment of `paths.generator.model.path` plus `\Scopes`.
@@ -62,7 +62,7 @@ The text output of a dry run starts with `Dry run: these files would be written.
   keep  /app/Modules/Blog/app/Http/Requests/PostRequest.php (exists)
 ```
 
-`--json` follows the [JSON output](/laravel-modules/reference/commands/#json-output) rules and prints one compact object. On a real run (`--json` without `--dry-run`), the command runs and writes as usual, with the same exit status. All its text output goes to stderr: task lines, `Module [X] created successfully.`, composer messages and hints. Stdout gets the JSON line at the end.
+`--json` follows the [JSON output](/reference/commands/#json-output) rules and prints one compact object. On a real run (`--json` without `--dry-run`), the command runs and writes as usual, with the same exit status. All its text output goes to stderr: task lines, `Module [X] created successfully.`, composer messages and hints. Stdout gets the JSON line at the end.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -167,14 +167,14 @@ php artisan module:make <name>... [-p|--plain] [--api] [--web] [--inertia] [--wi
   4. `--api` -> `api`
   5. Default -> `web`
   `--inertia` has no effect on a `plain` module.
-- The default [route stubs](/laravel-modules/guides/http/routes/) register only the `index` action for each web and API resource.
+- The default [route stubs](/guides/http/routes/) register only the `index` action for each web and API resource.
 - An existing module stops with `Module [<name>] already exists!` unless `--force` is given. With `--force`, the command deletes the existing module and creates it again. The same error appears, without `--force`, when the destination folder holds a `module.json` that the repository could not read (invalid JSON, or a different module name). This applies whether or not `modules.skip_broken_modules` is set.
 - Before writing anything, the command renders every stub. A JSON stub that renders invalid JSON stops the command and leaves any existing module intact.
 - If `composer.json` uses the app folder, every class generator path must sit inside `paths.app_folder` (or match its namespace when `paths.app_folder` is empty). Otherwise the command prints the offending keys and stops.
 - Execution order:
   1. Create every `paths.generator` folder with `generate` set to `true` (adding `.gitkeep` when `stubs.gitkeep` is `true`).
   2. Write `module.json`.
-  3. Unless `plain`, write `stubs.files` (see [Configuration](/laravel-modules/reference/configuration/#stubs)) and run the resource generators below.
+  3. Unless `plain`, write `stubs.files` (see [Configuration](/reference/configuration/#stubs)) and run the resource generators below.
   4. Set the module status in the activator.
 - Resource generators (skipped for `plain` modules):
   - `module:make-seed <Name> --master` (`<Name>DatabaseSeeder`) when `seeder.generate` is `true`.
@@ -184,7 +184,7 @@ php artisan module:make <name>... [-p|--plain] [--api] [--web] [--inertia] [--wi
   - `module:make-controller <Name>Controller` when `controller.generate` is `true` (with `--api` for API modules, `--inertia` for Inertia modules).
   - `module:make-inertia-page` for `Index`, `Create`, `Show`, and `Edit` when `--inertia` is passed.
 - A `plain` module also loses the default service provider from the `providers` list of `module.json`.
-- The module fires the `creating` and `created` [events](/laravel-modules/reference/api/events/).
+- The module fires the `creating` and `created` [events](/reference/api/events/).
 - At the end, the command runs `composer dump-autoload` in the application root. If Composer fails, the command prints the error and exits with `1`. The command exits with `1` too when no module was created.
 - A stub that still holds an unreplaced `$TOKEN$` after rendering prints a warning.
 
@@ -553,9 +553,9 @@ This command has no options besides `--force`.
 
 - Writes `EventServiceProvider.php` to the `provider` generator path (`paths.generator.provider.path`, default `app/Providers`).
 - Stub: `event-provider.stub`.
-- This command writes only the class. If you skipped it at creation, add `EventServiceProvider::class` to the main provider's `$providers` array and [map the listeners](/laravel-modules/guides/console-and-events/events-and-listeners/).
+- This command writes only the class. If you skipped it at creation, add `EventServiceProvider::class` to the main provider's `$providers` array and [map the listeners](/guides/console-and-events/events-and-listeners/).
 - The command has no `name` argument. `module:make` runs it when both `provider.generate` and `event-provider.generate` are `true` and you omit `--without-event-provider`. A config without the `event-provider` key follows the `provider` entry.
-- The generated provider registers only the listeners in its `$listen` array. It never discovers listeners. See [Listener discovery](/laravel-modules/reference/commands/generators/#listener-discovery).
+- The generated provider registers only the listeners in its `$listen` array. It never discovers listeners. See [Listener discovery](/reference/commands/generators/#listener-discovery).
 - Overrides `configureEmailVerification()` with an empty body. Without this override, each module provider would register `SendEmailVerificationNotification` on `Registered` again, sending duplicate verification emails.
 
 ```bash
@@ -676,10 +676,10 @@ This command has no options besides `--force`.
 
 **Notes**
 
-- Writes `<Name>.php` to `paths.generator.health.path` when set, otherwise `<paths.app_folder>Health` (default `app/Health`, namespace `Modules\<Module>\Health`). See [Configuration](/laravel-modules/reference/configuration/#default-entries).
+- Writes `<Name>.php` to `paths.generator.health.path` when set, otherwise `<paths.app_folder>Health` (default `app/Health`, namespace `Modules\<Module>\Health`). See [Configuration](/reference/configuration/#default-entries).
 - Stub: `health-indicator.stub`.
 - The command works without the actuator installed, but the generated class needs the actuator to be used.
-- The command does not edit the module service provider. It prints the line to add to the `$healthIndicators` property. The suggested key is the class name without a trailing `HealthIndicator`, in camel case. See [Report module health with the actuator](/laravel-modules/guides/production/health-checks/).
+- The command does not edit the module service provider. It prints the line to add to the `$healthIndicators` property. The suggested key is the class name without a trailing `HealthIndicator`, in camel case. See [Report module health with the actuator](/guides/production/health-checks/).
 
 ```bash
 php artisan module:make-health-indicator PaymentsHealthIndicator Blog
@@ -889,7 +889,7 @@ Laravel discovers listeners only in `app/Listeners` by default; `Modules/<Name>/
 - When using `php artisan event:cache`, re-cache after enabling or disabling a module.
 - Listing a discovered listener in `$listen` registers it twice.
 
-For setup steps, see [Register events and listeners](/laravel-modules/guides/console-and-events/events-and-listeners/).
+For setup steps, see [Register events and listeners](/guides/console-and-events/events-and-listeners/).
 
 ## module:make-mail
 
@@ -1178,7 +1178,7 @@ This command has no options besides `--force`.
 
 - Writes `<Name>.php` to the `command_replacements` generator path (`paths.generator.command_replacements.path`, default `app/Console/Replacements`).
 - Stub: `replacement.stub`.
-- The generated class extends `Nwidart\Modules\Support\ReplacementKeyCommand`. Its `handle()` body returns `strtolower($this->generator->getName())`, the lower-case module name. See [Generating a class](/laravel-modules/reference/stubs/#generating-a-class).
+- The generated class extends `Nwidart\Modules\Support\ReplacementKeyCommand`. Its `handle()` body returns `strtolower($this->generator->getName())`, the lower-case module name. See [Generating a class](/reference/stubs/#generating-a-class).
 
 ```bash
 php artisan module:make-replacement AppUrl Blog
@@ -1541,12 +1541,12 @@ This command has no arguments.
 
 | Name | Shortcut | Default | Description |
 | --- | --- | --- | --- |
-| `--json` |  | `false` | Print the generators as one JSON document. See [JSON output](/laravel-modules/reference/commands/#json-output). |
+| `--json` |  | `false` | Print the generators as one JSON document. See [JSON output](/reference/commands/#json-output). |
 
 **Notes**
 
 - Without `--json`, the command prints a table with the columns `Command`, `Group` and `Description`.
-- With `--json`, the command follows the [JSON output](/laravel-modules/reference/commands/#json-output) rules. The document is an object with one key, `generators`.
+- With `--json`, the command follows the [JSON output](/reference/commands/#json-output) rules. The document is an object with one key, `generators`.
 - Application-wide options (`--help`, `--quiet`, `--verbose`, `--ansi`, `--no-interaction`, `--env` and the like) are not listed.
 
 **Groups**

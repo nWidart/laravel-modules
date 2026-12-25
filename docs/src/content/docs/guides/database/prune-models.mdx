@@ -5,7 +5,7 @@ description: Make a model of a module prunable and delete its old records with m
 
 import { Steps } from '@astrojs/starlight/components';
 
-To delete `Post` records in the `Blog` module older than a year, make `Post` prunable and run `module:prune`. You need the `Post` model and `PostFactory` from [Add Eloquent models to a module](/laravel-modules/guides/database/models/).
+To delete `Post` records in the `Blog` module older than a year, make `Post` prunable and run `module:prune`. You need the `Post` model and `PostFactory` from [Add Eloquent models to a module](/guides/database/models/).
 
 Laravel's `model:prune` scans application models only. `module:prune` wraps it to find models inside modules.
 
@@ -80,7 +80,7 @@ Laravel's `model:prune` scans application models only. `module:prune` wraps it t
 
 ## Prune on a schedule
 
-Uncomment `configureSchedules()` in your module service provider to run `module:prune` daily (see [Schedule tasks from a module](/laravel-modules/guides/console-and-events/schedules/)):
+Uncomment `configureSchedules()` in your module service provider to run `module:prune` daily (see [Schedule tasks from a module](/guides/console-and-events/schedules/)):
 
 ```php title="Modules/Blog/app/Providers/BlogServiceProvider.php"
 protected function configureSchedules(Schedule $schedule): void
@@ -105,6 +105,6 @@ Short names (including sub-folders like `Archive/Post`) match across all selecte
 
 ## Related
 
-- [`module:prune`](/laravel-modules/reference/commands/module-management/#moduleprune): all options.
-- [Schedule tasks from a module](/laravel-modules/guides/console-and-events/schedules/)
-- [Add Eloquent models to a module](/laravel-modules/guides/database/models/)
+- [`module:prune`](/reference/commands/module-management/#moduleprune): all options.
+- [Schedule tasks from a module](/guides/console-and-events/schedules/)
+- [Add Eloquent models to a module](/guides/database/models/)

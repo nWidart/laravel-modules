@@ -12,7 +12,7 @@ description: Where to ask questions, report bugs and security problems, contribu
 
 Use the [private report form](https://github.com/nWidart/laravel-modules/security/advisories/new). You can also open it from the repository's Security tab with "Report a vulnerability". Do not post the details in a public issue, discussion or pull request. The full policy is in [SECURITY.md](https://github.com/nWidart/laravel-modules/blob/master/SECURITY.md).
 
-A security fix lands on `master` and, when the problem exists in version 12, on `12.x`. See [Version compatibility](/laravel-modules/upgrading/compatibility/).
+A security fix lands on `master` and, when the problem exists in version 12, on `12.x`. See [Version compatibility](/upgrading/compatibility/).
 
 ## Contribute code
 
@@ -24,7 +24,7 @@ Read [CONTRIBUTING.md](https://github.com/nWidart/laravel-modules/blob/master/CO
 
 ## Contribute to this documentation
 
-To add a package to the [community packages](/laravel-modules/ecosystem/community-packages/) list, open a pull request that changes that page. Each page has an edit link at the bottom that opens the Markdown file on GitHub. To run the site locally, see [docs/README.md](https://github.com/nWidart/laravel-modules/blob/master/docs/README.md). Update the matching documentation page in the same pull request whenever you change user-facing behaviour.
+To add a package to the [community packages](/ecosystem/community-packages/) list, open a pull request that changes that page. Each page has an edit link at the bottom that opens the Markdown file on GitHub. To run the site locally, see [docs/README.md](https://github.com/nWidart/laravel-modules/blob/master/docs/README.md). Update the matching documentation page in the same pull request whenever you change user-facing behaviour.
 
 ## Sponsor the project
 

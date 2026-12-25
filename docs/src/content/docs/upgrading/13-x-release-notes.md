@@ -3,7 +3,7 @@ title: Changes in 13.x
 description: What changed in laravel-modules 13.0, 13.1, 13.2, 13.3, and 13.4, and when you must act.
 ---
 
-This page lists user-visible changes in 13.x and states when you must act. It is compiled from `CHANGELOG.md` and GitHub releases. To upgrade from version 12, see [Upgrade from 12 to 13](/laravel-modules/upgrading/upgrade-to-13/).
+This page lists user-visible changes in 13.x and states when you must act. It is compiled from `CHANGELOG.md` and GitHub releases. To upgrade from version 12, see [Upgrade from 12 to 13](/upgrading/upgrade-to-13/).
 
 | Release | Date | What you may need to do |
 | --- | --- | --- |
@@ -53,7 +53,7 @@ Act only if you subclass these classes:
 
 ### Deprecated (removed in v14)
 
-Version 13.4.0 deprecates the Lumen classes (`LumenModulesServiceProvider`, `Lumen\LumenFileRepository`, `Lumen\Module`, [#2278](https://github.com/nWidart/laravel-modules/pull/2278)) and `FileRepository::getStubPath()`, `setStubPath()`, and `$stubPath`, which never had an effect ([#2260](https://github.com/nWidart/laravel-modules/pull/2260)). Use `modules.stubs.path` or `Stub::setBasePath()` instead. They remain in 13.x and are removed in v14. See [Deprecations](/laravel-modules/upgrading/deprecations/).
+Version 13.4.0 deprecates the Lumen classes (`LumenModulesServiceProvider`, `Lumen\LumenFileRepository`, `Lumen\Module`, [#2278](https://github.com/nWidart/laravel-modules/pull/2278)) and `FileRepository::getStubPath()`, `setStubPath()`, and `$stubPath`, which never had an effect ([#2260](https://github.com/nWidart/laravel-modules/pull/2260)). Use `modules.stubs.path` or `Stub::setBasePath()` instead. They remain in 13.x and are removed in v14. See [Deprecations](/upgrading/deprecations/).
 
 ### New in 13.4.0
 
@@ -137,11 +137,11 @@ Act only if you subclass these classes:
 
 ### Deprecated (removed in v14)
 
-Version 13.2.0 deprecates the unused legacy lifecycle API: `Module` and `FileRepository` boot/register methods, `ModuleEvent::BOOT` and `REGISTER`, `MigrationLoaderTrait`, `modules.register.*` config keys, and `ContractsServiceProvider` ([#2204](https://github.com/nWidart/laravel-modules/pull/2204), [#2196](https://github.com/nWidart/laravel-modules/pull/2196)). They remain in 13.x and are removed in v14. See [Deprecations](/laravel-modules/upgrading/deprecations/) for the full list and replacements.
+Version 13.2.0 deprecates the unused legacy lifecycle API: `Module` and `FileRepository` boot/register methods, `ModuleEvent::BOOT` and `REGISTER`, `MigrationLoaderTrait`, `modules.register.*` config keys, and `ContractsServiceProvider` ([#2204](https://github.com/nWidart/laravel-modules/pull/2204), [#2196](https://github.com/nWidart/laravel-modules/pull/2196)). They remain in 13.x and are removed in v14. See [Deprecations](/upgrading/deprecations/) for the full list and replacements.
 
 ### New in 13.2.0
 
-- `moduleRefreshPaths()` for hot reload of module views with Vite ([#2217](https://github.com/nWidart/laravel-modules/pull/2217)). See [Build module assets with Vite](/laravel-modules/guides/frontend/vite/).
+- `moduleRefreshPaths()` for hot reload of module views with Vite ([#2217](https://github.com/nWidart/laravel-modules/pull/2217)). See [Build module assets with Vite](/guides/frontend/vite/).
 
 The release includes additional bug fixes; the sections above cover every behaviour change.
 
@@ -156,7 +156,7 @@ You must act in two cases:
 
 Other changes needing no action:
 
-- Initial Laravel Boost files shipped under `.ai/laravel-modules/` ([#2156](https://github.com/nWidart/laravel-modules/pull/2156)); a post-13.3.0 change moved them to `resources/boost/` ([#2267](https://github.com/nWidart/laravel-modules/pull/2267)). See [Use the package with AI coding assistants](/laravel-modules/ecosystem/ai-assistants/).
+- Initial Laravel Boost files shipped under `.ai/laravel-modules/` ([#2156](https://github.com/nWidart/laravel-modules/pull/2156)); a post-13.3.0 change moved them to `resources/boost/` ([#2267](https://github.com/nWidart/laravel-modules/pull/2267)). See [Use the package with AI coding assistants](/ecosystem/ai-assistants/).
 - `module:migrate <Module>` no longer runs application migrations or migrations from similarly named modules ([#2171](https://github.com/nWidart/laravel-modules/pull/2171)).
 - `--pretend` works on `module:migrate-rollback` and `module:migrate-reset` ([#2175](https://github.com/nWidart/laravel-modules/pull/2175)).
 - Module translation loading no longer misses its namespace ([#2154](https://github.com/nWidart/laravel-modules/pull/2154)).

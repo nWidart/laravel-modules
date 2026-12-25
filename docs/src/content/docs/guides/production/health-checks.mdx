@@ -44,9 +44,9 @@ With `modules.skip_broken_modules` set to `true`, the indicator also reports `DO
 }
 ```
 
-This is the signal that a skipped module lost its routes and services. Alert on it. See [Skip broken modules](/laravel-modules/concepts/how-modules-boot/#skip-broken-modules).
+This is the signal that a skipped module lost its routes and services. Alert on it. See [Skip broken modules](/concepts/how-modules-boot/#skip-broken-modules).
 
-See [Actuator integration](/laravel-modules/reference/api/actuator/) for full indicator behavior, including long-lived processes and custom activators.
+See [Actuator integration](/reference/api/actuator/) for full indicator behavior, including long-lived processes and custom activators.
 
 ## Ship a health indicator from a module
 
@@ -106,7 +106,7 @@ Set `modules.actuator.enabled` to `false` in `config/modules.php` to disable bot
 ],
 ```
 
-This affects health indicators only. The `modules` actuator endpoint stays registered; see [Expose the modules on the actuator](/laravel-modules/guides/production/actuator-modules-endpoint/).
+This affects health indicators only. The `modules` actuator endpoint stays registered; see [Expose the modules on the actuator](/guides/production/actuator-modules-endpoint/).
 
 ## Cached configuration
 
@@ -130,9 +130,9 @@ The JSON response includes the `modules` component and any `module:blog:*` compo
 
 ## Related
 
-- [Actuator integration](/laravel-modules/reference/api/actuator/)
-- [Module service provider](/laravel-modules/reference/api/module-service-provider/)
-- [`module:make-health-indicator`](/laravel-modules/reference/commands/generators/#modulemake-health-indicator)
-- [`actuator` configuration](/laravel-modules/reference/configuration/#actuator)
-- [Expose the modules on the actuator](/laravel-modules/guides/production/actuator-modules-endpoint/)
-- [Deploy an application that uses modules](/laravel-modules/guides/production/deploy/)
+- [Actuator integration](/reference/api/actuator/)
+- [Module service provider](/reference/api/module-service-provider/)
+- [`module:make-health-indicator`](/reference/commands/generators/#modulemake-health-indicator)
+- [`actuator` configuration](/reference/configuration/#actuator)
+- [Expose the modules on the actuator](/guides/production/actuator-modules-endpoint/)
+- [Deploy an application that uses modules](/guides/production/deploy/)

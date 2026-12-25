@@ -7,7 +7,7 @@ This page lists five commands that do not manage a single module's lifecycle, ge
 
 ## Shared behaviour
 
-`module:composer-update` and `module:test` extend `BaseCommand`. It inherits the behaviour in [Module management commands](/laravel-modules/reference/commands/module-management/#shared-behaviour): variadic `module`, `--all` (`-a`), the interactive prompt, and exit status `1` on failure. `module:setup`, `module:v6:migrate`, and `module:update-phpunit-coverage` do not extend `BaseCommand`.
+`module:composer-update` and `module:test` extend `BaseCommand`. It inherits the behaviour in [Module management commands](/reference/commands/module-management/#shared-behaviour): variadic `module`, `--all` (`-a`), the interactive prompt, and exit status `1` on failure. `module:setup`, `module:v6:migrate`, and `module:update-phpunit-coverage` do not extend `BaseCommand`.
 
 Each entry lists its arguments and its options. A command without arguments and options has no separate example: its synopsis is the example.
 
@@ -55,7 +55,7 @@ php artisan module:composer-update [<module>...] [-a|--all]
 **Notes**
 
 - Looks for `<modules namespace>\<Module>\App\` or `<modules namespace>\<Module>\<app folder namespace>\` in `autoload.psr-4`. Replaces the key in place with `<modules namespace>\<Module>\`. Keeps the folder value, or sets `paths.app_folder` when empty.
-- A `composer.json` without such a key stays unchanged. The command does not run Composer. The new mapping takes effect when Composer regenerates the autoloader, which [`module:dump`](/laravel-modules/reference/commands/module-management/#moduledump) and `composer dump-autoload` do.
+- A `composer.json` without such a key stays unchanged. The command does not run Composer. The new mapping takes effect when Composer regenerates the autoloader, which [`module:dump`](/reference/commands/module-management/#moduledump) and `composer dump-autoload` do.
 - The file keeps its key order, its empty objects and its trailing newline.
 
 ```bash
@@ -132,7 +132,7 @@ Status `98` happens only when decoding the statuses file fails, in two cases:
 - The file is empty or holds only whitespace. `FileActivator` treats that as no statuses and boots, but the command's JSON decode fails.
 - The file holds invalid JSON and the active activator is not `FileActivator`. The command still reads the file named by `modules.activators.file.statuses-file`, and nothing else reads it at boot.
 
-With a custom activator and a valid statuses file, the command exits with `0`. With `FileActivator` and non-empty invalid JSON, the command never runs: `FileActivator` throws [`InvalidJsonException`](/laravel-modules/reference/api/exceptions/#invalidjsonexception) during boot and `artisan` exits with `1`.
+With a custom activator and a valid statuses file, the command exits with `0`. With `FileActivator` and non-empty invalid JSON, the command never runs: `FileActivator` throws [`InvalidJsonException`](/reference/api/exceptions/#invalidjsonexception) during boot and `artisan` exits with `1`.
 
 ## module:test
 
@@ -155,7 +155,7 @@ php artisan module:test [<module>...] [-a|--all] [--filter=<pattern>] [--paralle
 | `--all` | `-a` | `false` | Run the tests of every module, enabled or disabled. |
 | `--filter` |  |  | Run only the tests that match the pattern. Passed to the runner. |
 | `--parallel` |  | `false` | Run the tests in parallel. Passed to the runner. Needs `artisan test` or Pest. |
-| `--json` |  | `false` | Print the result as one JSON document. See [JSON output](/laravel-modules/reference/commands/#json-output). |
+| `--json` |  | `false` | Print the result as one JSON document. See [JSON output](/reference/commands/#json-output). |
 
 **Notes**
 

@@ -3,7 +3,7 @@ title: Create a module
 description: Generate a web, API, plain or Inertia module with module:make, create several at once, and set the author.
 ---
 
-To generate a new, enabled module in `Modules/Blog`, run `module:make`. Prerequisites: the package is installed (see [Installation](/laravel-modules/start-here/installation/)) and `composer` is on your `PATH`, because `module:make` runs `composer dump-autoload`.
+To generate a new, enabled module in `Modules/Blog`, run `module:make`. Prerequisites: the package is installed (see [Installation](/start-here/installation/)) and `composer` is on your `PATH`, because `module:make` runs `composer dump-autoload`.
 
 ## Create a web module
 
@@ -29,7 +29,7 @@ Pass a type flag to change the generated scaffold:
   php artisan module:make Blog --plain
   ```
 
-- **Inertia module (`--inertia`):** creates an Inertia controller and `Index`, `Create`, `Show`, and `Edit` pages in `resources/js/Pages`, without Blade views. The framework follows `inertia.frontend` in `config/modules.php` (default `vue`); see [Use Inertia in a module](/laravel-modules/guides/frontend/inertia/).
+- **Inertia module (`--inertia`):** creates an Inertia controller and `Index`, `Create`, `Show`, and `Edit` pages in `resources/js/Pages`, without Blade views. The framework follows `inertia.frontend` in `config/modules.php` (default `vue`); see [Use Inertia in a module](/guides/frontend/inertia/).
 
   ```bash
   php artisan module:make Blog --inertia
@@ -47,7 +47,7 @@ php artisan module:make Blog Shop --api
 
 ## Create a module that starts disabled
 
-Add `--disabled` (`-d`) to leave the new module disabled until you enable it with [`module:enable`](/laravel-modules/guides/modules/enable-and-disable-modules/):
+Add `--disabled` (`-d`) to leave the new module disabled until you enable it with [`module:enable`](/guides/modules/enable-and-disable-modules/):
 
 ```bash
 php artisan module:make Blog --disabled
@@ -84,13 +84,13 @@ Status / Name ........................................ Path / priority
 [Enabled] Blog ................................... Modules/Blog [0]
 ```
 
-Modules created with `--disabled` show `[Disabled]`. For web and API modules, run `php artisan route:list --name=blog` to see the generated `blog.index` web route (no authentication required) and `api.blog.index` API route (protected by `auth:sanctum`). See [Add routes to a module](/laravel-modules/guides/http/routes/) to enable more resource actions.
+Modules created with `--disabled` show `[Disabled]`. For web and API modules, run `php artisan route:list --name=blog` to see the generated `blog.index` web route (no authentication required) and `api.blog.index` API route (protected by `auth:sanctum`). See [Add routes to a module](/guides/http/routes/) to enable more resource actions.
 
 ## Related
 
-- [`module:make`](/laravel-modules/reference/commands/generators/#modulemake) and the other [generator commands](/laravel-modules/reference/commands/generators/)
-- [`composer` configuration keys](/laravel-modules/reference/configuration/#composer)
-- [Enable and disable modules](/laravel-modules/guides/modules/enable-and-disable-modules/)
-- [Delete a module](/laravel-modules/guides/modules/delete-a-module/)
-- [Change the folder layout of modules](/laravel-modules/guides/modules/change-the-folder-layout/)
-- [Anatomy of a module](/laravel-modules/concepts/module-anatomy/): what `module:make` generates and why
+- [`module:make`](/reference/commands/generators/#modulemake) and the other [generator commands](/reference/commands/generators/)
+- [`composer` configuration keys](/reference/configuration/#composer)
+- [Enable and disable modules](/guides/modules/enable-and-disable-modules/)
+- [Delete a module](/guides/modules/delete-a-module/)
+- [Change the folder layout of modules](/guides/modules/change-the-folder-layout/)
+- [Anatomy of a module](/concepts/module-anatomy/): what `module:make` generates and why

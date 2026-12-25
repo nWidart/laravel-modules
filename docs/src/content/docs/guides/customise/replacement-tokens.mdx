@@ -5,7 +5,7 @@ description: Define a $TOKEN$ whose value a PHP class computes when module:make 
 
 import { Steps } from '@astrojs/starlight/components';
 
-To compute a custom placeholder such as `$TABLE_PREFIX$` when `module:make` renders stubs, create a replacement class and register it in `stubs.replacements`. Prerequisites: an existing `Blog` module, plus published and enabled stubs (complete steps 1–3 of [Customise the generator stubs](/laravel-modules/guides/customise/stubs/)).
+To compute a custom placeholder such as `$TABLE_PREFIX$` when `module:make` renders stubs, create a replacement class and register it in `stubs.replacements`. Prerequisites: an existing `Blog` module, plus published and enabled stubs (complete steps 1–3 of [Customise the generator stubs](/guides/customise/stubs/)).
 
 <Steps>
 
@@ -75,9 +75,9 @@ Replacement classes apply only to stubs rendered by `module:make` (`stubs.files`
 
 ## Related
 
-- [Custom replacement classes](/laravel-modules/reference/stubs/#custom-replacement-classes) and [built-in replacement keys](/laravel-modules/reference/stubs/#built-in-replacement-keys)
-- [`ReplacementKeyCommand`](/laravel-modules/reference/api/contracts/#replacementkeycommand)
-- [`module:make-replacement`](/laravel-modules/reference/commands/generators/#modulemake-replacement)
-- [`stubs.replacements`](/laravel-modules/reference/configuration/#default-stubsreplacements)
-- [Customise the generator stubs](/laravel-modules/guides/customise/stubs/)
-- [Generators and stubs](/laravel-modules/concepts/generators-and-stubs/)
+- [Custom replacement classes](/reference/stubs/#custom-replacement-classes) and [built-in replacement keys](/reference/stubs/#built-in-replacement-keys)
+- [`ReplacementKeyCommand`](/reference/api/contracts/#replacementkeycommand)
+- [`module:make-replacement`](/reference/commands/generators/#modulemake-replacement)
+- [`stubs.replacements`](/reference/configuration/#default-stubsreplacements)
+- [Customise the generator stubs](/guides/customise/stubs/)
+- [Generators and stubs](/concepts/generators-and-stubs/)

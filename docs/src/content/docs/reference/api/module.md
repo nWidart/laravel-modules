@@ -3,7 +3,7 @@ title: Module class
 description: Every public method of a module instance and of the Json class, with signature, return type and behaviour.
 ---
 
-This page lists the public methods of one module (`Nwidart\Modules\Module`) and of `Nwidart\Modules\Json`, the class that reads `module.json` and `composer.json`. To find modules, see [Module facade and repository](/laravel-modules/reference/api/repository/).
+This page lists the public methods of one module (`Nwidart\Modules\Module`) and of `Nwidart\Modules\Json`, the class that reads `module.json` and `composer.json`. To find modules, see [Module facade and repository](/reference/api/repository/).
 
 ## Classes
 
@@ -11,7 +11,7 @@ This page lists the public methods of one module (`Nwidart\Modules\Module`) and 
 | --- | --- |
 | `Nwidart\Modules\Module` | Abstract class. Uses `Illuminate\Support\Traits\Macroable`. |
 | `Nwidart\Modules\Laravel\Module` | The class the repository creates. It implements the three abstract methods `getCachedServicesPath()`, `registerProviders()` and `registerAliases()`. |
-| `Nwidart\Modules\Lumen\Module` | Deprecated class for Lumen, removed in v14. Not covered here. See [Deprecations](/laravel-modules/upgrading/deprecations/). |
+| `Nwidart\Modules\Lumen\Module` | Deprecated class for Lumen, removed in v14. Not covered here. See [Deprecations](/upgrading/deprecations/). |
 
 The repository creates a module with `new Module(Container $app, string $name, string $path)` and gives it the decoded `module.json`.
 
@@ -66,7 +66,7 @@ $blog->json()->set('priority', 5)->save();
 
 ## Status
 
-The module asks the activator (see `activators` in [Configuration](/laravel-modules/reference/configuration/#activators)). The module itself stores nothing.
+The module asks the activator (see `activators` in [Configuration](/reference/configuration/#activators)). The module itself stores nothing.
 
 | Signature | Returns | Description |
 | --- | --- | --- |
@@ -82,7 +82,7 @@ The module asks the activator (see `activators` in [Configuration](/laravel-modu
 | `enable()` | `void` | Fires `enabling`, enables the module through the activator, fires `enabled`. |
 | `disable()` | `void` | Fires `disabling`, disables the module through the activator, fires `disabled`. |
 | `delete()` | `bool` | Fires `deleting`, removes the activator status, deletes the module folder, and fires `deleted`. Returns whether folder deletion succeeded. Does not clear the repository scan cache (unlike `Repository::delete()`). |
-| `fireEvent(string $event)` | `void` | Dispatches the event `modules.<lowername>.<event>` with the module as payload. See [Events](/laravel-modules/reference/api/events/). |
+| `fireEvent(string $event)` | `void` | Dispatches the event `modules.<lowername>.<event>` with the module as payload. See [Events](/reference/api/events/). |
 | `registerAliases()` | `void` | Registers the `aliases` of `module.json` with Laravel's `AliasLoader`. Abstract in `Module`. |
 | `registerProviders()` | `void` | Loads the `providers` of `module.json` through Laravel's `ProviderRepository`. Abstract in `Module`. |
 
@@ -126,7 +126,7 @@ $json->get('name'); // Blog
 
 | Signature | Returns | Description |
 | --- | --- | --- |
-| `new Json($path, ?Filesystem $filesystem = null)` | `Json` | Reads and decodes the file. Throws [`InvalidJsonException`](/laravel-modules/reference/api/exceptions/#invalidjsonexception) when the content is not valid JSON, and Laravel's `FileNotFoundException` when the file does not exist. |
+| `new Json($path, ?Filesystem $filesystem = null)` | `Json` | Reads and decodes the file. Throws [`InvalidJsonException`](/reference/api/exceptions/#invalidjsonexception) when the content is not valid JSON, and Laravel's `FileNotFoundException` when the file does not exist. |
 | `static make(string $path, ?Filesystem $filesystem = null)` | `static` | Creates an instance. |
 | `get(string $key, mixed $default = null)` | `mixed` | A top-level attribute. |
 | `__get(string $key)` | `mixed` | `$json->name` is the same as `get('name')`. |

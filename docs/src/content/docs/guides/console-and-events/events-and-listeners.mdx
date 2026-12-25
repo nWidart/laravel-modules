@@ -79,9 +79,9 @@ Keep these rules in mind when using event discovery:
 
 - `withEvents(discover: [...])` replaces Laravel's default path, so include `app/Listeners` alongside your module glob.
 - The package resolves module listener file paths to their module class names automatically.
-- Globs match disabled modules as well (see [Module status and activators](/laravel-modules/concepts/status-and-activators/)).
+- Globs match disabled modules as well (see [Module status and activators](/concepts/status-and-activators/)).
 - Do not list a discovered listener in `$listen`, or it runs twice.
-- Re-run `php artisan event:cache` after changing mappings. See [Changes in 13.x](/laravel-modules/upgrading/13-x-release-notes/#behaviour-changes).
+- Re-run `php artisan event:cache` after changing mappings. See [Changes in 13.x](/upgrading/13-x-release-notes/#behaviour-changes).
 
 ## Register a listener without `EventServiceProvider`
 
@@ -102,6 +102,6 @@ public function boot(): void
 
 ## Related
 
-- [`module:make-event`](/laravel-modules/reference/commands/generators/#modulemake-event), [`module:make-listener`](/laravel-modules/reference/commands/generators/#modulemake-listener) and [`module:make-event-provider`](/laravel-modules/reference/commands/generators/#modulemake-event-provider)
-- [React to module lifecycle events](/laravel-modules/guides/console-and-events/lifecycle-events/)
-- [Add Artisan commands to a module](/laravel-modules/guides/console-and-events/commands/)
+- [`module:make-event`](/reference/commands/generators/#modulemake-event), [`module:make-listener`](/reference/commands/generators/#modulemake-listener) and [`module:make-event-provider`](/reference/commands/generators/#modulemake-event-provider)
+- [React to module lifecycle events](/guides/console-and-events/lifecycle-events/)
+- [Add Artisan commands to a module](/guides/console-and-events/commands/)

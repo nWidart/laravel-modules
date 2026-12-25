@@ -42,7 +42,7 @@ Commit three things before deploying:
    composer install --no-dev --optimize-autoloader --no-interaction
    ```
 
-2. Build assets using the workflow from [Build module assets with Vite](/laravel-modules/guides/frontend/vite/). Ensure `modules_statuses.json` is in place first, because the root Vite loader reads it to find enabled modules.
+2. Build assets using the workflow from [Build module assets with Vite](/guides/frontend/vite/). Ensure `modules_statuses.json` is in place first, because the root Vite loader reads it to find enabled modules.
 
    For one root Vite build:
 
@@ -89,7 +89,7 @@ Commit three things before deploying:
    php artisan optimize
    ```
 
-   If `optimize` runs out of memory while caching routes, check `php artisan route:list` for unused resource routes. In older modules, limit each resource to the actions you use, for example [`->only('index')`](/laravel-modules/guides/http/routes/). Updating the package leaves your existing route files in place.
+   If `optimize` runs out of memory while caching routes, check `php artisan route:list` for unused resource routes. In older modules, limit each resource to the actions you use, for example [`->only('index')`](/guides/http/routes/). Updating the package leaves your existing route files in place.
 
    With cached config, module providers skip scanning module `config/` directories on web requests. Re-run `php artisan optimize` whenever you enable, disable, or add a module on a server with cached routes.
 
@@ -113,7 +113,7 @@ To force a rebuild manually, delete the file (`php artisan optimize:clear` does 
 rm bootstrap/cache/modules.php
 ```
 
-See [How modules boot](/laravel-modules/concepts/how-modules-boot/#what-is-cached) for full details on what the package caches.
+See [How modules boot](/concepts/how-modules-boot/#what-is-cached) for full details on what the package caches.
 
 ## Deploy to Laravel Vapor
 
@@ -136,11 +136,11 @@ php artisan route:list
 
 ## Related
 
-- [`vapor_maintenance_mode` and `activators`](/laravel-modules/reference/configuration/)
-- [`module:publish`](/laravel-modules/reference/commands/publish/#modulepublish)
-- [`module:migrate`](/laravel-modules/reference/commands/database/#modulemigrate)
-- [Installation](/laravel-modules/start-here/installation/)
-- [Build module assets with Vite](/laravel-modules/guides/frontend/vite/)
-- [Prohibit destructive commands in production](/laravel-modules/guides/production/prohibit-destructive-commands/)
-- [Expose the modules on the actuator](/laravel-modules/guides/production/actuator-modules-endpoint/): read the modules of a deployed application over HTTP
-- [How modules boot](/laravel-modules/concepts/how-modules-boot/#what-is-cached) and [Module status and activators](/laravel-modules/concepts/status-and-activators/#commit-the-file-or-keep-it-per-environment): what is cached, and whether to commit the statuses file
+- [`vapor_maintenance_mode` and `activators`](/reference/configuration/)
+- [`module:publish`](/reference/commands/publish/#modulepublish)
+- [`module:migrate`](/reference/commands/database/#modulemigrate)
+- [Installation](/start-here/installation/)
+- [Build module assets with Vite](/guides/frontend/vite/)
+- [Prohibit destructive commands in production](/guides/production/prohibit-destructive-commands/)
+- [Expose the modules on the actuator](/guides/production/actuator-modules-endpoint/): read the modules of a deployed application over HTTP
+- [How modules boot](/concepts/how-modules-boot/#what-is-cached) and [Module status and activators](/concepts/status-and-activators/#commit-the-file-or-keep-it-per-environment): what is cached, and whether to commit the statuses file

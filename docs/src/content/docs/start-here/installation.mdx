@@ -10,7 +10,7 @@ To use Laravel Modules, install the package with Composer and register module au
 ## Requirements
 
 - PHP 8.3 or later, with the `dom`, `json`, and `simplexml` extensions.
-- Laravel 13 for version 13.x. See [Version compatibility](/laravel-modules/upgrading/compatibility/) for other Laravel releases, Composer constraints, PHP versions, and support.
+- Laravel 13 for version 13.x. See [Version compatibility](/upgrading/compatibility/) for other Laravel releases, Composer constraints, PHP versions, and support.
 
 ## Install the package
 
@@ -57,7 +57,7 @@ To use Laravel Modules, install the package with Composer and register module au
    },
    ```
 
-   Match the glob to the folder in `paths.modules` ([Configuration](/laravel-modules/reference/configuration/#paths)). The plugin merges each module's `composer.json` into the application's autoload configuration. See [Autoloading and the Composer merge plugin](/laravel-modules/concepts/autoloading/) for details.
+   Match the glob to the folder in `paths.modules` ([Configuration](/reference/configuration/#paths)). The plugin merges each module's `composer.json` into the application's autoload configuration. See [Autoloading and the Composer merge plugin](/concepts/autoloading/) for details.
 
 3. Regenerate the autoloader.
 
@@ -71,7 +71,7 @@ To use Laravel Modules, install the package with Composer and register module au
    php artisan vendor:publish --provider="Nwidart\Modules\LaravelModulesServiceProvider" --tag=config
    ```
 
-   The package works without publishing it. See [Configuration](/laravel-modules/reference/configuration/) for every key.
+   The package works without publishing it. See [Configuration](/reference/configuration/) for every key.
 
 5. Check the install.
 
@@ -89,6 +89,6 @@ To use Laravel Modules, install the package with Composer and register module au
 
 If you used the `"Modules\\": "Modules/"` autoload entry from an older version, remove it from `composer.json`.
 
-To build your first module, continue with [Your first module](/laravel-modules/start-here/first-module/).
+To build your first module, continue with [Your first module](/start-here/first-module/).
 
-If you work with a coding agent such as Claude Code, Codex or Cursor, install the package's agent skills too. [Work with a coding agent](/laravel-modules/start-here/work-with-an-agent/) shows how, with sample prompts.
+If you work with a coding agent such as Claude Code, Codex or Cursor, install the package's agent skills too. [Work with a coding agent](/start-here/work-with-an-agent/) shows how, with sample prompts.

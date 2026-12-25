@@ -3,7 +3,7 @@ title: Module facade and repository
 description: Every public method of the Module facade and of the repository behind it, with signature, return type and behaviour.
 ---
 
-This page lists the public methods of the `Module` facade and of the repository it calls. To work with a single module, see [Module class](/laravel-modules/reference/api/module/).
+This page lists the public methods of the `Module` facade and of the repository it calls. To work with a single module, see [Module class](/reference/api/module/).
 
 ## Where the methods come from
 
@@ -41,9 +41,9 @@ A module is an instance of `Nwidart\Modules\Module`. The repository indexes modu
 | `getOrdered(string $direction = 'asc')` | `array<string, Module>` | The enabled modules only, sorted by the `priority` field of `module.json`. `'desc'` reverses the order. Any other value sorts ascending. |
 | `count()` | `int` | The number of modules in the `all()` list. |
 | `find(string $name)` | `Module\|null` | The module with that name, or `null`. See [Name matching](#name-matching). |
-| `findOrFail(string $name)` | `Module` | Like `find()`. Throws [`ModuleNotFoundException`](/laravel-modules/reference/api/exceptions/#modulenotfoundexception) with the message `Module [<name>] does not exist!`. |
+| `findOrFail(string $name)` | `Module` | Like `find()`. Throws [`ModuleNotFoundException`](/reference/api/exceptions/#modulenotfoundexception) with the message `Module [<name>] does not exist!`. |
 | `has($name)` | `bool` | `true` when `find()` returns a module. Not in the interface. |
-| `getBrokenModules()` | `array<string, string>` | The modules skipped because they are broken, as label => reason. The label is the module name, or for an invalid `module.json` its folder name (its directory relative to the base path, such as `extra-modules/Blog`, when that name is already taken by a listed module). Empty unless `modules.skip_broken_modules` is `true`. A `FileRepository` method, not in the interface. See [Skip broken modules](/laravel-modules/concepts/how-modules-boot/#skip-broken-modules). |
+| `getBrokenModules()` | `array<string, string>` | The modules skipped because they are broken, as label => reason. The label is the module name, or for an invalid `module.json` its folder name (its directory relative to the base path, such as `extra-modules/Blog`, when that name is already taken by a listed module). Empty unless `modules.skip_broken_modules` is `true`. A `FileRepository` method, not in the interface. See [Skip broken modules](/concepts/how-modules-boot/#skip-broken-modules). |
 | `getModuleJsonFiles()` | `list<array{path: string, json: Json}>` | Every `module.json` found in the scan paths, each decoded once, in glob order. `ModuleManifest` reads this list. Not in the interface. |
 
 ### Name matching
@@ -61,7 +61,7 @@ When a lookup finds nothing and the scan paths changed since the last scan, `fin
 | `enable(string $name)` | `void` | Calls `Module::enable()` on the module. Throws `ModuleNotFoundException` for an unknown module. Not in the interface. |
 | `disable(string $name)` | `void` | Calls `Module::disable()` on the module. Throws `ModuleNotFoundException` for an unknown module. Not in the interface. |
 
-Enabling and disabling fire the module events. See [Events](/laravel-modules/reference/api/events/). With the default `FileActivator`, a module that has no stored status counts as disabled.
+Enabling and disabling fire the module events. See [Events](/reference/api/events/). With the default `FileActivator`, a module that has no stored status counts as disabled.
 
 ## Paths and assets
 
@@ -74,7 +74,7 @@ Enabling and disabling fire the module events. See [Events](/laravel-modules/ref
 | `getModulePath(string $moduleName)` | `string` | The module folder, with a trailing `/`. For a missing module, returns `<getPath()>/<StudlyName>/`. Never throws. |
 | `assetPath(string $module)` | `string` | `modules.paths.assets`, `/`, and the module name as given. |
 | `getAssetsPath()` | `string` | `modules.paths.assets`. Not in the interface. |
-| `asset(string $asset)` | `string` | Protocol-relative URL (`//...`) for `module:path`. Throws [`InvalidAssetPath`](/laravel-modules/reference/api/exceptions/#invalidassetpath) without `:`. Text before the first `:` is the module name; the rest is the path (which may contain `:`). Not in the interface. |
+| `asset(string $asset)` | `string` | Protocol-relative URL (`//...`) for `module:path`. Throws [`InvalidAssetPath`](/reference/api/exceptions/#invalidassetpath) without `:`. Text before the first `:` is the module name; the rest is the path (which may contain `:`). Not in the interface. |
 | `getFiles()` | `Illuminate\Filesystem\Filesystem` | The filesystem instance. |
 | `config(string $key, mixed $default = null)` | `mixed` | `config('modules.'.$key, $default)`. |
 
@@ -84,12 +84,12 @@ Module::asset('blog:css/app.css'); // //example.test/modules/blog/css/app.css
 
 ## The used module
 
-`module:use` stores one module name in the file `storage/app/modules/modules.used`. The name stays until `module:unuse` deletes the file, so it applies to every later command, not to one terminal session. Generator commands read it when no module is given. See [`module:use`](/laravel-modules/reference/commands/module-management/#moduleuse). The methods are not in the interface.
+`module:use` stores one module name in the file `storage/app/modules/modules.used`. The name stays until `module:unuse` deletes the file, so it applies to every later command, not to one terminal session. Generator commands read it when no module is given. See [`module:use`](/reference/commands/module-management/#moduleuse). The methods are not in the interface.
 
 | Signature | Returns | Description |
 | --- | --- | --- |
 | `setUsed($name)` | `void` | Writes the module name to `storage/app/modules/modules.used` and fires the `used` event. Throws `ModuleNotFoundException` for an unknown module. |
-| `forgetUsed()` | `void` | Deletes the `modules.used` file and fires the `unused` event on the module that was in use. It takes no argument. It fires no event when no module is in use or the stored name matches no module. See [`module:unuse`](/laravel-modules/reference/commands/module-management/#moduleunuse). |
+| `forgetUsed()` | `void` | Deletes the `modules.used` file and fires the `unused` event on the module that was in use. It takes no argument. It fires no event when no module is in use or the stored name matches no module. See [`module:unuse`](/reference/commands/module-management/#moduleunuse). |
 | `getUsedNow()` | `string` | The studly-case name of the used module. Throws `ModuleNotFoundException` when no module is used. |
 | `getUsedStoragePath()` | `string` | The path of `modules.used`. Creates the folder and an empty file when they do not exist. |
 
@@ -99,13 +99,13 @@ Module::asset('blog:css/app.css'); // //example.test/modules/blog/css/app.css
 | --- | --- | --- |
 | `delete(string $name)` | `bool` | Deletes the module with `Module::delete()`, then calls `resetModules()`. Returns the result of the directory removal. Throws `ModuleNotFoundException` for an unknown module. |
 | `install(string $name, string $version = '', string $type = 'composer', bool $subtree = false)` | `Symfony\Component\Process\Process` | Runs the installer and returns the finished process. An empty `$version` installs `dev-master` with `composer` and `master` with `git`. Not in the interface. |
-| `update(string $module)` | `void` | Runs [`module:update`](/laravel-modules/reference/commands/module-management/#moduleupdate) for one module: `composer require` for `require`, `composer require --dev` for `require-dev`, and merges `scripts` into the root `composer.json`. Does not run `composer update`. Not in the interface. |
+| `update(string $module)` | `void` | Runs [`module:update`](/reference/commands/module-management/#moduleupdate) for one module: `composer require` for `require`, `composer require --dev` for `require-dev`, and merges `scripts` into the root `composer.json`. Does not run `composer update`. Not in the interface. |
 
 ## Stubs and cache
 
 | Signature | Returns | Description |
 | --- | --- | --- |
-| `getStubPath()` | `string\|null` | Deprecated, removed in v14. Returns the `setStubPath()` value, else `modules.stubs.path` when `modules.stubs.enabled` is `true`, else `null`. Unused by the package; generators use `Stub::setBasePath()`. See [Stubs and placeholders](/laravel-modules/reference/stubs/). |
+| `getStubPath()` | `string\|null` | Deprecated, removed in v14. Returns the `setStubPath()` value, else `modules.stubs.path` when `modules.stubs.enabled` is `true`, else `null`. Unused by the package; generators use `Stub::setBasePath()`. See [Stubs and placeholders](/reference/stubs/). |
 | `setStubPath(string $stubPath)` | `static` | Deprecated, removed in v14. Stores the stub path for `getStubPath()`. |
 | `resetModules()` | `static` | Forgets the scan result. The next call scans the `module.json` files again. Not in the interface. |
 
@@ -113,7 +113,7 @@ Module::asset('blog:css/app.css'); // //example.test/modules/blog/css/app.css
 
 `scan()` and `ModuleManifest` keep their results per instance, not in static properties. Both are container singletons, so an application reads each `module.json` once. A new test application starts with an empty cache.
 
-With [`module:cache`](/laravel-modules/reference/commands/module-management/#modulecache), web requests can load that scan from disk. `resetModules()` bypasses the snapshot for the rest of this repository instance. It leaves the file in place for other requests. After external changes, rebuild or clear it too.
+With [`module:cache`](/reference/commands/module-management/#modulecache), web requests can load that scan from disk. `resetModules()` bypasses the snapshot for the rest of this repository instance. It leaves the file in place for other requests. After external changes, rebuild or clear it too.
 
 | Operation | Effect on the cache |
 | --- | --- |
@@ -152,7 +152,7 @@ A static method of the facade, not a repository method. It is the package counte
 | `MigrateRollbackCommand` | `module:migrate-rollback` |
 | `ModuleDeleteCommand` | `module:delete` |
 
-Each of these commands has its own flag, so you can prohibit one command and leave the others. A prohibited command prints `This command is prohibited from running in this environment.` and exits with status `1`. `--force` does not lift the prohibition. See [ConfirmableCommand](/laravel-modules/reference/api/contracts/#confirmablecommand).
+Each of these commands has its own flag, so you can prohibit one command and leave the others. A prohibited command prints `This command is prohibited from running in this environment.` and exits with status `1`. `--force` does not lift the prohibition. See [ConfirmableCommand](/reference/api/contracts/#confirmablecommand).
 
 ```php
 // In the boot() method of a service provider.

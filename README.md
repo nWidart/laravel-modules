@@ -104,11 +104,11 @@ Older Laravel versions use the matching major: 5.4 uses ^1.0, 5.5 uses ^2.0, thr
 
 ## Documentation
 
-Full documentation: [https://nwidart.github.io/laravel-modules/](https://nwidart.github.io/laravel-modules/).
+Full documentation: [https://laravel-modules.nwidart.com/](https://laravel-modules.nwidart.com/).
 
-- [Installation](https://nwidart.github.io/laravel-modules/start-here/installation/)
-- [Your first module](https://nwidart.github.io/laravel-modules/start-here/first-module/)
-- [Artisan commands](https://nwidart.github.io/laravel-modules/reference/commands/)
+- [Installation](https://laravel-modules.nwidart.com/start-here/installation/)
+- [Your first module](https://laravel-modules.nwidart.com/start-here/first-module/)
+- [Artisan commands](https://laravel-modules.nwidart.com/reference/commands/)
 
 ## Agent skills
 
@@ -118,7 +118,7 @@ The repository is also a Claude Code plugin marketplace. Its `laravel-modules` p
 /plugin install laravel-modules --marketplace nWidart/laravel-modules
 ```
 
-The skills are plain `SKILL.md` files in [`plugins/laravel-modules/skills`](plugins/laravel-modules/skills), so other agents that read Agent Skills can use them too. See [Use the package with AI coding assistants](https://nwidart.github.io/laravel-modules/ecosystem/ai-assistants/).
+The skills are plain `SKILL.md` files in [`plugins/laravel-modules/skills`](plugins/laravel-modules/skills), so other agents that read Agent Skills can use them too. See [Use the package with AI coding assistants](https://laravel-modules.nwidart.com/ecosystem/ai-assistants/).
 
 ## Related tools
 

@@ -15,7 +15,7 @@ The repository is a Claude Code plugin marketplace with one plugin, `laravel-mod
 
 Each skill keeps its details in reference files that the agent reads only when the task needs them.
 
-For sample prompts for each skill, see [Work with a coding agent](/laravel-modules/start-here/work-with-an-agent/).
+For sample prompts for each skill, see [Work with a coding agent](/start-here/work-with-an-agent/).
 
 ## Install in Claude Code
 
@@ -48,10 +48,10 @@ This site publishes plain-text versions of the documentation at the site root:
 
 | File | URL |
 | --- | --- |
-| `llms.txt` | https://nwidart.github.io/laravel-modules/llms.txt |
-| `llms-full.txt` | https://nwidart.github.io/laravel-modules/llms-full.txt |
-| `llms-small.txt` | https://nwidart.github.io/laravel-modules/llms-small.txt |
+| `llms.txt` | https://laravel-modules.nwidart.com/llms.txt |
+| `llms-full.txt` | https://laravel-modules.nwidart.com/llms-full.txt |
+| `llms-small.txt` | https://laravel-modules.nwidart.com/llms-small.txt |
 
 Point your assistant at one of these files when it needs full documentation context. `llms-small.txt` is the compact version. The site build generates all three from these pages.
 
-When an assistant disagrees with [Artisan commands](/laravel-modules/reference/commands/) or [Configuration](/laravel-modules/reference/configuration/), trust those reference pages: they are verified against the source code.
+When an assistant disagrees with [Artisan commands](/reference/commands/) or [Configuration](/reference/configuration/), trust those reference pages: they are verified against the source code.

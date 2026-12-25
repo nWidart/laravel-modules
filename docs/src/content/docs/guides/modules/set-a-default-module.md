@@ -51,7 +51,7 @@ ERROR  No module given, and no module is set with module:use. Pass the module na
 
 ## Related
 
-- [`module:use`](/laravel-modules/reference/commands/module-management/#moduleuse) and [`module:unuse`](/laravel-modules/reference/commands/module-management/#moduleunuse)
-- [Generator commands: shared behaviour](/laravel-modules/reference/commands/generators/#shared-behaviour)
-- [The used module](/laravel-modules/reference/api/repository/#the-used-module)
-- [Create a module](/laravel-modules/guides/modules/create-a-module/)
+- [`module:use`](/reference/commands/module-management/#moduleuse) and [`module:unuse`](/reference/commands/module-management/#moduleunuse)
+- [Generator commands: shared behaviour](/reference/commands/generators/#shared-behaviour)
+- [The used module](/reference/api/repository/#the-used-module)
+- [Create a module](/guides/modules/create-a-module/)

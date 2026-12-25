@@ -99,21 +99,21 @@ The $LOWER_NAME$ module.
 
 Run `php artisan module:make Shop` and verify `Modules/Shop/README.md` exists.
 
-If a stub key is omitted from `stubs.replacements`, `module:make` prints a warning and leaves its `$TOKEN$` placeholders unreplaced. To define custom tokens, see [Add your own stub placeholders](/laravel-modules/guides/customise/replacement-tokens/).
+If a stub key is omitted from `stubs.replacements`, `module:make` prints a warning and leaves its `$TOKEN$` placeholders unreplaced. To define custom tokens, see [Add your own stub placeholders](/guides/customise/replacement-tokens/).
 
 ## Go back to the package stubs
 
 Set `stubs.enabled` to `false` so the package ignores `stubs.path`.
 
-Before disabling custom stubs, remove custom `stubs.files` entries (such as `readme`) that exist only in your published folder. Otherwise `module:make` fails when trying to open them. Any custom generator that depends on a stub in your published folder fails the same way (see [Add your own module commands and generators](/laravel-modules/guides/customise/custom-commands/)).
+Before disabling custom stubs, remove custom `stubs.files` entries (such as `readme`) that exist only in your published folder. Otherwise `module:make` fails when trying to open them. Any custom generator that depends on a stub in your published folder fails the same way (see [Add your own module commands and generators](/guides/customise/custom-commands/)).
 
 Changes to `stubs.files` remain active even when `stubs.enabled` is `false`. Restore removed entries like `'vite'` and `'package'` if you want them generated again.
 
 ## Related
 
-- [Stubs and placeholders](/laravel-modules/reference/stubs/): the stub list, placeholders and lookup rules
-- [`stubs` configuration keys](/laravel-modules/reference/configuration/#stubs)
-- [`vendor:publish` tags](/laravel-modules/reference/commands/publish/#vendorpublish-tags)
-- [Add your own stub placeholders](/laravel-modules/guides/customise/replacement-tokens/)
-- [Add your own module commands and generators](/laravel-modules/guides/customise/custom-commands/)
-- [Generators and stubs](/laravel-modules/concepts/generators-and-stubs/): how a stub becomes a file, and why a published copy never changes by itself
+- [Stubs and placeholders](/reference/stubs/): the stub list, placeholders and lookup rules
+- [`stubs` configuration keys](/reference/configuration/#stubs)
+- [`vendor:publish` tags](/reference/commands/publish/#vendorpublish-tags)
+- [Add your own stub placeholders](/guides/customise/replacement-tokens/)
+- [Add your own module commands and generators](/guides/customise/custom-commands/)
+- [Generators and stubs](/concepts/generators-and-stubs/): how a stub becomes a file, and why a published copy never changes by itself

@@ -5,7 +5,7 @@ description: Define scheduled tasks in the module provider with configureSchedul
 
 import { Steps } from '@astrojs/starlight/components';
 
-To run a task from the `Blog` module on a schedule, override `configureSchedules()` in the module service provider. You need an enabled `Blog` module and a command to schedule (see [Add Artisan commands to a module](/laravel-modules/guides/console-and-events/commands/)).
+To run a task from the `Blog` module on a schedule, override `configureSchedules()` in the module service provider. You need an enabled `Blog` module and a command to schedule (see [Add Artisan commands to a module](/guides/console-and-events/commands/)).
 
 <Steps>
 
@@ -62,6 +62,6 @@ A task scheduled outside a module, such as in `routes/console.php`, has no `modu
 
 ## Related
 
-- [Module service provider: methods](/laravel-modules/reference/api/module-service-provider/#methods): `registerCommandSchedules()` and `configureSchedules()`.
-- [Add Artisan commands to a module](/laravel-modules/guides/console-and-events/commands/)
-- [Prune module models](/laravel-modules/guides/database/prune-models/)
+- [Module service provider: methods](/reference/api/module-service-provider/#methods): `registerCommandSchedules()` and `configureSchedules()`.
+- [Add Artisan commands to a module](/guides/console-and-events/commands/)
+- [Prune module models](/guides/database/prune-models/)

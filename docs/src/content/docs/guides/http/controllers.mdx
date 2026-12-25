@@ -5,7 +5,7 @@ description: Generate a controller in a module with module:make-controller and r
 
 import { Steps } from '@astrojs/starlight/components';
 
-To serve posts from a controller in the `Blog` module, generate `PostController` and add a route for it. You need an enabled `Blog` module. A new module already includes `BlogController` and a resource route for its `index` action in `routes/web.php` (see [Add routes to a module](/laravel-modules/guides/http/routes/)).
+To serve posts from a controller in the `Blog` module, generate `PostController` and add a route for it. You need an enabled `Blog` module. A new module already includes `BlogController` and a resource route for its `index` action in `routes/web.php` (see [Add routes to a module](/guides/http/routes/)).
 
 <Steps>
 
@@ -59,7 +59,7 @@ Route an invokable controller by class name:
 Route::post('posts/{post}/publish', PublishPostController::class);
 ```
 
-To pass model data to a view (using the `Post` model from [Add Eloquent models to a module](/laravel-modules/guides/database/models/)):
+To pass model data to a view (using the `Post` model from [Add Eloquent models to a module](/guides/database/models/)):
 
 ```php title="Modules/Blog/app/Http/Controllers/PostController.php"
 public function index()
@@ -76,11 +76,11 @@ Pass `--api` to generate a JSON resource controller without `create()` and `edit
 php artisan module:make-controller Api/Post Blog --api
 ```
 
-This creates `Modules/Blog/app/Http/Controllers/Api/PostController.php` (`Modules\Blog\Http\Controllers\Api\PostController`). Register its routes in `Modules/Blog/routes/api.php` (see [Add routes to a module](/laravel-modules/guides/http/routes/)).
+This creates `Modules/Blog/app/Http/Controllers/Api/PostController.php` (`Modules\Blog\Http\Controllers\Api\PostController`). Register its routes in `Modules/Blog/routes/api.php` (see [Add routes to a module](/guides/http/routes/)).
 
 ## Related
 
-- [`module:make-controller`](/laravel-modules/reference/commands/generators/#modulemake-controller): all options and the stub for each.
-- [Configuration: `paths.generator`](/laravel-modules/reference/configuration/#pathsgenerator): the `controller` path and namespace.
-- [Add routes to a module](/laravel-modules/guides/http/routes/)
-- [Add middleware to a module](/laravel-modules/guides/http/middleware/)
+- [`module:make-controller`](/reference/commands/generators/#modulemake-controller): all options and the stub for each.
+- [Configuration: `paths.generator`](/reference/configuration/#pathsgenerator): the `controller` path and namespace.
+- [Add routes to a module](/guides/http/routes/)
+- [Add middleware to a module](/guides/http/middleware/)

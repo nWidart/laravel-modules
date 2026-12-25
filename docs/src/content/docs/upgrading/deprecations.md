@@ -5,7 +5,7 @@ description: Every deprecated class, method and config key of laravel-modules, s
 
 These items carry `@deprecated` in the source or in `config/config.php`. They remain in 13.x and are removed in v14. The package itself never calls them. Calls in your code still run, though several do nothing, never fire, or throw an error.
 
-Version 13.2.0 first marked most of these deprecated ([13.2.0 release notes](/laravel-modules/upgrading/13-x-release-notes/#deprecated-removed-in-v14)). Post-13.3.0 changes on `master` added `FileRepository::$stubPath`, `getStubPath()`, `setStubPath()`, and the Lumen classes.
+Version 13.2.0 first marked most of these deprecated ([13.2.0 release notes](/upgrading/13-x-release-notes/#deprecated-removed-in-v14)). Post-13.3.0 changes on `master` added `FileRepository::$stubPath`, `getStubPath()`, `setStubPath()`, and the Lumen classes.
 
 The package stopped calling the boot and register methods earlier. Since 11.1.0, `ModuleManifest` registers modules directly and `BootstrapServiceProvider` no longer runs. Search your app and modules for the names below; any match belongs to your code.
 

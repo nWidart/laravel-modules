@@ -3,7 +3,7 @@ title: How modules boot
 description: How LaravelModulesServiceProvider boots modules, where module providers run, what is cached, and what disabled modules cost.
 ---
 
-This page follows one request through the package, from `LaravelModulesServiceProvider` to a module route. It explains what the package reads, in which order, and what it caches. For module load order, see [Control the load order of modules](/laravel-modules/guides/modules/control-the-load-order/).
+This page follows one request through the package, from `LaravelModulesServiceProvider` to a module route. It explains what the package reads, in which order, and what it caches. For module load order, see [Control the load order of modules](/guides/modules/control-the-load-order/).
 
 ## The sequence
 
@@ -39,7 +39,7 @@ Next, it binds three singletons:
 
 These bindings are lazy, so nothing scans on disk yet.
 
-The provider also queues a `booted()` callback to set the stub base path once every provider has registered. This lets it see config set by other providers. See [Generators and stubs](/laravel-modules/concepts/generators-and-stubs/#how-published-stubs-take-over).
+The provider also queues a `booted()` callback to set the stub base path once every provider has registered. This lets it see config set by other providers. See [Generators and stubs](/concepts/generators-and-stubs/#how-published-stubs-take-over).
 
 Finally, it registers `ConsoleServiceProvider` and hooks migration and translation auto-discovery. It also enables module listener name guessing for Laravel event discovery and registers the `modules` Actuator endpoint when `nwidart/laravel-actuator` is installed.
 
@@ -47,7 +47,7 @@ Finally, it registers `ConsoleServiceProvider` and hooks migration and translati
 
 `registerModules()` asks `ModuleManifest` for the data of enabled modules. The manifest:
 
-1. Loads the optional [metadata cache](#what-is-cached) or finds every `module.json` in the scan paths. By default, that is `modules.paths.modules`, plus `modules.scan.paths` when `modules.scan.enabled` is `true`. The package appends `/*` to any path that does not end with it and reads `<path>/module.json`. The default `vendor/*/*` entry therefore finds `vendor/acme/blog/module.json`. See [Load modules from extra locations](/laravel-modules/guides/modules/scan-extra-locations/).
+1. Loads the optional [metadata cache](#what-is-cached) or finds every `module.json` in the scan paths. By default, that is `modules.paths.modules`, plus `modules.scan.paths` when `modules.scan.enabled` is `true`. The package appends `/*` to any path that does not end with it and reads `<path>/module.json`. The default `vendor/*/*` entry therefore finds `vendor/acme/blog/module.json`. See [Load modules from extra locations](/guides/modules/scan-extra-locations/).
 2. Keeps modules that the activator marks enabled.
 3. Sorts them in ascending order by `priority` in `module.json` (a missing priority counts as `0`). Lower numbers register first. Equal priorities keep scan order: configured scan paths first, then alphabetical folder order within each path.
 
@@ -89,9 +89,9 @@ Each module's `ModuleServiceProvider::boot()` then registers:
 - module health indicators (`registerHealthIndicators()`);
 - module migrations (`loadMigrationsFrom()`).
 
-The module's route provider maps its route files once the application has booted, after the application's routes. It skips them when `route:cache` is active. See [Module service provider](/laravel-modules/reference/api/module-service-provider/) for each step.
+The module's route provider maps its route files once the application has booted, after the application's routes. It skips them when `route:cache` is active. See [Module service provider](/reference/api/module-service-provider/) for each step.
 
-For the enabled/disabled filter in step 2, see [Module status and activators](/laravel-modules/concepts/status-and-activators/).
+For the enabled/disabled filter in step 2, see [Module status and activators](/concepts/status-and-activators/).
 
 ## Skip broken modules
 
@@ -113,8 +113,8 @@ With the flag on:
 - **Invalid `module.json`:** the module is recorded under its folder name (or its directory relative to the base path, such as `extra-modules/Blog`, when a listed module already has that name), with a reason such as `Error processing file: Modules/Shop/module.json. Error: Syntax error` (path relative to the base path).
 - **Missing provider class:** the package checks the providers of enabled modules. A provider that is an alias mapped to an existing class by the module's own `aliases` counts as present. If one class does not exist, it skips the whole module: its providers, aliases and `files` do not load. The reason is `Provider class [X] not found.` Disabled modules are not checked.
 - **Log:** each skipped module writes one error entry per boot: `Module [Shop] was skipped because it is broken: <reason>`.
-- **Reports:** `php artisan module:list` shows `[Broken]` with the reason, and the `modules` health indicator reports `DOWN`. See [`module:list`](/laravel-modules/reference/commands/module-management/#modulelist) and [Report module health with the actuator](/laravel-modules/guides/production/health-checks/).
-- **PHP API:** `Nwidart\Modules\FileRepository::getBrokenModules()` returns module name => reason. See [Repository](/laravel-modules/reference/api/repository/#find-and-list).
+- **Reports:** `php artisan module:list` shows `[Broken]` with the reason, and the `modules` health indicator reports `DOWN`. See [`module:list`](/reference/commands/module-management/#modulelist) and [Report module health with the actuator](/guides/production/health-checks/).
+- **PHP API:** `Nwidart\Modules\FileRepository::getBrokenModules()` returns module name => reason. See [Repository](/reference/api/repository/#find-and-list).
 
 :::caution
 A skipped module silently loses its routes and services. Unless someone reads the logs or the health endpoint, the app runs on without it. Monitor the `modules` health indicator or the error log before you turn the flag on in production.
@@ -137,12 +137,12 @@ The package loads module providers inside its own `register()`. Laravel register
 
 - **Registration:** a module's `register()` runs before your `App\Providers` classes. When both bind the same abstract, your application binding registers later and wins.
 - **Boot:** a module's `boot()` runs before your application providers' `boot()`.
-- **Config merging:** a module merges its config files in `register()`, before registering `$providers`. The config is available in its sub-providers' `register()`, in later providers' `register()`, and in every provider's `boot()`. Existing values under the module key — published `config/` files or values set earlier — win via `mergeApplicationConfig()`. Associative arrays merge recursively; scalars, lists, and `[]` replace module values. Values set later in `register()` or `boot()` also win. See [Config files](/laravel-modules/reference/api/module-service-provider/#config-files).
+- **Config merging:** a module merges its config files in `register()`, before registering `$providers`. The config is available in its sub-providers' `register()`, in later providers' `register()`, and in every provider's `boot()`. Existing values under the module key — published `config/` files or values set earlier — win via `mergeApplicationConfig()`. Associative arrays merge recursively; scalars, lists, and `[]` replace module values. Values set later in `register()` or `boot()` also win. See [Config files](/reference/api/module-service-provider/#config-files).
 - **Earlier packages:** a package Laravel discovers before this one cannot read module config in `register()`. Read it in `boot()` instead.
 
 Other packages that Laravel discovers before this one register first. Laravel controls discovery order among packages.
 
-The older `Module::boot()` and `Module::register()` methods handled this work themselves. The package no longer calls them; both are [deprecated](/laravel-modules/upgrading/deprecations/).
+The older `Module::boot()` and `Module::register()` methods handled this work themselves. The package no longer calls them; both are [deprecated](/upgrading/deprecations/).
 
 ## What is cached
 
@@ -154,9 +154,9 @@ The package maintains these caches:
 | Scan | Memory, in repository and manifest instances | One PHP process | Decoded `module.json` files and the `Module` objects built from them. |
 | Optional metadata | `bootstrap/cache/module-metadata.cache` beside the providers manifest | Until rebuilt or cleared | Ordered paths and decoded metadata for all modules, including disabled modules. |
 
-Run [`module:cache`](/laravel-modules/reference/commands/module-management/#modulecache) during deployment to skip filesystem discovery on web requests. The activator, priority sort, aliases and provider checks still run on each boot. Invalid JSON skipped during the build is recorded again at boot and throws if you turn off `skip_broken_modules`. Rebuild after repairing the file.
+Run [`module:cache`](/reference/commands/module-management/#modulecache) during deployment to skip filesystem discovery on web requests. The activator, priority sort, aliases and provider checks still run on each boot. Invalid JSON skipped during the build is recorded again at boot and throws if you turn off `skip_broken_modules`. Rebuild after repairing the file.
 
-Laravel's route cache is separate from the package. With cached routes, a disabled module keeps its routes and a new module has none until `php artisan optimize` runs again. See [Deploy an application that uses modules](/laravel-modules/guides/production/deploy/).
+Laravel's route cache is separate from the package. With cached routes, a disabled module keeps its routes and a new module has none until `php artisan optimize` runs again. See [Deploy an application that uses modules](/guides/production/deploy/).
 
 Both the repository and the manifest are container singletons. The manifest reuses the `module.json` data the repository already read, so each file is read once per application. Each test application starts with an empty scan.
 
@@ -172,4 +172,4 @@ Without the optional cache, the scan reads every `module.json`, including disabl
 
 Provider registration accounts for most module boot overhead. With 200 generated modules (`php artisan optimize`, Xdebug off, OPcache on), a web request took about 77 ms versus 32 ms with no modules. Most of that gap came from Laravel booting three providers per module. Absolute timings vary by machine, but disabling unused modules removes their providers from every request.
 
-A module provider also skips its config directory scan on web requests when config is cached. See [Deploy an application that uses modules](/laravel-modules/guides/production/deploy/).
+A module provider also skips its config directory scan on web requests when config is cached. See [Deploy an application that uses modules](/guides/production/deploy/).
