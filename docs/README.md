@@ -23,6 +23,8 @@ npm run preview
 
 `npm run build` fails on a broken internal link or anchor.
 
+The build adds PostHog analytics, in cookieless mode, to every page (`head` in `astro.config.mjs`). `npm run dev` does not load it.
+
 ## Where things are
 
 - Pages: `src/content/docs/`. One Markdown or MDX file per page. The path is the URL.
