@@ -2,7 +2,6 @@
 
 namespace Nwidart\Modules\Tests;
 
-use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Blade;
 use Nwidart\Modules\Contracts\RepositoryInterface;
@@ -11,22 +10,10 @@ use Orchestra\Testbench\Attributes\DefineEnvironment;
 
 class ModuleHelperTest extends BaseTestCase
 {
-    /**
-     * @var Filesystem
-     */
-    private $finder;
-
-    /**
-     * @var string
-     */
-    private $modulePath;
-
     protected function setUp(): void
     {
         parent::setUp();
-        $this->finder = $this->app['files'];
         $this->createModule();
-        $this->modulePath = $this->getModuleAppPath();
     }
 
     protected function tearDown(): void

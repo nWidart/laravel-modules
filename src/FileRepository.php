@@ -146,9 +146,7 @@ abstract class FileRepository implements Countable, RepositoryInterface
             $paths = array_merge($paths, $this->config('scan.paths'));
         }
 
-        $paths = array_map(fn ($path) => Str::endsWith($path, '/*') ? $path : Str::finish($path, '/*'), $paths);
-
-        return $paths;
+        return array_map(fn ($path) => Str::endsWith($path, '/*') ? $path : Str::finish($path, '/*'), $paths);
     }
 
     /**

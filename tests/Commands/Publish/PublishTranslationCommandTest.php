@@ -15,11 +15,6 @@ class PublishTranslationCommandTest extends BaseTestCase
     private $finder;
 
     /**
-     * @var string
-     */
-    private $modulePath;
-
-    /**
      * Directories this test may create in the shared testbench skeleton, mapped to whether they existed before.
      * A leftover resources/lang changes app()->langPath() for every later test.
      *
@@ -37,7 +32,6 @@ class PublishTranslationCommandTest extends BaseTestCase
         }
 
         $this->createModule();
-        $this->modulePath = $this->getModuleAppPath();
     }
 
     protected function tearDown(): void
