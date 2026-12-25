@@ -1,0 +1,25 @@
+// Cloudflare Worker that serves the docs site. `npm run deploy` builds and deploys it;
+// .github/workflows/docs.yml deploys it from master. See README.md, "Deploy".
+{
+    "$schema": "./node_modules/wrangler/config-schema.json",
+    "name": "laravel-modules-docs",
+    "main": "./worker/index.js",
+    "compatibility_date": "2026-12-17",
+    "assets": {
+        // The Astro build output.
+        "directory": "./dist",
+        "binding": "ASSETS",
+        // Serves dist/404.html, with a 404 status, for a path that matches no file.
+        "not_found_handling": "404-page",
+        // Only these paths run the Worker script (worker/index.js). Static files skip it.
+        "run_worker_first": ["/ingest/*", "/laravel-modules*"]
+    },
+    // No *.workers.dev copy of the site: the custom domain is the only address.
+    "workers_dev": false,
+    "routes": [
+        { "pattern": "laravel-modules.nwidart.com", "custom_domain": true },
+        // The old docs URLs on the apex domain. Other paths on nwidart.com never reach the Worker.
+        { "pattern": "nwidart.com/laravel-modules*", "zone_name": "nwidart.com" },
+        { "pattern": "www.nwidart.com/laravel-modules*", "zone_name": "nwidart.com" }
+    ]
+}
