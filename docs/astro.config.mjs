@@ -37,6 +37,7 @@ export default defineConfig({
                 // PostHog analytics, in production builds only: Astro sets NODE_ENV to `production` for
                 // `astro build` and `development` for `astro dev` before it loads this file.
                 // Cookieless mode sets no cookies and uses no browser storage, so the site needs no cookie banner.
+                // The PostHog project must have cookieless mode turned on in its settings, or PostHog drops every event.
                 ...(process.env.NODE_ENV === 'production'
                     ? [{
                         tag: 'script',
