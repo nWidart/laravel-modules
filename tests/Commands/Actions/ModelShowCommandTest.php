@@ -192,7 +192,7 @@ class ModelShowCommandTest extends BaseTestCase
             return;
         }
 
-        $this->autoloader = function (string $class) {
+        $this->autoloader = function (string $class): void {
             if (! preg_match('/^Modules\\\\(\w+)\\\\(.+)$/', $class, $matches)) {
                 return;
             }

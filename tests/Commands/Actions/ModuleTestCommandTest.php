@@ -71,7 +71,7 @@ class ModuleTestCommandTest extends BaseTestCase
         $this->assertSame([
             [base_path('vendor/bin/phpunit'), '--log-junit', self::JUNIT, $this->moduleTestsFolder('Blog')],
         ], $this->ran);
-        Process::assertRan(fn (PendingProcess $process) => $process->path === base_path() && $process->timeout === null);
+        Process::assertRan(fn (PendingProcess $process): bool => $process->path === base_path() && $process->timeout === null);
     }
 
     public function test_it_runs_pest_when_installed()
@@ -88,7 +88,7 @@ class ModuleTestCommandTest extends BaseTestCase
         $this->assertSame([
             [$base.'/vendor/bin/pest', '--parallel', '--filter=creates_a_post', '--log-junit', self::JUNIT, $this->moduleTestsFolder('Blog')],
         ], $this->ran);
-        Process::assertRan(fn (PendingProcess $process) => $process->path === $base);
+        Process::assertRan(fn (PendingProcess $process): bool => $process->path === $base);
     }
 
     public function test_it_runs_artisan_test_when_the_app_has_it()
@@ -323,7 +323,7 @@ class ModuleTestCommandTest extends BaseTestCase
 
         $this->artisan('module:test', ['module' => ['Blog']]);
 
-        Process::assertRan(fn (PendingProcess $process) => $process->environment === ['MODULE_TEST_FROM_DOTENV' => false, 'APP_ENV' => false]);
+        Process::assertRan(fn (PendingProcess $process): bool => $process->environment === ['MODULE_TEST_FROM_DOTENV' => false, 'APP_ENV' => false]);
     }
 
     public function test_it_keeps_the_environment_without_env_file()
@@ -333,7 +333,7 @@ class ModuleTestCommandTest extends BaseTestCase
 
         $this->artisan('module:test', ['module' => ['Blog']]);
 
-        Process::assertRan(fn (PendingProcess $process) => $process->environment === []);
+        Process::assertRan(fn (PendingProcess $process): bool => $process->environment === []);
     }
 
     /**
@@ -354,13 +354,13 @@ class ModuleTestCommandTest extends BaseTestCase
             $this->junitPaths[] = $path;
 
             if (is_array($junit)) {
-                $attributes = implode(' ', array_map(fn ($key, $value) => "{$key}=\"{$value}\"", array_keys($junit), $junit));
+                $attributes = implode(' ', array_map(fn ($key, $value): string => "{$key}=\"{$value}\"", array_keys($junit), $junit));
                 file_put_contents($path, "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<testsuites>\n  <testsuite name=\"tests\" {$attributes} time=\"0.1\"/>\n</testsuites>\n");
             } elseif (is_string($junit)) {
                 file_put_contents($path, $junit);
             }
 
-            $module = collect(array_keys($exitCodes))->first(fn ($name) => in_array($this->moduleTestsFolder($name), $command, true));
+            $module = collect(array_keys($exitCodes))->first(fn ($name): bool => in_array($this->moduleTestsFolder($name), $command, true));
 
             return Process::result(output: $output, exitCode: $exitCodes[$module] ?? 0);
         });
@@ -378,7 +378,7 @@ class ModuleTestCommandTest extends BaseTestCase
 
     private function registerArtisanTestCommand(): void
     {
-        $this->app[Kernel::class]->registerCommand(new ClosureCommand('test', fn () => 0));
+        $this->app[Kernel::class]->registerCommand(new ClosureCommand('test', fn (): int => 0));
     }
 
     /**

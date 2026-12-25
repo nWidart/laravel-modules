@@ -108,7 +108,7 @@ class ListGeneratorsCommand extends Command
 
         $this->table(
             ['Command', 'Group', 'Description'],
-            array_map(fn (array $generator) => [$generator['name'], $generator['group'], $generator['description']], $generators),
+            array_map(fn (array $generator): array => [$generator['name'], $generator['group'], $generator['description']], $generators),
         );
 
         return self::SUCCESS;
@@ -156,21 +156,21 @@ class ListGeneratorsCommand extends Command
         // The native definition holds no application-wide option; the filter keeps it that way.
         $options = array_filter(
             $definition->getOptions(),
-            fn (InputOption $option) => ! $application?->hasOption($option->getName()),
+            fn (InputOption $option): bool => ! $application?->hasOption($option->getName()),
         );
 
         return [
             'name' => $name,
             'group' => self::GROUPS[$name] ?? self::OTHER_GROUP,
             'description' => $command->getDescription(),
-            'arguments' => array_values(array_map(fn (InputArgument $argument) => [
+            'arguments' => array_values(array_map(fn (InputArgument $argument): array => [
                 'name' => $argument->getName(),
                 'required' => $argument->isRequired(),
                 'array' => $argument->isArray(),
                 'default' => $argument->getDefault(),
                 'description' => $argument->getDescription(),
             ], $definition->getArguments())),
-            'options' => array_values(array_map(fn (InputOption $option) => [
+            'options' => array_values(array_map(fn (InputOption $option): array => [
                 'name' => $option->getName(),
                 'shortcut' => $option->getShortcut(),
                 'accepts_value' => $option->acceptValue(),

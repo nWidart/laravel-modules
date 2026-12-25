@@ -255,7 +255,7 @@ class MigrationMakeCommandTest extends BaseTestCase
         // No blank line between the last field and the end of the closure.
         $this->assertStringNotContainsString("\n\n        });", $file);
 
-        $lines = array_filter(explode("\n", $file), fn (string $line) => str_contains($line, '$table->'));
+        $lines = array_filter(explode("\n", $file), fn (string $line): bool => str_contains($line, '$table->'));
         $this->assertNotEmpty($lines);
 
         foreach ($lines as $line) {

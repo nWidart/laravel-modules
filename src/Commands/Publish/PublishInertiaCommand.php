@@ -42,7 +42,7 @@ class PublishInertiaCommand extends Command
         ));
 
         if ($existing !== [] && ! $this->option('force')) {
-            $named = Arr::join(array_map(fn (string $file) => 'resources/js/'.$file, $existing), ', ', ' and ');
+            $named = Arr::join(array_map(fn (string $file): string => 'resources/js/'.$file, $existing), ', ', ' and ');
             $exist = count($existing) === 1 ? 'already exists' : 'already exist';
 
             if (! $this->canPrompt()) {
@@ -59,7 +59,7 @@ class PublishInertiaCommand extends Command
             }
         }
 
-        $contents = array_map(fn (Stub $stub) => $stub->render(), $stubs);
+        $contents = array_map(fn (Stub $stub): string => $stub->render(), $stubs);
 
         $files->ensureDirectoryExists(resource_path('js'));
 

@@ -138,6 +138,14 @@ class StubTest extends BaseTestCase
         $this->assertSame("a\nb\n", $stub->sections(['FOO' => false])->render());
     }
 
+    public function test_it_casts_non_boolean_section_values()
+    {
+        $stub = $this->sectionsStub("a\n%%START_FOO%%\nfoo\n%%END_FOO%%\nb\n");
+
+        $this->assertSame(['FOO' => false, 'BAR' => true], $stub->sections(['FOO' => null, 'BAR' => '1'])->getSections());
+        $this->assertSame("a\nb\n", $stub->render());
+    }
+
     public function test_it_handles_every_occurrence_of_a_section_and_markers_at_the_end_of_the_file()
     {
         $stub = $this->sectionsStub("%%START_FOO%%\none\n%%END_FOO%%\nkeep\n%%START_FOO%%\ntwo\n%%END_FOO%%");

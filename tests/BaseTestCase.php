@@ -44,7 +44,7 @@ abstract class BaseTestCase extends OrchestraTestCase
             public function newPendingProcess()
             {
                 return (new PendingProcess($this))->withFakeHandlers($this->fakeHandlers + [
-                    'composer dump-autoload*' => fn () => new FakeProcessResult,
+                    'composer dump-autoload*' => fn (): FakeProcessResult => new FakeProcessResult,
                 ]);
             }
         });
@@ -99,7 +99,7 @@ abstract class BaseTestCase extends OrchestraTestCase
         $module_config = require __DIR__.'/../config/config.php';
 
         // enable all generators
-        array_walk($module_config['paths']['generator'], function (&$item) {
+        array_walk($module_config['paths']['generator'], function (&$item): void {
             $item['generate'] = true;
         });
 

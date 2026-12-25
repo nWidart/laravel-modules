@@ -53,7 +53,7 @@ trait PathNamespace
      */
     public function clean_path(string $path, $ds = '/'): string
     {
-        return Str::of($path)->explode($ds)->reject(fn (string $segment) => $segment === '')->implode($ds);
+        return Str::of($path)->explode($ds)->reject(fn (string $segment): bool => $segment === '')->implode($ds);
     }
 
     /**
@@ -94,7 +94,7 @@ trait PathNamespace
         if ($path) {
             // Remove leading custom|default app folders, compared as whole path segments.
             // The path gets shorter on every pass, so the loop always ends.
-            $prefixes = array_filter(array_unique([$app_path, 'app']), fn (string $prefix) => $prefix !== '');
+            $prefixes = array_filter(array_unique([$app_path, 'app']), fn (string $prefix): bool => $prefix !== '');
 
             do {
                 $previous = $path;

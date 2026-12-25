@@ -229,7 +229,7 @@ JSON, file_get_contents($this->path()));
 
     public function test_it_reads_a_long_list_from_standard_input()
     {
-        $classes = array_map(fn (int $i) => sprintf('Modules\Blog\Models\Model%03d', $i), range(150, 1));
+        $classes = array_map(fn (int $i): string => sprintf('Modules\Blog\Models\Model%03d', $i), range(150, 1));
 
         [$code, $output] = $this->surfaceWithStdin(['--json' => true], json_encode(['classes' => $classes]));
 

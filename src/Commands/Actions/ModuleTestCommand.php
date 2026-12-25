@@ -101,7 +101,7 @@ class ModuleTestCommand extends BaseCommand
                 ->forever()
                 ->env($this->clearedEnvironment())
                 ->start($this->buildCommand($folder, $junit))
-                ->wait(function (string $type, string $buffer) {
+                ->wait(function (string $type, string $buffer): void {
                     $this->output->write($buffer, false, OutputInterface::OUTPUT_RAW);
                 });
 

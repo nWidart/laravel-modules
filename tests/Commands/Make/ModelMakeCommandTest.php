@@ -555,9 +555,9 @@ STUB);
         $base = $this->getModuleBasePath();
         $psr4 = json_decode($this->finder->get($base.'/composer.json'), true)['autoload']['psr-4'];
 
-        $this->autoloader = function (string $class) use ($base, $psr4) {
+        $this->autoloader = function (string $class) use ($base, $psr4): void {
             // Longest prefix first, so Database\Factories wins over the module root.
-            uksort($psr4, fn ($a, $b) => strlen($b) <=> strlen($a));
+            uksort($psr4, fn ($a, $b): int => strlen($b) <=> strlen($a));
 
             foreach ($psr4 as $prefix => $directory) {
                 if (! str_starts_with($class, $prefix)) {

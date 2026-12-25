@@ -65,7 +65,7 @@ class RouteProviderMakeCommandTest extends BaseTestCase
         require_once $this->modulePath.'/Providers/RouteServiceProvider.php';
 
         $appRouteLoads = 0;
-        RouteServiceProvider::loadRoutesUsing(function () use (&$appRouteLoads) {
+        RouteServiceProvider::loadRoutesUsing(function () use (&$appRouteLoads): void {
             $appRouteLoads++;
         });
 
@@ -90,7 +90,7 @@ class RouteProviderMakeCommandTest extends BaseTestCase
         // with the package, and the application route provider registers when the app boots.
         // The application route GET blogs/special overlaps the module's GET blogs/{blog}.
         $this->finder->append($this->getModuleBasePath().'/routes/web.php', "\nRoute::get('blogs/{blog}', fn () => 'module')->name('blog.show');\n");
-        RouteServiceProvider::loadRoutesUsing(fn () => Route::get('blogs/special', fn () => 'application'));
+        RouteServiceProvider::loadRoutesUsing(fn () => Route::get('blogs/special', fn (): string => 'application'));
         $this->moduleRouteProvider = \Modules\Blog\Providers\RouteServiceProvider::class;
         $this->refreshApplication();
 

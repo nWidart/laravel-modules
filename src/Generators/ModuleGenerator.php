@@ -448,7 +448,7 @@ class ModuleGenerator extends Generator
 
                 // Listed before the delete: the files written again into it existed before the run.
                 $run->recordDeletedFolder($path, array_map(
-                    fn (\SplFileInfo $file) => $file->getPathname(),
+                    fn (\SplFileInfo $file): string => $file->getPathname(),
                     $this->filesystem->allFiles($path, true),
                 ));
             }
@@ -500,7 +500,7 @@ class ModuleGenerator extends Generator
     private function stubRegistersEventProvider(): bool
     {
         $contents = (new Stub('/scaffold/provider.stub'))->getContents();
-        $tokens = array_values(array_filter(\PhpToken::tokenize($contents), fn (\PhpToken $token) => ! $token->isIgnorable()));
+        $tokens = array_values(array_filter(\PhpToken::tokenize($contents), fn (\PhpToken $token): bool => ! $token->isIgnorable()));
 
         foreach ($tokens as $i => $token) {
             if ($token->is(T_STRING) && strcasecmp($token->text, 'EventServiceProvider') === 0
@@ -680,7 +680,7 @@ class ModuleGenerator extends Generator
             // Render before the task so stub warnings do not break the task line.
             $contents = $this->renderedStubs[$stub] ?? $this->getStubContents($stub);
 
-            $this->component->task("Generating file {$path}", function () use ($contents, $path) {
+            $this->component->task("Generating file {$path}", function () use ($contents, $path): void {
                 $this->writeFile($path, $contents);
             });
         }
@@ -789,7 +789,7 @@ class ModuleGenerator extends Generator
 
         return array_filter(
             $files,
-            fn (string $stub) => static::stubIsGenerated($stub),
+            fn (string $stub): bool => static::stubIsGenerated($stub),
             ARRAY_FILTER_USE_KEY
         );
     }
@@ -1001,7 +1001,7 @@ class ModuleGenerator extends Generator
         // Render before the task so stub warnings do not break the task line.
         $contents = $this->renderedStubs['json'] ?? $this->getStubContents('json');
 
-        $this->component->task("Generating file $path", function () use ($contents, $path) {
+        $this->component->task("Generating file $path", function () use ($contents, $path): void {
             $this->writeFile($path, $contents);
         });
     }
@@ -1021,7 +1021,7 @@ class ModuleGenerator extends Generator
             $studlyName.'ServiceProvider',
         ]);
 
-        $this->filterModuleJsonProviders(fn ($provider) => $provider !== $defaultProvider);
+        $this->filterModuleJsonProviders(fn ($provider): bool => $provider !== $defaultProvider);
     }
 
     /**
@@ -1029,7 +1029,7 @@ class ModuleGenerator extends Generator
      */
     private function clearModuleJsonProviders(): void
     {
-        $this->filterModuleJsonProviders(fn () => false);
+        $this->filterModuleJsonProviders(fn (): false => false);
     }
 
     /**

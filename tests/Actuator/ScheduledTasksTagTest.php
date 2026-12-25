@@ -43,7 +43,7 @@ class ScheduledTasksTagTest extends BaseTestCase
 
             protected function configureSchedules(Schedule $schedule): void
             {
-                $schedule->call(fn () => null)->hourly();
+                $schedule->call(fn (): null => null)->hourly();
             }
         });
 

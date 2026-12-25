@@ -81,7 +81,7 @@ class ModuleServiceProviderScheduleTest extends BaseTestCase
 
         $modules = $this->app->make(ScheduledTaskModules::class);
         $events = collect($schedule->events());
-        $this->assertSame('Blog', $modules->moduleOf($events->first(fn (Event $event) => str_contains((string) $event->command, 'inspire'))));
+        $this->assertSame('Blog', $modules->moduleOf($events->first(fn (Event $event): bool => str_contains((string) $event->command, 'inspire'))));
         $this->assertNull($modules->moduleOf($app));
         $this->assertSame([], $modules->tags($app));
     }
@@ -129,7 +129,7 @@ class ModuleServiceProviderScheduleTest extends BaseTestCase
         });
 
         $modules = $this->app->make(ScheduledTaskModules::class);
-        $migrate = collect($schedule->events())->first(fn (Event $event) => str_contains((string) $event->command, 'migrate'));
+        $migrate = collect($schedule->events())->first(fn (Event $event): bool => str_contains((string) $event->command, 'migrate'));
         $this->assertSame('Blog', $modules->moduleOf($this->inspireEvent($schedule)));
         $this->assertSame('Shop', $modules->moduleOf($migrate));
     }
@@ -198,13 +198,13 @@ class ModuleServiceProviderScheduleTest extends BaseTestCase
 
     private function inspireEvent(Schedule $schedule): Event
     {
-        return collect($schedule->events())->first(fn (Event $event) => str_contains((string) $event->command, 'inspire'));
+        return collect($schedule->events())->first(fn (Event $event): bool => str_contains((string) $event->command, 'inspire'));
     }
 
     private function countInspireEvents(Schedule $schedule): int
     {
         return collect($schedule->events())
-            ->filter(fn (Event $event) => str_contains((string) $event->command, 'inspire'))
+            ->filter(fn (Event $event): bool => str_contains((string) $event->command, 'inspire'))
             ->count();
     }
 }

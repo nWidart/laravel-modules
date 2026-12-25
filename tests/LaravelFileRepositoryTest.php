@@ -233,7 +233,7 @@ class LaravelFileRepositoryTest extends BaseTestCase
         $this->assertFileDoesNotExist(storage_path('app/modules/modules.used'));
         Event::assertDispatched(
             'modules.recipe.'.ModuleEvent::UNUSED,
-            fn (string $event, array $payload) => $payload[0] instanceof Module && $payload[0]->getName() === 'Recipe'
+            fn (string $event, array $payload): bool => $payload[0] instanceof Module && $payload[0]->getName() === 'Recipe'
         );
     }
 
@@ -349,7 +349,7 @@ class LaravelFileRepositoryTest extends BaseTestCase
 
     public function test_it_can_register_macros()
     {
-        Module::macro('registeredMacro', function () {});
+        Module::macro('registeredMacro', function (): void {});
 
         $this->assertTrue(Module::hasMacro('registeredMacro'));
     }
@@ -361,7 +361,7 @@ class LaravelFileRepositoryTest extends BaseTestCase
 
     public function test_it_calls_macros_on_modules()
     {
-        Module::macro('getReverseName', function () {
+        Module::macro('getReverseName', function (): string {
             return strrev($this->getLowerName());
         });
 

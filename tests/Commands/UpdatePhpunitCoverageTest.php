@@ -550,7 +550,7 @@ XML);
         $xml = simplexml_load_file(base_path('phpunit.xml'));
 
         return array_map(
-            fn ($directory) => [(string) $directory, isset($directory['suffix']) ? (string) $directory['suffix'] : null],
+            fn ($directory): array => [(string) $directory, isset($directory['suffix']) ? (string) $directory['suffix'] : null],
             $xml->xpath('/phpunit/source/include/directory')
         );
     }

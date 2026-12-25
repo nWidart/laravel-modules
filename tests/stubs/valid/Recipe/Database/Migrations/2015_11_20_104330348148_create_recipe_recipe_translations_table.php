@@ -12,7 +12,7 @@ class CreateRecipeRecipeTranslationsTable extends Migration
      */
     public function up()
     {
-        Schema::create('recipe__recipe_translations', function (Blueprint $table) {
+        Schema::create('recipe__recipe_translations', function (Blueprint $table): void {
             $table->engine = 'InnoDB';
             $table->increments('id');
             $table->string('name');

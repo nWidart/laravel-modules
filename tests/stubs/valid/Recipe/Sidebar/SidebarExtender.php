@@ -27,14 +27,14 @@ class SidebarExtender implements \Maatwebsite\Sidebar\SidebarExtender
      */
     public function extendWith(Menu $menu)
     {
-        $menu->group(trans('core::sidebar.content'), function (Group $group) {
-            $group->item('Recipe', function (Item $item) {
+        $menu->group(trans('core::sidebar.content'), function (Group $group): void {
+            $group->item('Recipe', function (Item $item): void {
                 $item->icon('fa fa-copy');
                 $item->weight(10);
                 $item->authorize(
                     $this->auth->hasAccess('recipe.recipes.index')
                 );
-                $item->item(trans('recipe::recipes.title.recipes'), function (Item $item) {
+                $item->item(trans('recipe::recipes.title.recipes'), function (Item $item): void {
                     $item->icon('fa fa-copy');
                     $item->weight(0);
                     $item->append('admin.recipe.recipe.create');

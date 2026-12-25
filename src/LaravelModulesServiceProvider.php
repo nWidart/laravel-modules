@@ -81,7 +81,7 @@ class LaravelModulesServiceProvider extends ModulesServiceProvider
      */
     public function setupStubPath()
     {
-        $this->app->booted(function (Application $app) {
+        $this->app->booted(function (Application $app): void {
             $config = $app->make(ConfigRepository::class);
             $path = $config->get('modules.stubs.enabled') === true ? $config->get('modules.stubs.path') : null;
 
@@ -99,7 +99,7 @@ class LaravelModulesServiceProvider extends ModulesServiceProvider
     {
         // No fixed path: the repository is resolved during register(), and getPath() must keep
         // reading modules.paths.modules lazily so later config changes are still picked up.
-        $this->app->singleton(RepositoryInterface::class, fn ($app) => new Laravel\LaravelFileRepository($app));
+        $this->app->singleton(RepositoryInterface::class, fn ($app): Laravel\LaravelFileRepository => new Laravel\LaravelFileRepository($app));
         $this->app->singleton(ActivatorInterface::class, function (Application $app) {
             $config = $app->make(ConfigRepository::class);
             $activator = $config->get('modules.activator');
@@ -123,14 +123,14 @@ class LaravelModulesServiceProvider extends ModulesServiceProvider
         });
         $this->app->alias(RepositoryInterface::class, 'modules');
         $this->registerBrokenModules();
-        $this->app->singleton(ModuleMetadataCache::class, fn () => new ModuleMetadataCache(
+        $this->app->singleton(ModuleMetadataCache::class, fn (): ModuleMetadataCache => new ModuleMetadataCache(
             dirname($this->getCachedModulePath()).DIRECTORY_SEPARATOR.'module-metadata.cache',
             ! $this->app->runningInConsole(),
         ));
 
         $this->app->singleton(
             ModuleManifest::class,
-            fn () => new ModuleManifest(
+            fn (): ModuleManifest => new ModuleManifest(
                 new Filesystem,
                 app(RepositoryInterface::class)->getScanPaths(),
                 $this->getCachedModulePath(),
@@ -146,10 +146,10 @@ class LaravelModulesServiceProvider extends ModulesServiceProvider
             return;
         }
 
-        $this->app->resolving(Migrator::class, function (Migrator $migrator) {
+        $this->app->resolving(Migrator::class, function (Migrator $migrator): void {
             $migration_path = $this->app->make(ConfigRepository::class)->get('modules.paths.generator.migration.path');
             collect(Module::allEnabled())
-                ->each(function (\Nwidart\Modules\Module $module) use ($migration_path, $migrator) {
+                ->each(function (\Nwidart\Modules\Module $module) use ($migration_path, $migrator): void {
                     $migrator->path($module->getExtraPath($migration_path));
                 });
         });
@@ -194,13 +194,13 @@ class LaravelModulesServiceProvider extends ModulesServiceProvider
         if (! $this->app->make(ConfigRepository::class)->get('modules.auto-discover.translations')) {
             return;
         }
-        $this->callAfterResolving('translator', function (TranslatorContract $translator) {
+        $this->callAfterResolving('translator', function (TranslatorContract $translator): void {
             if (! $translator instanceof Translator) {
                 return;
             }
 
             collect(Module::allEnabled())
-                ->each(function (\Nwidart\Modules\Module $module) use ($translator) {
+                ->each(function (\Nwidart\Modules\Module $module) use ($translator): void {
                     $path = $module->getExtraPath($this->app->make(ConfigRepository::class)->get('modules.paths.generator.lang.path'));
                     $translator->addNamespace($module->getLowerName(), $path);
                     $translator->addJsonPath($path);

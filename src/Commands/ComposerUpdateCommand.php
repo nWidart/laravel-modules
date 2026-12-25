@@ -32,7 +32,7 @@ class ComposerUpdateCommand extends BaseCommand
     {
         $module = $this->getModuleModel($name);
 
-        $this->components->task("Updating Composer.json <fg=cyan;options=bold>{$module->getName()}</> Module", function () use ($module) {
+        $this->components->task("Updating Composer.json <fg=cyan;options=bold>{$module->getName()}</> Module", function () use ($module): void {
 
             $composer_path = $module->getPath().DIRECTORY_SEPARATOR.'composer.json';
 
@@ -54,7 +54,7 @@ class ComposerUpdateCommand extends BaseCommand
             $key_name_with_app = collect([
                 $module_namespace.'\\App\\',
                 $module_namespace.'\\'.$this->path_namespace($app_folder).'\\',
-            ])->first(fn (string $key) => property_exists($autoload, $key));
+            ])->first(fn (string $key): bool => property_exists($autoload, $key));
 
             if ($key_name_with_app === null) {
                 return;

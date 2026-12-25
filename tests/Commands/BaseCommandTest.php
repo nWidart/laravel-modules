@@ -179,7 +179,7 @@ class BaseCommandTest extends BaseTestCase
     public function test_every_confirmable_command_has_the_confirmable_force_option()
     {
         $commands = ConsoleServiceProvider::defaultCommands()
-            ->filter(fn (string $class) => is_subclass_of($class, ConfirmableCommand::class))
+            ->filter(fn (string $class): bool => is_subclass_of($class, ConfirmableCommand::class))
             ->values();
 
         // the migrate commands that drop or roll back data must be among them

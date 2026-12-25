@@ -73,7 +73,7 @@ class GeneratorJsonResultTest extends BaseTestCase
 
         $created = array_filter(
             $this->createdFiles($before, $this->listing(base_path('modules'))),
-            fn (string $path) => str_starts_with($path, base_path('modules/Blog/')),
+            fn (string $path): bool => str_starts_with($path, base_path('modules/Blog/')),
         );
         $this->assertEqualsCanonicalizing($created, $paths);
     }
@@ -142,7 +142,7 @@ class GeneratorJsonResultTest extends BaseTestCase
         $this->assertSame(['path' => $request, 'exists' => true, 'action' => 'keep', 'result' => 'exists'], $document['files'][4]);
 
         $after = $this->listing(base_path('modules/Blog'));
-        $created = array_filter($document['files'], fn (array $file) => $file['result'] === 'created');
+        $created = array_filter($document['files'], fn (array $file): bool => $file['result'] === 'created');
 
         $this->assertCount(7, $created);
         $this->assertEqualsCanonicalizing($this->createdFiles($before, $after), array_column($created, 'path'));
@@ -161,7 +161,7 @@ class GeneratorJsonResultTest extends BaseTestCase
         $this->assertSame([], $document['errors']);
         $this->assertCount(8, $document['files']);
 
-        $replaced = array_filter($document['files'], fn (array $file) => array_key_exists($file['path'], $before));
+        $replaced = array_filter($document['files'], fn (array $file): bool => array_key_exists($file['path'], $before));
 
         // Every file but the migration, whose name holds the current second, exists already.
         $this->assertGreaterThanOrEqual(7, count($replaced));
@@ -305,7 +305,7 @@ class GeneratorJsonResultTest extends BaseTestCase
     {
         return array_combine(
             array_keys(self::GENERATOR_ARGUMENTS),
-            array_map(fn (string $name) => [$name], array_keys(self::GENERATOR_ARGUMENTS)),
+            array_map(fn (string $name): array => [$name], array_keys(self::GENERATOR_ARGUMENTS)),
         );
     }
 

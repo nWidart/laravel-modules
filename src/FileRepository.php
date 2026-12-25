@@ -304,7 +304,7 @@ abstract class FileRepository implements Countable, RepositoryInterface
             return [];
         }
 
-        return $brokenModules->all(array_map(fn (Module $module) => $module->getName(), array_values($this->all())));
+        return $brokenModules->all(array_map(fn (Module $module): string => $module->getName(), array_values($this->all())));
     }
 
     /**
@@ -401,7 +401,7 @@ abstract class FileRepository implements Countable, RepositoryInterface
     {
         $modules = $this->allEnabled();
 
-        uasort($modules, function (Module $a, Module $b) use ($direction) {
+        uasort($modules, function (Module $a, Module $b) use ($direction): int {
             if ($a->get('priority') === $b->get('priority')) {
                 return 0;
             }

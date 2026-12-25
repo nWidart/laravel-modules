@@ -12,6 +12,7 @@ use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\Providers\ConsoleServiceProvider;
 use Nwidart\Modules\Tests\BaseTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Symfony\Component\Finder\SplFileInfo;
 
 /**
  * Every generator that writes a class named by its argument must put it where the module's
@@ -249,7 +250,7 @@ class GeneratorNestedNameTest extends BaseTestCase
         $this->artisan('module:make-component', ['name' => $name, 'module' => 'Blog']);
 
         $code = $this->finder->get($this->getModuleAppPath().'/View/Components/'.$class.'.php');
-        $views = array_map(fn ($file) => $file->getPathname(), $this->finder->allFiles($this->getModuleBasePath().'/resources/views/components/admin', true));
+        $views = array_map(fn (SplFileInfo $file) => $file->getPathname(), $this->finder->allFiles($this->getModuleBasePath().'/resources/views/components/admin', true));
 
         // Compare as strings: the filesystem would also find "admin//post.blade.php", and
         // "admin/post/" named the view after a file called ".blade.php".
@@ -318,7 +319,7 @@ class GeneratorNestedNameTest extends BaseTestCase
             $this->assertStringContainsString('Actions/Api/payments.php already exists with a name that differs only in case', Artisan::output());
         }
 
-        $this->assertSame(['payments.php'], array_map(fn ($file) => $file->getFilename(), $this->finder->files(dirname($legacy))));
+        $this->assertSame(['payments.php'], array_map(fn (SplFileInfo $file) => $file->getFilename(), $this->finder->files(dirname($legacy))));
         $this->assertSame("<?php\n", $this->finder->get($legacy));
     }
 
@@ -393,13 +394,13 @@ class GeneratorNestedNameTest extends BaseTestCase
      */
     private function psr4Path(array $psr4, string $class): ?string
     {
-        $matches = array_filter(array_keys($psr4), fn (string $prefix) => str_starts_with($class, $prefix));
+        $matches = array_filter(array_keys($psr4), fn (string $prefix): bool => str_starts_with($class, $prefix));
 
         if ($matches === []) {
             return null;
         }
 
-        usort($matches, fn (string $a, string $b) => strlen($b) <=> strlen($a));
+        usort($matches, fn (string $a, string $b): int => strlen($b) <=> strlen($a));
         $prefix = $matches[0];
 
         return $this->getModuleBasePath().'/'.rtrim($psr4[$prefix], '/').'/'
@@ -439,7 +440,7 @@ class GeneratorNestedNameTest extends BaseTestCase
     private function moduleFiles(): array
     {
         return array_map(
-            fn ($file) => $file->getPathname(),
+            fn (SplFileInfo $file) => $file->getPathname(),
             $this->finder->allFiles($this->getModuleBasePath())
         );
     }

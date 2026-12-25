@@ -64,7 +64,7 @@ class ModuleManifestTest extends BaseTestCase
         $repository->find('Recipe')->get('priority');
         $repository->getOrdered();
 
-        $moduleJsonReads = array_values(array_filter($files->reads, fn ($path) => str_ends_with($path, 'module.json')));
+        $moduleJsonReads = array_values(array_filter($files->reads, fn ($path): bool => str_ends_with($path, 'module.json')));
         $this->assertSame([
             __DIR__.'/stubs/valid/Recipe/module.json',
             __DIR__.'/stubs/valid/Requirement/module.json',

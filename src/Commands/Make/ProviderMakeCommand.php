@@ -109,7 +109,7 @@ class ProviderMakeCommand extends GeneratorCommand
             return '';
         }
 
-        $lines = array_map(fn (string $provider) => "        {$provider}::class,", array_keys($providers));
+        $lines = array_map(fn (string $provider): string => "        {$provider}::class,", array_keys($providers));
 
         return "\n".implode("\n", $lines)."\n    ";
     }

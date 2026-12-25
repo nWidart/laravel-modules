@@ -12,7 +12,7 @@ class CreateRecipeRecipesTable extends Migration
      */
     public function up()
     {
-        Schema::create('recipe__recipes', function (Blueprint $table) {
+        Schema::create('recipe__recipes', function (Blueprint $table): void {
             $table->engine = 'InnoDB';
             $table->increments('id');
             $table->timestamps();

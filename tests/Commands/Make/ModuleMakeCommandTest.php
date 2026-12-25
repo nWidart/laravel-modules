@@ -18,6 +18,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use Spatie\Snapshots\MatchesSnapshots;
 use Symfony\Component\Console\Exception\RuntimeException;
+use Symfony\Component\Finder\SplFileInfo;
 
 class ModuleMakeCommandTest extends BaseTestCase
 {
@@ -134,7 +135,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         // The Testbench skeleton has no App\Http\Controllers\Controller, which the generated controller extends.
         class_alias(Controller::class, 'App\Http\Controllers\Controller');
         $psr4 = json_decode($this->finder->get($this->modulePath.'/composer.json'), true)['autoload']['psr-4'];
-        spl_autoload_register(function (string $class) use ($psr4) {
+        spl_autoload_register(function (string $class) use ($psr4): void {
             foreach ($psr4 as $prefix => $directory) {
                 $file = $this->modulePath.'/'.rtrim($directory, '/').'/'.str_replace('\\', '/', substr($class, strlen($prefix))).'.php';
 
@@ -1331,7 +1332,7 @@ class ModuleMakeCommandTest extends BaseTestCase
             return [];
         }
 
-        return array_map(fn ($file) => $file->getPathname(), $this->finder->allFiles($modulesPath, true));
+        return array_map(fn (SplFileInfo $file) => $file->getPathname(), $this->finder->allFiles($modulesPath, true));
     }
 
     public function test_it_generates_valid_json_and_routes_with_a_nested_module_namespace()

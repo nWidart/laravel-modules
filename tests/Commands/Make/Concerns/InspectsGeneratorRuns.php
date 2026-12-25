@@ -132,7 +132,7 @@ trait InspectsGeneratorRuns
      */
     protected function files(array $listing): array
     {
-        return array_keys(array_filter($listing, fn (string $entry) => $entry !== 'dir'));
+        return array_keys(array_filter($listing, fn (string $entry): bool => $entry !== 'dir'));
     }
 
     /**
@@ -146,7 +146,7 @@ trait InspectsGeneratorRuns
     {
         return array_keys(array_filter(
             array_diff_key($after, $before),
-            fn (string $entry) => $entry !== 'dir',
+            fn (string $entry): bool => $entry !== 'dir',
         ));
     }
 
@@ -161,7 +161,7 @@ trait InspectsGeneratorRuns
     {
         return array_keys(array_filter(
             array_intersect_key($after, $before),
-            fn (string $entry, string $path) => $entry !== 'dir' && $entry !== $before[$path],
+            fn (string $entry, string $path): bool => $entry !== 'dir' && $entry !== $before[$path],
             ARRAY_FILTER_USE_BOTH,
         ));
     }
@@ -172,6 +172,6 @@ trait InspectsGeneratorRuns
      */
     protected function withoutMigrationDates(array $paths): array
     {
-        return array_map(fn (string $path) => (string) preg_replace('/\d{4}_\d{2}_\d{2}_\d{6}_/', 'DATE_', $path), $paths);
+        return array_map(fn (string $path): string => (string) preg_replace('/\d{4}_\d{2}_\d{2}_\d{6}_/', 'DATE_', $path), $paths);
     }
 }

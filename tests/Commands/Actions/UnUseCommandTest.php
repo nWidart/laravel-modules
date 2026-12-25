@@ -113,7 +113,7 @@ class UnUseCommandTest extends BaseTestCase
     {
         Event::assertDispatched(
             'modules.'.strtolower($name).'.'.ModuleEvent::UNUSED,
-            fn (string $event, array $payload) => $payload[0] instanceof Module && $payload[0]->getName() === $name
+            fn (string $event, array $payload): bool => $payload[0] instanceof Module && $payload[0]->getName() === $name
         );
         Event::assertDispatchedTimes('modules.'.strtolower($name).'.'.ModuleEvent::UNUSED, 1);
     }
