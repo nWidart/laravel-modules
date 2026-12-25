@@ -164,7 +164,7 @@ class Stub
      */
     public function sections(array $sections = []): self
     {
-        $this->sections = array_map(fn (bool $enabled): bool => (bool) $enabled, $sections);
+        $this->sections = array_map(fn ($enabled): bool => (bool) $enabled, $sections);
 
         return $this;
     }
