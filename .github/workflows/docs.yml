@@ -105,7 +105,9 @@ jobs:
     needs: deploy
     runs-on: ubuntu-latest
 
+    # Listing permissions sets the rest to none; checkout needs contents: read.
     permissions:
+      contents: read
       pages: write
       id-token: write
 
