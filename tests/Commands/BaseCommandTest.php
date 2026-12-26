@@ -119,7 +119,7 @@ class BaseCommandTest extends BaseTestCase
 
         $this->assertSame(0, $code);
         // --all passes the repository keys, which are lower case
-        $this->assertEqualsCanonicalizing(['blog', 'shop'], array_map('strtolower', $command->ran));
+        $this->assertEqualsCanonicalizing(['blog', 'shop'], array_map(strtolower(...), $command->ran));
     }
 
     public function test_it_succeeds_with_all_when_there_are_no_modules()

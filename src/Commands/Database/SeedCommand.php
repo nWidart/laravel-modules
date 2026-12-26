@@ -140,7 +140,7 @@ class SeedCommand extends BaseCommand
         } else {
             $class = $this->getSeederName($name); // legacy support
 
-            $seederName = implode('\\', array_map('ucwords', explode('\\', $class)));
+            $seederName = implode('\\', array_map(ucwords(...), explode('\\', $class)));
 
             if (class_exists($seederName)) {
                 $seeders[] = $seederName;

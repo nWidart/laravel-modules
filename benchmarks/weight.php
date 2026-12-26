@@ -30,7 +30,7 @@ function applyWeight(string $dir, string $name, array $profile): void
         ...glob("{$dir}/database/migrations/*_weight_*.php"),
         ...glob("{$dir}/lang/*/weight-*.php"),
     ];
-    array_map('unlink', $previous);
+    array_map(unlink(...), $previous);
 
     // routes/web.php is the module's generated file plus the profile's routes.
     $original = "{$dir}/routes/web.php.original";
