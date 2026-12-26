@@ -46,7 +46,7 @@ class ComponentClassMakeCommandTest extends BaseTestCase
     {
         $code = $this->artisan('module:make-component', ['name' => 'Blog', 'module' => 'Blog']);
         $file = $this->finder->get($this->getModuleBasePath().'/resources/views/components/blog.blade.php');
-        $this->assertTrue(str_contains($file, '<div>'));
+        $this->assertStringContainsString('<div>', $file);
         $this->assertSame(0, $code);
     }
 
