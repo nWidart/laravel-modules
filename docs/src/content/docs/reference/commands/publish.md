@@ -7,7 +7,7 @@ This page lists the commands that copy files from a module to the application, a
 
 ## Shared behaviour
 
-`module:publish`, `module:publish-config`, `module:publish-migration`, and `module:publish-translation` extend `BaseCommand` (see [Contracts and base classes](/laravel-modules/reference/api/contracts/#basecommand)). They share the behaviour below; see [Module management commands](/laravel-modules/reference/commands/module-management/#shared-behaviour) for details. `module:publish-inertia` does not extend `BaseCommand`.
+`module:publish`, `module:publish-config`, `module:publish-migration`, and `module:publish-translation` extend `BaseCommand` (see [Contracts and base classes](/reference/api/contracts/#basecommand)). They share the behaviour below; see [Module management commands](/reference/commands/module-management/#shared-behaviour) for details. `module:publish-inertia` does not extend `BaseCommand`.
 
 ### Arguments and options
 
@@ -86,8 +86,8 @@ php artisan module:publish-config [<module>...] [-f|--force] [-a|--all]
 
 - The command runs `vendor:publish --provider=<provider> --tag=config` for each module.
 - The provider is `<modules.namespace>\<Module>\<provider namespace>\<Module>ServiceProvider`. The provider namespace is `paths.generator.provider.path` without `paths.app_folder`, with `/` replaced by `\`.
-- Publishes files registered under the `config` tag by that provider. [`ModuleServiceProvider`](/laravel-modules/reference/api/module-service-provider/#config-files) registers every PHP file in the module `config` folder. `config.php` publishes to `config/<lowername>.php`; other files publish to `config/<lowername>/<path>.php`.
-- Published copies override module defaults. Nested associative arrays merge key by key; lists, empty arrays `[]`, and scalars replace the module value as a whole. Missing keys keep the module value. See [Config files](/laravel-modules/reference/api/module-service-provider/#config-files).
+- Publishes files registered under the `config` tag by that provider. [`ModuleServiceProvider`](/reference/api/module-service-provider/#config-files) registers every PHP file in the module `config` folder. `config.php` publishes to `config/<lowername>.php`; other files publish to `config/<lowername>/<path>.php`.
+- Published copies override module defaults. Nested associative arrays merge key by key; lists, empty arrays `[]`, and scalars replace the module value as a whole. Missing keys keep the module value. See [Config files](/reference/api/module-service-provider/#config-files).
 
 ```bash
 php artisan module:publish-config Blog --force
@@ -148,7 +148,7 @@ This command has no arguments. It has no `--all` option.
   - Non-interactive: prints `<files> already exist. Use --force to overwrite.`, naming the existing files, and exits with `1`.
 - A fresh Laravel 13 application ships `resources/js/app.js`, so `--ssr` usually needs `--force` or a yes answer.
 - `--force` overwrites `app.js`, `ssr.js`, and `inertia-pages.js`. Before writing anything, the command refuses a destination that is a symbolic link, a directory, or an unwritable file, and refuses when `resources/js` is not writable and a file is missing. It writes nothing and exits with `1`. `--force` does not bypass these refusals.
-- On success the command prints the remaining setup steps: add `resources/js/app.js` as a Vite input, run `npm install -D @inertiajs/vite`, add `inertia()` after `laravel(...)` in `vite.config.js`, set the build script to `vite build && vite build --ssr`, and run `php artisan inertia:start-ssr` in production. See [Render Inertia pages on the server](/laravel-modules/guides/frontend/inertia/#render-inertia-pages-on-the-server).
+- On success the command prints the remaining setup steps: add `resources/js/app.js` as a Vite input, run `npm install -D @inertiajs/vite`, add `inertia()` after `laravel(...)` in `vite.config.js`, set the build script to `vite build && vite build --ssr`, and run `php artisan inertia:start-ssr` in production. See [Render Inertia pages on the server](/guides/frontend/inertia/#render-inertia-pages-on-the-server).
 - Running the command again without `--ssr` and with `--force` rewrites only `app.js`. It leaves `ssr.js` and `inertia-pages.js` in place.
 
 ```bash
@@ -229,8 +229,8 @@ The package service provider registers three tags for Laravel `vendor:publish`. 
 
 **Notes**
 
-- Each module service provider that extends [`ModuleServiceProvider`](/laravel-modules/reference/api/module-service-provider/#publish-tags) also registers a `config` tag. `vendor:publish --tag=config` without `--provider` publishes the module files together with the package file.
-- Publishing the `stubs` tag does not change which stubs the generators use. See [`stubs.enabled` and `stubs.path`](/laravel-modules/reference/configuration/#stubs).
+- Each module service provider that extends [`ModuleServiceProvider`](/reference/api/module-service-provider/#publish-tags) also registers a `config` tag. `vendor:publish --tag=config` without `--provider` publishes the module files together with the package file.
+- Publishing the `stubs` tag does not change which stubs the generators use. See [`stubs.enabled` and `stubs.path`](/reference/configuration/#stubs).
 
 ```bash
 php artisan vendor:publish --tag=config
@@ -238,7 +238,7 @@ php artisan vendor:publish --tag=config
 
 ### vite-module-loader.js
 
-The `vite` tag publishes `vite-module-loader.js` to the application root (next to `vite.config.js`). Existing files are skipped unless `--force` is passed. For Vite configuration steps, see [Compile module assets with Vite](/laravel-modules/guides/frontend/vite/).
+The `vite` tag publishes `vite-module-loader.js` to the application root (next to `vite.config.js`). Existing files are skipped unless `--force` is passed. For Vite configuration steps, see [Compile module assets with Vite](/guides/frontend/vite/).
 
 **Exports**
 
@@ -266,4 +266,4 @@ Trailing slashes are stripped from `modulesPath` (`<base>`):
 | `vite.config.js` exports no `paths` array | Skipped silently. |
 | `vite.config.js` fails to load | Logs `Skipping the assets of module <Name>: could not load <path>: <message>` via `console.warn` and continues with remaining modules. |
 
-Older module `vite.config.js` files without a `paths` export fail to load. Replace them with [`vite.stub`](/laravel-modules/reference/stubs/#vitestub).
+Older module `vite.config.js` files without a `paths` export fail to load. Replace them with [`vite.stub`](/reference/stubs/#vitestub).

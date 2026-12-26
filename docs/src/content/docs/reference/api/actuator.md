@@ -3,7 +3,7 @@ title: Actuator integration
 description: The ModulesEndpoint and ModulesHealthIndicator classes registered when nwidart/laravel-actuator is installed.
 ---
 
-This page describes the classes in `Nwidart\Modules\Actuator` that integrate with [`nwidart/laravel-actuator`](https://github.com/nWidart/laravel-actuator). The actuator package is optional. For setup steps, see [Report module health with the actuator](/laravel-modules/guides/production/health-checks/) and [Expose the modules on the actuator](/laravel-modules/guides/production/actuator-modules-endpoint/).
+This page describes the classes in `Nwidart\Modules\Actuator` that integrate with [`nwidart/laravel-actuator`](https://github.com/nWidart/laravel-actuator). The actuator package is optional. For setup steps, see [Report module health with the actuator](/guides/production/health-checks/) and [Expose the modules on the actuator](/guides/production/actuator-modules-endpoint/).
 
 ## ModulesEndpoint
 
@@ -66,7 +66,7 @@ No filesystem paths, `files`, `alias`, `keywords`, extra `module.json` keys, `co
 - Present module: `['enabled' => bool]`.
 - Missing enabled module: `['enabled' => true, 'error' => 'Enabled in the status store, not found on disk.']`.
 - Missing disabled module: omitted from `details`.
-- Broken module, with `modules.skip_broken_modules` set to `true`: `['enabled' => bool, 'error' => '<reason>']`. The status is `DOWN`. The indicator reports broken modules with any repository, not only `FileRepository`. A missing-provider entry always has `'enabled' => true`. A module with an invalid `module.json` is listed under its folder name, or under its directory relative to the base path when the folder name is already taken. See [Skip broken modules](/laravel-modules/concepts/how-modules-boot/#skip-broken-modules).
+- Broken module, with `modules.skip_broken_modules` set to `true`: `['enabled' => bool, 'error' => '<reason>']`. The status is `DOWN`. The indicator reports broken modules with any repository, not only `FileRepository`. A missing-provider entry always has `'enabled' => true`. A module with an invalid `module.json` is listed under its folder name, or under its directory relative to the base path when the folder name is already taken. See [Skip broken modules](/concepts/how-modules-boot/#skip-broken-modules).
 
 For every module in `RepositoryInterface::all()`, `health()` checks `is_file($module->getExtraPath('module.json'))`. This detects removed folders in long-lived processes with any activator.
 
@@ -74,10 +74,10 @@ When the bound activator is `FileActivator`, `health()` also checks `FileActivat
 
 ## Module health indicators and internal helper
 
-Modules register their own health indicators through `$healthIndicators` on `ModuleServiceProvider`. See [Health indicators](/laravel-modules/reference/api/module-service-provider/#health-indicators).
+Modules register their own health indicators through `$healthIndicators` on `ModuleServiceProvider`. See [Health indicators](/reference/api/module-service-provider/#health-indicators).
 
 `Nwidart\Modules\Actuator\HealthIndicators` is marked `@internal` and is not part of the public API. `LaravelModulesServiceProvider` and `ModuleServiceProvider` call it during `boot()` to merge indicators into `actuator.health.indicators`.
 
 ## Scheduled task tags
 
-With `nwidart/laravel-actuator` 1.5 or later, `LaravelModulesServiceProvider` calls `Actuator::tagScheduledTasksUsing()` so each task a module schedules has a `module` tag on the `scheduledtasks` endpoint. An older actuator gets no tags and no error. See [See the module of a task on the actuator](/laravel-modules/guides/console-and-events/schedules/#see-the-module-of-a-task-on-the-actuator).
+With `nwidart/laravel-actuator` 1.5 or later, `LaravelModulesServiceProvider` calls `Actuator::tagScheduledTasksUsing()` so each task a module schedules has a `module` tag on the `scheduledtasks` endpoint. An older actuator gets no tags and no error. See [See the module of a task on the actuator](/guides/console-and-events/schedules/#see-the-module-of-a-task-on-the-actuator).

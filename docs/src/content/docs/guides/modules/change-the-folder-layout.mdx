@@ -89,11 +89,11 @@ Toggle `generate` to control which folders `module:make` scaffolds for new modul
 'views' => ['path' => 'resources/views', 'generate' => false],
 ```
 
-Individual `module:make-*` generators still write to the configured path even when `generate` is `false`. Setting `routes`, `views`, `config`, or `assets` to `false` also skips the starter files they own (see [`paths.generator`](/laravel-modules/reference/configuration/#pathsgenerator)).
+Individual `module:make-*` generators still write to the configured path even when `generate` is `false`. Setting `routes`, `views`, `config`, or `assets` to `false` also skips the starter files they own (see [`paths.generator`](/reference/configuration/#pathsgenerator)).
 
 ## Load helper files
 
-- **Procedural helper files:** list paths relative to the module root in the `files` array of `module.json` (for example `"files": ["app/helpers.php"]`). The package includes each file with `include_once` when registering enabled modules. See [`module.json`](/laravel-modules/reference/module-json/).
+- **Procedural helper files:** list paths relative to the module root in the `files` array of `module.json` (for example `"files": ["app/helpers.php"]`). The package includes each file with `include_once` when registering enabled modules. See [`module.json`](/reference/module-json/).
 - **Helper classes:** run `php artisan module:make-helper StringHelper Blog` (or pass `--invokable`) to create a PSR-4 autoloaded class in `app/Helpers`.
 
 ## Update modules that already exist
@@ -125,10 +125,10 @@ The generated files match your configured paths.
 
 ## Related
 
-- [`paths` configuration keys](/laravel-modules/reference/configuration/#paths)
-- [`module.json`](/laravel-modules/reference/module-json/)
-- [`module:make`](/laravel-modules/reference/commands/generators/#modulemake) and [`module:make-helper`](/laravel-modules/reference/commands/generators/#modulemake-helper)
-- [Generator commands: path and namespace](/laravel-modules/reference/commands/generators/#path-and-namespace)
-- [Change where modules live and their namespace](/laravel-modules/guides/modules/change-the-location-and-namespace/)
-- [Create a module](/laravel-modules/guides/modules/create-a-module/)
-- [Anatomy of a module](/laravel-modules/concepts/module-anatomy/#the-app-folder-and-the-namespace): how the namespace maps to the app folder
+- [`paths` configuration keys](/reference/configuration/#paths)
+- [`module.json`](/reference/module-json/)
+- [`module:make`](/reference/commands/generators/#modulemake) and [`module:make-helper`](/reference/commands/generators/#modulemake-helper)
+- [Generator commands: path and namespace](/reference/commands/generators/#path-and-namespace)
+- [Change where modules live and their namespace](/guides/modules/change-the-location-and-namespace/)
+- [Create a module](/guides/modules/create-a-module/)
+- [Anatomy of a module](/concepts/module-anatomy/#the-app-folder-and-the-namespace): how the namespace maps to the app folder

@@ -14,21 +14,21 @@ A module is a small Laravel package inside your application. By default it lives
 - a main service provider, usually with a route provider, that registers its routes, views, config, translations and migrations;
 - its own `routes/`, `resources/views/`, `database/migrations/`, `config/` and `tests/` folders.
 
-`module:make` generates this structure. [Anatomy of a module](/laravel-modules/concepts/module-anatomy/) explains why each part is there. Module code is plain Laravel: controllers, Eloquent models, Blade views, and migrations.
+`module:make` generates this structure. [Anatomy of a module](/concepts/module-anatomy/) explains why each part is there. Module code is plain Laravel: controllers, Eloquent models, Blade views, and migrations.
 
 ## How the package finds and boots modules
 
-The package scans the module folder for `module.json` files when the application boots. It registers the service providers of every enabled module in `priority` order. Composer autoloads module classes through `wikimedia/composer-merge-plugin`. See [How modules boot](/laravel-modules/concepts/how-modules-boot/) for the full sequence.
+The package scans the module folder for `module.json` files when the application boots. It registers the service providers of every enabled module in `priority` order. Composer autoloads module classes through `wikimedia/composer-merge-plugin`. See [How modules boot](/concepts/how-modules-boot/) for the full sequence.
 
 ## Enabled and disabled
 
 A module is enabled or disabled. Enabled modules register their providers, routes, views, and migrations. Disabled modules stay on disk without registering providers or routes.
 
-The package stores status outside `module.json` in an activator (by default, `modules_statuses.json` at the application root). New modules are enabled unless you pass `--disabled`. See [Module status and activators](/laravel-modules/concepts/status-and-activators/).
+The package stores status outside `module.json` in an activator (by default, `modules_statuses.json` at the application root). New modules are enabled unless you pass `--disabled`. See [Module status and activators](/concepts/status-and-activators/).
 
 ## Commands
 
-The package adds Artisan commands in five groups (see [Artisan commands](/laravel-modules/reference/commands/)):
+The package adds Artisan commands in five groups (see [Artisan commands](/reference/commands/)):
 
 - **Module management:** list, enable, disable, install, update, and delete modules (`module:list`, `module:enable`, `module:disable`).
 - **Generators:** scaffold modules and the classes inside them (`module:make`, `module:make-controller`, `module:make-model`).
@@ -57,9 +57,9 @@ The package adds Artisan commands in five groups (see [Artisan commands](/larave
 
 ## Where to go next
 
-- **Start here:** [Installation](/laravel-modules/start-here/installation/) sets up the package and autoloading. [Your first module](/laravel-modules/start-here/first-module/) builds a `Blog` module step by step. [Work with a coding agent](/laravel-modules/start-here/work-with-an-agent/) installs the agent skills and gives sample prompts.
-- **Concepts:** [Anatomy of a module](/laravel-modules/concepts/module-anatomy/) and [How modules boot](/laravel-modules/concepts/how-modules-boot/) explain how the parts fit together.
-- **Guides:** task-based steps, including [Create a module](/laravel-modules/guides/modules/create-a-module/), [Add routes to a module](/laravel-modules/guides/http/routes/), and [Deploy an application that uses modules](/laravel-modules/guides/production/deploy/).
-- **Reference:** [Artisan commands](/laravel-modules/reference/commands/), [Configuration](/laravel-modules/reference/configuration/), [module.json](/laravel-modules/reference/module-json/), and [Module facade and repository](/laravel-modules/reference/api/repository/).
-- **Upgrading:** [Version compatibility](/laravel-modules/upgrading/compatibility/) and [Upgrade from 12 to 13](/laravel-modules/upgrading/upgrade-to-13/).
-- **Ecosystem:** [Community packages](/laravel-modules/ecosystem/community-packages/), [AI coding assistants](/laravel-modules/ecosystem/ai-assistants/), and [Contribute and get help](/laravel-modules/ecosystem/contributing-and-support/).
+- **Start here:** [Installation](/start-here/installation/) sets up the package and autoloading. [Your first module](/start-here/first-module/) builds a `Blog` module step by step. [Work with a coding agent](/start-here/work-with-an-agent/) installs the agent skills and gives sample prompts.
+- **Concepts:** [Anatomy of a module](/concepts/module-anatomy/) and [How modules boot](/concepts/how-modules-boot/) explain how the parts fit together.
+- **Guides:** task-based steps, including [Create a module](/guides/modules/create-a-module/), [Add routes to a module](/guides/http/routes/), and [Deploy an application that uses modules](/guides/production/deploy/).
+- **Reference:** [Artisan commands](/reference/commands/), [Configuration](/reference/configuration/), [module.json](/reference/module-json/), and [Module facade and repository](/reference/api/repository/).
+- **Upgrading:** [Version compatibility](/upgrading/compatibility/) and [Upgrade from 12 to 13](/upgrading/upgrade-to-13/).
+- **Ecosystem:** [Community packages](/ecosystem/community-packages/), [AI coding assistants](/ecosystem/ai-assistants/), and [Contribute and get help](/ecosystem/contributing-and-support/).

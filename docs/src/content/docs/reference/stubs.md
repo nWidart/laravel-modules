@@ -105,7 +105,7 @@ The Tokens column lists the `$TOKEN$` placeholders found in the stub file.
 
 A `-duck` stub (`listener-duck.stub`, `listener-queued-duck.stub`) generates a listener whose `handle()` method takes an untyped `$event`, instead of the type of an `--event` class.
 
-`event-provider.stub` generates an `EventServiceProvider` that registers only the listeners in its `$listen` array. It does not discover listeners. For discovery of `Modules/<Name>/app/Listeners`, see [Listener discovery](/laravel-modules/reference/commands/generators/#listener-discovery). Its empty `configureEmailVerification()` override stops each module from registering the email verification listener again.
+`event-provider.stub` generates an `EventServiceProvider` that registers only the listeners in its `$listen` array. It does not discover listeners. For discovery of `Modules/<Name>/app/Listeners`, see [Listener discovery](/reference/commands/generators/#listener-discovery). Its empty `configureEmailVerification()` override stops each module from registering the email verification listener again.
 
 ## vite.stub
 
@@ -115,7 +115,7 @@ A `-duck` stub (`listener-duck.stub`, `listener-queued-duck.stub`) generates a l
 - It sets `hotFile` to `storage/vite-<lower-name>.hot` in the application root. `npm run dev` in the module writes that file instead of `public/hot`, matching the `module_vite()` calls in `views/master.stub`. `publicDirectory` stays relative (`'../../public'`) because the plugin strips leading slashes.
 - Its `paths` export lists module entry points relative to the application root, such as `Modules/Blog/resources/assets/sass/app.scss` and `Modules/Blog/resources/assets/js/app.js`. Paths are computed from the file location on load.
 
-The `vite-module-loader.js` script reads `paths` to build the module assets from the application root. See [`vendor:publish` tags](/laravel-modules/reference/commands/publish/#vendorpublish-tags).
+The `vite-module-loader.js` script reads `paths` to build the module assets from the application root. See [`vendor:publish` tags](/reference/commands/publish/#vendorpublish-tags).
 
 ## Placeholder syntax
 
@@ -148,7 +148,7 @@ The `module:make` stubs (`stubs.files` and `json`) take the keys listed in `stub
 | `PROVIDER_NAMESPACE` | Namespace of the `provider` generator entry. |
 | `APP_FOLDER_NAME` | `paths.app_folder`. |
 
-A key in `stubs.replacements` that is neither built-in nor a custom class prints a warning: `Unknown replacement key [<name>] for stub [<stub key>]. It was replaced with an empty string.` Stub keys missing from `stubs.replacements` receive no replacements. See [Configuration](/laravel-modules/reference/configuration/#stubs) for the default lists.
+A key in `stubs.replacements` that is neither built-in nor a custom class prints a warning: `Unknown replacement key [<name>] for stub [<stub key>]. It was replaced with an empty string.` Stub keys missing from `stubs.replacements` receive no replacements. See [Configuration](/reference/configuration/#stubs) for the default lists.
 
 ## Tokens of generator commands
 
@@ -201,7 +201,7 @@ Sections the package uses:
 
 ## Stub lookup
 
-The `stubs.*` config keys are described in [Configuration](/laravel-modules/reference/configuration/#stubs).
+The `stubs.*` config keys are described in [Configuration](/reference/configuration/#stubs).
 
 The `Stub` class resolves a stub as `<base path>/<stub path>`. It falls back to the package stub when that file does not exist. The base path is `stubs.path` when `stubs.enabled` is `true`, and the package stub folder otherwise. The package sets the base path once after the application boots.
 
@@ -228,7 +228,7 @@ The `Stub` class resolves a stub as `<base path>/<stub path>`. It falls back to 
 
 ## Publishing
 
-`php artisan vendor:publish --tag=stubs` copies the package stubs to `stubs/nwidart-stubs` in the application. See [vendor:publish tags](/laravel-modules/reference/commands/publish/#vendorpublish-tags). The tag does not change `stubs.enabled` or `stubs.path`.
+`php artisan vendor:publish --tag=stubs` copies the package stubs to `stubs/nwidart-stubs` in the application. See [vendor:publish tags](/reference/commands/publish/#vendorpublish-tags). The tag does not change `stubs.enabled` or `stubs.path`.
 
 ## Custom replacement classes
 
@@ -272,7 +272,7 @@ An entry of a `stubs.replacements` list that has an upper-case token as its key 
 
 ### Generating a class
 
-`module:make-replacement <name> [<module>]` writes a class into the `command_replacements` path (default `app/Console/Replacements`). See [Generator commands](/laravel-modules/reference/commands/generators/#modulemake-replacement). The stub `replacement.stub` generates this body:
+`module:make-replacement <name> [<module>]` writes a class into the `command_replacements` path (default `app/Console/Replacements`). See [Generator commands](/reference/commands/generators/#modulemake-replacement). The stub `replacement.stub` generates this body:
 
 ```php
 class AppUrl extends ReplacementKeyCommand

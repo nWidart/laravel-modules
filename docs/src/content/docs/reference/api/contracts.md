@@ -3,7 +3,7 @@ title: Contracts and base classes
 description: The interfaces in src/Contracts, the base classes and traits of the package, and the default FileActivator.
 ---
 
-This page lists the interfaces of `Nwidart\Modules\Contracts`, the base classes of the package, its traits and the default activator. Method lists are complete for the public and protected API. The provider base class of a module has its own page: [Module service provider](/laravel-modules/reference/api/module-service-provider/).
+This page lists the interfaces of `Nwidart\Modules\Contracts`, the base classes of the package, its traits and the default activator. Method lists are complete for the public and protected API. The provider base class of a module has its own page: [Module service provider](/reference/api/module-service-provider/).
 
 ## Interfaces
 
@@ -11,7 +11,7 @@ Each interface has the same layout: what it is and how the package uses it, then
 
 ### RepositoryInterface
 
-`Nwidart\Modules\Contracts\RepositoryInterface` is the contract of the module repository. The container binds it as a singleton, aliased as `modules`, to `Laravel\LaravelFileRepository`. Its docblock adds `setUsed()`, `forgetUsed()`, `getUsedNow()`, `update()` and `resetModules()`, which the package commands call: a custom repository must implement them too. Behaviour of every method: [Module facade and repository](/laravel-modules/reference/api/repository/).
+`Nwidart\Modules\Contracts\RepositoryInterface` is the contract of the module repository. The container binds it as a singleton, aliased as `modules`, to `Laravel\LaravelFileRepository`. Its docblock adds `setUsed()`, `forgetUsed()`, `getUsedNow()`, `update()` and `resetModules()`, which the package commands call: a custom repository must implement them too. Behaviour of every method: [Module facade and repository](/reference/api/repository/).
 
 | Signature | Returns | Description |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ Each interface has the same layout: what it is and how the package uses it, then
 
 ### ActivatorInterface
 
-`Nwidart\Modules\Contracts\ActivatorInterface` stores the enabled or disabled status of modules. The container binds it as a singleton. It selects the activator from `modules.activator`, reads `modules.activators.<name>.class`, and instantiates `new $class($app)`. See [Configuration](/laravel-modules/reference/configuration/#activators).
+`Nwidart\Modules\Contracts\ActivatorInterface` stores the enabled or disabled status of modules. The container binds it as a singleton. It selects the activator from `modules.activator`, reads `modules.activators.<name>.class`, and instantiates `new $class($app)`. See [Configuration](/reference/configuration/#activators).
 
 | Signature | Returns | Description |
 | --- | --- | --- |
@@ -71,7 +71,7 @@ A [`BaseCommand`](#basecommand) that implements it:
 | `module:migrate-fresh`, `module:migrate-refresh`, `module:migrate-reset`, `module:migrate-rollback` | In `production` | After `Module::prohibitDestructiveCommands()` or its own `prohibit()` |
 | `module:delete` | In every environment (`true` callback; label `Warning: Do you want to remove the module?`) | After `Module::prohibitDestructiveCommands()` or its own `prohibit()` |
 
-`Module::prohibitDestructiveCommands()` is the package counterpart of Laravel's `DB::prohibitDestructiveCommands()`. It calls `prohibit()` from `Illuminate\Console\Prohibitable` on the five commands above. See [Destructive commands](/laravel-modules/reference/api/repository/#destructive-commands). Each command uses the trait directly and keeps its own flag: `MigrateFreshCommand::prohibit()` prohibits only `module:migrate-fresh`.
+`Module::prohibitDestructiveCommands()` is the package counterpart of Laravel's `DB::prohibitDestructiveCommands()`. It calls `prohibit()` from `Illuminate\Console\Prohibitable` on the five commands above. See [Destructive commands](/reference/api/repository/#destructive-commands). Each command uses the trait directly and keeps its own flag: `MigrateFreshCommand::prohibit()` prohibits only `module:migrate-fresh`.
 
 `BaseCommand` also uses `Prohibitable`. A third-party command extending `BaseCommand` and implementing `ConfirmableCommand` without its own trait shares the `BaseCommand` flag. `BaseCommand::prohibit()` or the command's `prohibit()` prohibits it. `Module::prohibitDestructiveCommands()` does not affect third-party commands, and `BaseCommand::prohibit()` does not affect the five package commands. Non-confirmable commands skip the check.
 
@@ -95,11 +95,11 @@ A [`BaseCommand`](#basecommand) that implements it:
 
 ### ModuleServiceProvider
 
-`Nwidart\Modules\Support\ModuleServiceProvider` is the base class for a module's main provider. See [Module service provider](/laravel-modules/reference/api/module-service-provider/) for its properties, methods, and registered resources.
+`Nwidart\Modules\Support\ModuleServiceProvider` is the base class for a module's main provider. See [Module service provider](/reference/api/module-service-provider/) for its properties, methods, and registered resources.
 
 ### BaseCommand
 
-`Nwidart\Modules\Commands\BaseCommand` extends `Illuminate\Console\Command` and implements `PromptsForMissingInput`. It adds the variadic `module` argument and `--all` (`-a`) option, then runs `executeAction()` for each selected module. See [Shared behaviour](/laravel-modules/reference/commands/module-management/#shared-behaviour).
+`Nwidart\Modules\Commands\BaseCommand` extends `Illuminate\Console\Command` and implements `PromptsForMissingInput`. It adds the variadic `module` argument and `--all` (`-a`) option, then runs `executeAction()` for each selected module. See [Shared behaviour](/reference/commands/module-management/#shared-behaviour).
 
 | Signature | Description |
 | --- | --- |
@@ -120,7 +120,7 @@ A [`BaseCommand`](#basecommand) that implements it:
 | `getEnabledModuleNames(string $direction = 'asc'): array` | Protected. Returns enabled module names ordered by `priority` in the given direction. |
 | `moduleRepository()` | Protected. Returns the repository, from [`InteractsWithModuleRepository`](#interactswithmodulerepository). |
 
-The package registers the classes of `modules.commands` (see [Configuration](/laravel-modules/reference/configuration/)). A module provider registers the classes of its `$commands` property.
+The package registers the classes of `modules.commands` (see [Configuration](/reference/configuration/)). A module provider registers the classes of its `$commands` property.
 
 ### GeneratorCommand
 
@@ -144,7 +144,7 @@ The path and namespace of a generated class come from `modules.paths.generator.<
 
 ### ReplacementKeyCommand
 
-`Nwidart\Modules\Support\ReplacementKeyCommand` is the base class of a replacement that `module:make` computes for a stub. A class is selected by an upper-case key in `modules.stubs.replacements.<stub>`. See [Stubs and placeholders](/laravel-modules/reference/stubs/#custom-replacement-classes).
+`Nwidart\Modules\Support\ReplacementKeyCommand` is the base class of a replacement that `module:make` computes for a stub. A class is selected by an upper-case key in `modules.stubs.replacements.<stub>`. See [Stubs and placeholders](/reference/stubs/#custom-replacement-classes).
 
 | Signature | Description |
 | --- | --- |
@@ -163,7 +163,7 @@ class CustomKey extends ReplacementKeyCommand
 }
 ```
 
-`module:make-replacement` generates a class with this `handle()` body, which returns the lower-case module name. See [Stubs and placeholders](/laravel-modules/reference/stubs/#generating-a-class).
+`module:make-replacement` generates a class with this `handle()` body, which returns the lower-case module name. See [Stubs and placeholders](/reference/stubs/#generating-a-class).
 
 ### Controller
 
@@ -246,7 +246,7 @@ Resolves the Inertia frontend from `--vue`, `--react`, and `--svelte`, falling b
 
 | Signature | Returns | Description |
 | --- | --- | --- |
-| `new FileActivator(Container $app)` | `FileActivator` | Reads the file at `modules.activators.file.statuses-file` (default `base_path('modules_statuses.json')`). A missing or empty file gives no statuses. Throws [`InvalidJsonException`](/laravel-modules/reference/api/exceptions/#invalidjsonexception) for a file that is not valid JSON or is a non-empty JSON list. |
+| `new FileActivator(Container $app)` | `FileActivator` | Reads the file at `modules.activators.file.statuses-file` (default `base_path('modules_statuses.json')`). A missing or empty file gives no statuses. Throws [`InvalidJsonException`](/reference/api/exceptions/#invalidjsonexception) for a file that is not valid JSON or is a non-empty JSON list. |
 | `getStatusesFilePath()` | `string` | The path of the statuses file. |
 | `getStatuses()` | `array<string, bool>` | The stored statuses, keyed by module name. They are the ones read when the activator was created. |
 | `enable(Module $module)`, `disable(Module $module)`, `setActive(Module $module, bool $active)`, `setActiveByName(string $name, bool $status)` | `void` | Set the status, then write the whole file. |

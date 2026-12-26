@@ -24,7 +24,7 @@ Older Laravel versions map as follows:
 
 Version 13.x requires the `dom`, `json`, and `simplexml` PHP extensions, plus `wikimedia/composer-merge-plugin` `^2.1`.
 
-Lumen is unsupported. The Lumen classes are deprecated in 13.x and removed in v14; `LumenModulesServiceProvider` cannot register since 11.1.0. See [Deprecations](/laravel-modules/upgrading/deprecations/).
+Lumen is unsupported. The Lumen classes are deprecated in 13.x and removed in v14; `LumenModulesServiceProvider` cannot register since 11.1.0. See [Deprecations](/upgrading/deprecations/).
 
 ## Support policy
 
@@ -32,4 +32,4 @@ Lumen is unsupported. The Lumen classes are deprecated in 13.x and removed in v1
 - `12.x` is the maintenance branch for version 12. It receives security fixes only, with no bug fixes or backports.
 - Versions 11 and older are unmaintained and have no maintenance branch.
 
-To move between major versions, see [Upgrade from 12 to 13](/laravel-modules/upgrading/upgrade-to-13/).
+To move between major versions, see [Upgrade from 12 to 13](/upgrading/upgrade-to-13/).

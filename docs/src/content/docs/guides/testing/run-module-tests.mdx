@@ -5,7 +5,7 @@ description: Generate unit and feature tests in a module, run them by path, and 
 
 import { Steps } from '@astrojs/starlight/components';
 
-At the end, `php artisan test` runs tests across all modules, and you can run tests for a single module on demand. Prerequisite: a `Blog` module (see [Create a module](/laravel-modules/guides/modules/create-a-module/)).
+At the end, `php artisan test` runs tests across all modules, and you can run tests for a single module on demand. Prerequisite: a `Blog` module (see [Create a module](/guides/modules/create-a-module/)).
 
 ## Generate a test
 
@@ -64,7 +64,7 @@ php artisan module:test Blog --filter=PostIndexTest
 php artisan module:test Blog --parallel
 ```
 
-The command exits with the exit code of the test run, so it works in CI. See [`module:test`](/laravel-modules/reference/commands/utility/#moduletest) for all options, including `--json`.
+The command exits with the exit code of the test run, so it works in CI. See [`module:test`](/reference/commands/utility/#moduletest) for all options, including `--json`.
 
 You can also pass a file path or the module's `tests` folder to `php artisan test`:
 
@@ -110,7 +110,7 @@ The output includes `Modules\Blog\Tests\Feature\PostIndexTest` and reports a pas
 
 ## Related
 
-- [`module:test`](/laravel-modules/reference/commands/utility/#moduletest)
-- [`module:make-test`](/laravel-modules/reference/commands/generators/#modulemake-test)
-- [Include modules in code coverage](/laravel-modules/guides/testing/coverage/)
-- [Create and run module migrations](/laravel-modules/guides/database/migrations/)
+- [`module:test`](/reference/commands/utility/#moduletest)
+- [`module:make-test`](/reference/commands/generators/#modulemake-test)
+- [Include modules in code coverage](/guides/testing/coverage/)
+- [Create and run module migrations](/guides/database/migrations/)

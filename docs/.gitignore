@@ -3,6 +3,9 @@ dist/
 # generated types
 .astro/
 
+# wrangler dev state
+.wrangler/
+
 # dependencies
 node_modules/
 

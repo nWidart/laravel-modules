@@ -34,7 +34,7 @@ At the end, destructive module commands refuse to run in production, even when p
 - `module:migrate-rollback`
 - `module:delete`
 
-Each command has its own prohibition flag, so you can also block one command on its own (for example `MigrateFreshCommand::prohibit()`). See [Destructive commands](/laravel-modules/reference/api/repository/#destructive-commands).
+Each command has its own prohibition flag, so you can also block one command on its own (for example `MigrateFreshCommand::prohibit()`). See [Destructive commands](/reference/api/repository/#destructive-commands).
 
 Other commands stay unaffected. In production, `module:migrate` and `module:seed` still require Laravel's confirmation or `--force`.
 
@@ -84,7 +84,7 @@ The command prints `This command is prohibited from running in this environment.
 
 ## Related
 
-- [`Module::prohibitDestructiveCommands()`](/laravel-modules/reference/api/repository/#destructive-commands)
-- [`ConfirmableCommand`](/laravel-modules/reference/api/contracts/#confirmablecommand)
-- [Database commands](/laravel-modules/reference/commands/database/#confirmation-and-prohibition)
-- [Deploy an application that uses modules](/laravel-modules/guides/production/deploy/)
+- [`Module::prohibitDestructiveCommands()`](/reference/api/repository/#destructive-commands)
+- [`ConfirmableCommand`](/reference/api/contracts/#confirmablecommand)
+- [Database commands](/reference/commands/database/#confirmation-and-prohibition)
+- [Deploy an application that uses modules](/guides/production/deploy/)

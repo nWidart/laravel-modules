@@ -10,7 +10,7 @@ The package major version tracks the Laravel major version.
 | 12.x | 12 | Yes |
 | 11.x and older | 11 and older | No |
 
-`master` is the current major version and receives all fixes. `12.x` receives security fixes only. See [Version compatibility](https://nwidart.github.io/laravel-modules/upgrading/compatibility/).
+`master` is the current major version and receives all fixes. `12.x` receives security fixes only. See [Version compatibility](https://laravel-modules.nwidart.com/upgrading/compatibility/).
 
 ## Report a vulnerability
 

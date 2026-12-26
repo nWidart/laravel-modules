@@ -3,7 +3,7 @@ title: Generators and stubs
 description: How module:make commands render stubs, how paths derive namespaces, and how published stubs override defaults.
 ---
 
-Every `module:make*` command writes files from templates. This page explains how generators, paths, and stubs work together. To customise templates, see [Customise the generator stubs](/laravel-modules/guides/customise/stubs/). For stub names and tokens, see [Stubs and placeholders](/laravel-modules/reference/stubs/) and [Configuration](/laravel-modules/reference/configuration/).
+Every `module:make*` command writes files from templates. This page explains how generators, paths, and stubs work together. To customise templates, see [Customise the generator stubs](/guides/customise/stubs/). For stub names and tokens, see [Stubs and placeholders](/reference/stubs/) and [Configuration](/reference/configuration/).
 
 ## From command to file
 
@@ -31,9 +31,9 @@ class $CLASS$
 
 The renderer replaces all tokens in one pass. A replacement value containing `$TOKEN$` stays untouched and is never substituted again, so output never depends on replacement order.
 
-Stubs can also contain conditional sections that the generator keeps or drops based on module state (such as web or API routes in the route provider). See [Stubs and placeholders](/laravel-modules/reference/stubs/#placeholder-syntax) for both syntaxes.
+Stubs can also contain conditional sections that the generator keeps or drops based on module state (such as web or API routes in the route provider). See [Stubs and placeholders](/reference/stubs/#placeholder-syntax) for both syntaxes.
 
-For `module:make`, each stub's tokens come from `modules.stubs.replacements`. Entries can name built-in tokens or map to a class that computes dynamic values. See [Add your own stub placeholders](/laravel-modules/guides/customise/replacement-tokens/).
+For `module:make`, each stub's tokens come from `modules.stubs.replacements`. Entries can name built-in tokens or map to a class that computes dynamic values. See [Add your own stub placeholders](/guides/customise/replacement-tokens/).
 
 ## Paths and namespaces
 
@@ -47,11 +47,11 @@ The path and namespace of a generated class come from one config entry, `modules
 
 Deriving the namespace from the path keeps PSR-4 autoloading in sync. If the two were separate settings, they could drift and generated classes would fail to load.
 
-`module:make` enforces this rule before writing any files. It checks that every class generator path sits inside `paths.app_folder`, or matches its StudlyCase namespace when `app_folder` is empty. See [Anatomy of a module](/laravel-modules/concepts/module-anatomy/).
+`module:make` enforces this rule before writing any files. It checks that every class generator path sits inside `paths.app_folder`, or matches its StudlyCase namespace when `app_folder` is empty. See [Anatomy of a module](/concepts/module-anatomy/).
 
 ### Why paths are configurable
 
-Different teams prefer different folder layouts, such as `app/Services`, `src/Domain`, or `Application/Actions`. Configurable generator paths let you pick a layout while keeping derived namespaces in step. See [Change the folder layout of modules](/laravel-modules/guides/modules/change-the-folder-layout/).
+Different teams prefer different folder layouts, such as `app/Services`, `src/Domain`, or `Application/Actions`. Configurable generator paths let you pick a layout while keeping derived namespaces in step. See [Change the folder layout of modules](/guides/modules/change-the-folder-layout/).
 
 ## What `generate` does
 
@@ -63,10 +63,10 @@ When `generate` is `true`, `module:make` also generates the main service provide
 
 ## How published stubs take over
 
-Default stubs ship in `src/Commands/stubs/`. Published copies take effect only when `stubs.enabled` is `true` and `stubs.path` points to your custom folder. See [Customise the generator stubs](/laravel-modules/guides/customise/stubs/).
+Default stubs ship in `src/Commands/stubs/`. Published copies take effect only when `stubs.enabled` is `true` and `stubs.path` points to your custom folder. See [Customise the generator stubs](/guides/customise/stubs/).
 
 Keeping `stubs.enabled` separate lets `stubs.path` hold a default `vendor/` path without activating custom stubs. The package resolves the stub base path in a `booted()` callback so it sees config changed by other providers during registration.
 
 Stub lookup runs per file. When a stub is missing from your custom folder, the package falls back to its built-in copy. You only need to keep the stubs you modify.
 
-Published stubs do not update automatically during package upgrades. New tokens or conditional markers will not reach your copies until you merge them in. Check [Changes in 13.x](/laravel-modules/upgrading/13-x-release-notes/) after upgrading to see which stubs changed.
+Published stubs do not update automatically during package upgrades. New tokens or conditional markers will not reach your copies until you merge them in. Check [Changes in 13.x](/upgrading/13-x-release-notes/) after upgrading to see which stubs changed.

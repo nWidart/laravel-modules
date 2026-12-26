@@ -9,9 +9,8 @@ const posthogLoader = '!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i
 
 // https://astro.build/config
 export default defineConfig({
-    // Served from GitHub Pages as a project site: https://nwidart.github.io/laravel-modules/
-    site: 'https://nwidart.github.io',
-    base: '/laravel-modules',
+    // Served from the site root by a Cloudflare Worker (wrangler.jsonc).
+    site: 'https://laravel-modules.nwidart.com',
 
     integrations: [
         starlight({
@@ -31,19 +30,21 @@ export default defineConfig({
             // Open Graph images: src/pages/og/ renders them, src/routeData.ts adds their meta tags.
             routeMiddleware: './src/routeData.ts',
             head: [
-                // Links in `head` do not get the base path.
-                { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/laravel-modules/apple-touch-icon.png' } },
+                { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
                 { tag: 'meta', attrs: { name: 'theme-color', content: '#0B1220' } },
                 // PostHog analytics, in production builds only: Astro sets NODE_ENV to `production` for
                 // `astro build` and `development` for `astro dev` before it loads this file.
                 // Cookieless mode sets no cookies and uses no browser storage, so the site needs no cookie banner.
                 // The PostHog project must have cookieless mode turned on in its settings, or PostHog drops every event.
+                // Requests go to /ingest on this site, which the Worker (worker/index.js) forwards to PostHog EU,
+                // so fewer ad blockers drop them. `ui_host` keeps links to the PostHog app (toolbar) working.
                 ...(process.env.NODE_ENV === 'production'
                     ? [{
                         tag: 'script',
                         content: `${posthogLoader}
 posthog.init('phc_pwHRf3R3f3xaoEBt9dqfVxD9xfZYtdtnhcyS4A9mGQRV', {
-    api_host: 'https://eu.i.posthog.com',
+    api_host: '/ingest',
+    ui_host: 'https://eu.posthog.com',
     defaults: '2026-08-30',
     cookieless_mode: 'always',
 });`,

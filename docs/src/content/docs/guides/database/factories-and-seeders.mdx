@@ -5,7 +5,7 @@ description: Generate a factory and a seeder in a module, call them from the mod
 
 import { Steps } from '@astrojs/starlight/components';
 
-To populate the `posts` table of the `Blog` module with test data, define a factory, call it from a seeder, and run `module:seed`. You need the `Post` model and factory from [Add Eloquent models to a module](/laravel-modules/guides/database/models/) and the migrated `posts` table.
+To populate the `posts` table of the `Blog` module with test data, define a factory, call it from a seeder, and run `module:seed`. You need the `Post` model and factory from [Add Eloquent models to a module](/guides/database/models/) and the migrated `posts` table.
 
 `module:make` already generated `Modules/Blog/database/seeders/BlogDatabaseSeeder.php` with an empty `run()` method.
 
@@ -131,7 +131,7 @@ public function run(): void
 
 ## Related
 
-- [`module:make-factory`](/laravel-modules/reference/commands/generators/#modulemake-factory) and [`module:make-seed`](/laravel-modules/reference/commands/generators/#modulemake-seed)
-- [`module:seed`](/laravel-modules/reference/commands/database/#moduleseed): the seeder lookup order and all options.
-- [Add Eloquent models to a module](/laravel-modules/guides/database/models/)
-- [Create and run module migrations](/laravel-modules/guides/database/migrations/)
+- [`module:make-factory`](/reference/commands/generators/#modulemake-factory) and [`module:make-seed`](/reference/commands/generators/#modulemake-seed)
+- [`module:seed`](/reference/commands/database/#moduleseed): the seeder lookup order and all options.
+- [Add Eloquent models to a module](/guides/database/models/)
+- [Create and run module migrations](/guides/database/migrations/)

@@ -26,7 +26,7 @@ At the end, your application's coverage report includes `Modules/Blog/app`. Prer
    </source>
    ```
 
-   See [`module:update-phpunit-coverage`](/laravel-modules/reference/commands/utility/#moduleupdate-phpunit-coverage) for supported `<source>` XML layouts and exit codes.
+   See [`module:update-phpunit-coverage`](/reference/commands/utility/#moduleupdate-phpunit-coverage) for supported `<source>` XML layouts and exit codes.
 
 2. Run the tests with coverage.
 
@@ -42,16 +42,16 @@ At the end, your application's coverage report includes `Modules/Blog/app`. Prer
 
 </Steps>
 
-Re-run `php artisan module:update-phpunit-coverage` whenever you add, remove, enable, or disable a module. Make sure your module tests are part of a PHPUnit test suite; see [Run the tests of a module](/laravel-modules/guides/testing/run-module-tests/).
+Re-run `php artisan module:update-phpunit-coverage` whenever you add, remove, enable, or disable a module. Make sure your module tests are part of a PHPUnit test suite; see [Run the tests of a module](/guides/testing/run-module-tests/).
 
 ## Check the result
 
 Open `phpunit.xml` and confirm `./Modules/Blog/app/` appears under `<source><include>`. The coverage output lists files under `Modules/Blog/app`.
 
-If the command exits with a non-zero status, check the exit code reference in [`module:update-phpunit-coverage`](/laravel-modules/reference/commands/utility/#moduleupdate-phpunit-coverage).
+If the command exits with a non-zero status, check the exit code reference in [`module:update-phpunit-coverage`](/reference/commands/utility/#moduleupdate-phpunit-coverage).
 
 ## Related
 
-- [`module:update-phpunit-coverage`](/laravel-modules/reference/commands/utility/#moduleupdate-phpunit-coverage)
-- [`activators.file.statuses-file`](/laravel-modules/reference/configuration/#activators)
-- [Run the tests of a module](/laravel-modules/guides/testing/run-module-tests/)
+- [`module:update-phpunit-coverage`](/reference/commands/utility/#moduleupdate-phpunit-coverage)
+- [`activators.file.statuses-file`](/reference/configuration/#activators)
+- [Run the tests of a module](/guides/testing/run-module-tests/)

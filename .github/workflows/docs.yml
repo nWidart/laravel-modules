@@ -26,28 +26,88 @@ jobs:
     name: Build
     runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        working-directory: docs
+
     steps:
-      # withastro/action does not check out the repository. Full history lets Starlight
-      # read each page's "Last updated" date from git.
+      # Full history lets Starlight read each page's "Last updated" date from git.
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
-      # Installs with npm (from docs/package-lock.json), runs `npm run build` (which runs the
-      # links validator) and uploads docs/dist as the Pages artifact.
-      - name: Build site
-        uses: withastro/action@v6
+      - uses: actions/setup-node@v7
         with:
-          path: docs
+          node-version-file: docs/.nvmrc
+          cache: npm
+          cache-dependency-path: docs/package-lock.json
+
+      - run: npm ci
+
+      # Runs the links validator too.
+      - name: Build site
+        run: npm run build
+
+      # Checks wrangler.jsonc and bundles the Worker, without credentials or an upload.
+      - name: Check Worker config
+        run: npx wrangler deploy --dry-run
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: docs-site
+          path: docs/dist
+          if-no-files-found: error
 
   deploy:
-    name: Deploy
+    name: Deploy to Cloudflare
     needs: build
     # Pull requests only build. A manual run deploys only from master.
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        working-directory: docs
+
+    # One deploy at a time. A running deploy is never cancelled.
+    concurrency:
+      group: docs-deploy
+      cancel-in-progress: false
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: docs/.nvmrc
+          cache: npm
+          cache-dependency-path: docs/package-lock.json
+
+      # Installs the wrangler version pinned in docs/package-lock.json.
+      - run: npm ci
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: docs-site
+          path: docs/dist
+
+      # Uploads the Worker (worker/index.js) and the static files in dist/, per wrangler.jsonc.
+      - name: Deploy
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  # The docs used to be at https://nwidart.github.io/laravel-modules/. GitHub Pages now serves
+  # a page there that sends each old URL to the same path on the new site.
+  redirect:
+    name: Publish GitHub Pages redirect
+    needs: deploy
+    runs-on: ubuntu-latest
+
+    # Listing permissions sets the rest to none; checkout needs contents: read.
     permissions:
+      contents: read
       pages: write
       id-token: write
 
@@ -55,12 +115,26 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
 
-    # One deploy at a time. A running deploy is never cancelled.
     concurrency:
       group: pages
       cancel-in-progress: false
 
     steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: docs/github-pages-redirect
+
+      # Pages serves 404.html for every missing path, so the same page handles every old URL.
+      - name: Build redirect site
+        run: |
+          mkdir _site
+          cp docs/github-pages-redirect/index.html _site/index.html
+          cp docs/github-pages-redirect/index.html _site/404.html
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5

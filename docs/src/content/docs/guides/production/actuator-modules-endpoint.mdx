@@ -36,7 +36,7 @@ When [`nwidart/laravel-actuator`](https://github.com/nWidart/laravel-actuator) `
 
    By default, the actuator exposes `health` only. Setting `include` to `['*']` exposes `modules` alongside all other actuator endpoints, and `exclude` always wins.
 
-   `modules.actuator.enabled` in `config/modules.php` does not control this endpoint. It controls health indicators only; see [Report module health with the actuator](/laravel-modules/guides/production/health-checks/).
+   `modules.actuator.enabled` in `config/modules.php` does not control this endpoint. It controls health indicators only; see [Report module health with the actuator](/guides/production/health-checks/).
 
 </Steps>
 
@@ -58,7 +58,7 @@ The response includes the installed package version and every module sorted case
 }
 ```
 
-Each module exposes only `name`, `enabled`, `version`, `description`, `priority`, and `providers`. It never exposes filesystem paths, `files`, custom `module.json` keys, `composer.json`, or package configuration. See [Actuator integration](/laravel-modules/reference/api/actuator/) for the exact schema and defaults.
+Each module exposes only `name`, `enabled`, `version`, `description`, `priority`, and `providers`. It never exposes filesystem paths, `files`, custom `module.json` keys, `composer.json`, or package configuration. See [Actuator integration](/reference/api/actuator/) for the exact schema and defaults.
 
 ## Read one module
 
@@ -70,7 +70,7 @@ curl -H 'Accept: application/json' http://127.0.0.1:8000/actuator/modules/shop
 { "name": "Shop", "enabled": false, "version": null, "description": "", "priority": 10, "providers": ["Modules\\Shop\\Providers\\ShopServiceProvider"] }
 ```
 
-Name lookup matches [`Module::find()`](/laravel-modules/reference/api/repository/#name-matching) (case-insensitive, accepting kebab-case or snake_case). An unknown module returns 404. The endpoint is read-only.
+Name lookup matches [`Module::find()`](/reference/api/repository/#name-matching) (case-insensitive, accepting kebab-case or snake_case). An unknown module returns 404. The endpoint is read-only.
 
 ## Protect the endpoint
 
@@ -102,8 +102,8 @@ The output lists `actuator/modules` and `actuator/modules/{name}`. If they are m
 
 ## Related
 
-- [Actuator integration](/laravel-modules/reference/api/actuator/)
-- [Enable and disable modules](/laravel-modules/guides/modules/enable-and-disable-modules/)
-- [Deploy an application that uses modules](/laravel-modules/guides/production/deploy/)
-- [Report module health with the actuator](/laravel-modules/guides/production/health-checks/)
+- [Actuator integration](/reference/api/actuator/)
+- [Enable and disable modules](/guides/modules/enable-and-disable-modules/)
+- [Deploy an application that uses modules](/guides/production/deploy/)
+- [Report module health with the actuator](/guides/production/health-checks/)
 - [`nwidart/laravel-actuator`](https://github.com/nWidart/laravel-actuator)

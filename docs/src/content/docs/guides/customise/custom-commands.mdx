@@ -7,7 +7,7 @@ import { Steps } from '@astrojs/starlight/components';
 
 Register a custom Artisan command in one of two places:
 
-- The `$commands` property of a module provider, for commands owned by that module. See [Add Artisan commands to a module](/laravel-modules/guides/console-and-events/commands/).
+- The `$commands` property of a module provider, for commands owned by that module. See [Add Artisan commands to a module](/guides/console-and-events/commands/).
 - The `commands` key in `config/modules.php`, for application-level commands and custom module generators.
 
 ## Register a command from the application
@@ -29,7 +29,7 @@ Create the class before adding it to `commands`; a missing class stops every `ar
 
 ## Write a generator
 
-This example adds `module:make-dto`, which generates a DTO class inside any module. Prerequisite: publish and enable stubs using the first three steps of [Customise the generator stubs](/laravel-modules/guides/customise/stubs/).
+This example adds `module:make-dto`, which generates a DTO class inside any module. Prerequisite: publish and enable stubs using the first three steps of [Customise the generator stubs](/guides/customise/stubs/).
 
 <Steps>
 
@@ -128,9 +128,9 @@ This example adds `module:make-dto`, which generates a DTO class inside any modu
 
 ## Related
 
-- [`commands` configuration key](/laravel-modules/reference/configuration/#top-level-keys)
-- [`ModuleServiceProvider`: `$commands`](/laravel-modules/reference/api/module-service-provider/#properties)
-- [`GeneratorCommand`](/laravel-modules/reference/api/contracts/#generatorcommand) and [`ModuleCommandTrait`](/laravel-modules/reference/api/contracts/#modulecommandtrait)
-- [`module:make-command`](/laravel-modules/reference/commands/generators/#modulemake-command)
-- [Add Artisan commands to a module](/laravel-modules/guides/console-and-events/commands/)
-- [Customise the generator stubs](/laravel-modules/guides/customise/stubs/)
+- [`commands` configuration key](/reference/configuration/#top-level-keys)
+- [`ModuleServiceProvider`: `$commands`](/reference/api/module-service-provider/#properties)
+- [`GeneratorCommand`](/reference/api/contracts/#generatorcommand) and [`ModuleCommandTrait`](/reference/api/contracts/#modulecommandtrait)
+- [`module:make-command`](/reference/commands/generators/#modulemake-command)
+- [Add Artisan commands to a module](/guides/console-and-events/commands/)
+- [Customise the generator stubs](/guides/customise/stubs/)

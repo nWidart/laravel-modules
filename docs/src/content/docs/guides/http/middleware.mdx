@@ -5,7 +5,7 @@ description: Generate a middleware class in a module, apply it to the routes of 
 
 import { Steps } from '@astrojs/starlight/components';
 
-To protect routes in the `Blog` module with custom middleware, generate the class and apply it in the module's route file. You need an enabled `Blog` module with a route (see [Add routes to a module](/laravel-modules/guides/http/routes/)).
+To protect routes in the `Blog` module with custom middleware, generate the class and apply it in the module's route file. You need an enabled `Blog` module with a route (see [Add routes to a module](/guides/http/routes/)).
 
 Laravel 13 has no `app/Http/Kernel.php`. Apply middleware by class name or register an alias in `bootstrap/app.php`.
 
@@ -112,6 +112,6 @@ The module's `RouteServiceProvider` already wraps `routes/web.php` in the `web` 
 
 ## Related
 
-- [`module:make-middleware`](/laravel-modules/reference/commands/generators/#modulemake-middleware): options and stub.
-- [Module service provider](/laravel-modules/reference/api/module-service-provider/): the `boot()` method that the example extends.
-- [Add routes to a module](/laravel-modules/guides/http/routes/)
+- [`module:make-middleware`](/reference/commands/generators/#modulemake-middleware): options and stub.
+- [Module service provider](/reference/api/module-service-provider/): the `boot()` method that the example extends.
+- [Add routes to a module](/guides/http/routes/)

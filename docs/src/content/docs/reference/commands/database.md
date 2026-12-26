@@ -7,7 +7,7 @@ This page lists the commands that run module migrations and seeders.
 
 ## Shared behaviour
 
-Every command on this page extends `BaseCommand`, the package base class of the commands that run one action for each selected module (see [Contracts and base classes](/laravel-modules/reference/api/contracts/#basecommand)). The behaviour below applies to all of them. The full description is in [Module management commands](/laravel-modules/reference/commands/module-management/#shared-behaviour).
+Every command on this page extends `BaseCommand`, the package base class of the commands that run one action for each selected module (see [Contracts and base classes](/reference/api/contracts/#basecommand)). The behaviour below applies to all of them. The full description is in [Module management commands](/reference/commands/module-management/#shared-behaviour).
 
 ### Arguments and options
 
@@ -30,7 +30,7 @@ An action that fails does not stop the remaining modules. The command exits with
 
 ### Confirmation and prohibition
 
-`module:migrate-fresh`, `module:migrate-refresh`, `module:migrate-reset`, and `module:migrate-rollback` implement `ConfirmableCommand`. They accept `--force`, ask for confirmation in `production`, and respect `Module::prohibitDestructiveCommands()` and per-command `prohibit()` (for example `MigrateFreshCommand::prohibit()`). See [ConfirmableCommand](/laravel-modules/reference/api/contracts/#confirmablecommand) and [Destructive commands](/laravel-modules/reference/api/repository/#destructive-commands).
+`module:migrate-fresh`, `module:migrate-refresh`, `module:migrate-reset`, and `module:migrate-rollback` implement `ConfirmableCommand`. They accept `--force`, ask for confirmation in `production`, and respect `Module::prohibitDestructiveCommands()` and per-command `prohibit()` (for example `MigrateFreshCommand::prohibit()`). See [ConfirmableCommand](/reference/api/contracts/#confirmablecommand) and [Destructive commands](/reference/api/repository/#destructive-commands).
 
 ### Migration paths
 
@@ -47,7 +47,7 @@ Neither registration reads `migration.path` from `module.json` or includes disab
 
 `module:migrate` calls `migrate --path=<module paths> --realpath` once per selected module (one batch per module). Unlike `php artisan migrate`, it supports `--all` with `--direction`, disabled modules passed by name, `migration.path` in `module.json`, `--subpath`, and `--seed`. Setting `auto-discover.migrations` to `false` does not affect `module:migrate`.
 
-For migration workflows, see [Run module migrations](/laravel-modules/guides/database/migrations/).
+For migration workflows, see [Run module migrations](/guides/database/migrations/).
 
 ## module:migrate
 
@@ -255,13 +255,13 @@ php artisan module:migrate-status [<module>...] [-d|--direction=DIRECTION] [--da
 | `--direction` | `-d` | `asc` | Order of the modules selected with `--all`. |
 | `--database` | | none | Database connection. |
 | `--all` | `-a` | `false` | Show migration status for every enabled module. |
-| `--json` | | `false` | Print the status as one JSON document. See [JSON output](/laravel-modules/reference/commands/#json-output). |
+| `--json` | | `false` | Print the status as one JSON document. See [JSON output](/reference/commands/#json-output). |
 
 **Notes**
 
 - The command calls Laravel `migrate:status --path=<module paths> --realpath` for each module.
 - It uses the same paths as `module:migrate`, `module:migrate-rollback` and `module:migrate-reset`.
-- With `--json`, the command follows the [JSON output](/laravel-modules/reference/commands/#json-output) rules and does not call `migrate:status`. It lists the migration files of each module from the same paths, sorted by name, and reads the ran migrations and their batches from the migrations table on the `--database` connection.
+- With `--json`, the command follows the [JSON output](/reference/commands/#json-output) rules and does not call `migrate:status`. It lists the migration files of each module from the same paths, sorted by name, and reads the ran migrations and their batches from the migrations table on the `--database` connection.
 - The modules appear in the same order and selection as without `--json` (`--all`, `--direction`).
 
 ```bash

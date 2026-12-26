@@ -3,7 +3,7 @@ title: Configuration
 description: Every key of config/modules.php with its default value and its effect.
 ---
 
-The package ships `config/config.php` and merges it under the `modules` key. The `config` tag of `vendor:publish` copies it to `config/modules.php` (see [vendor:publish tags](/laravel-modules/reference/commands/publish/#vendorpublish-tags)). A value is read with `config('modules.<key>')`, for example `config('modules.paths.modules')`.
+The package ships `config/config.php` and merges it under the `modules` key. The `config` tag of `vendor:publish` copies it to `config/modules.php` (see [vendor:publish tags](/reference/commands/publish/#vendorpublish-tags)). A value is read with `config('modules.<key>')`, for example `config('modules.paths.modules')`.
 
 Keys marked **deprecated** have no effect in version 13 and are removed in version 14.
 
@@ -15,7 +15,7 @@ Keys marked **deprecated** have no effect in version 13 and are removed in versi
 | `vapor_maintenance_mode` | `env('VAPOR_MAINTENANCE_MODE', false)` | When `true`, places the `modules.php` providers manifest next to Laravel's config cache instead of its services cache (`bootstrap/cache/modules.php` by default). |
 | `activator` | `'file'` | Name of the active activator: a key of `activators`. An unknown name throws `InvalidActivatorClass`. |
 | `commands` | `ConsoleServiceProvider::defaultCommands()` merged with an empty list | List of Artisan command class names. `ConsoleServiceProvider` registers every class in the list. |
-| `skip_broken_modules` | `false` | When `true`, the application boots without a module whose `module.json` is not valid JSON or whose provider class does not exist, and logs an error. When `false`, either problem stops the application. A published `config/modules.php` does not have this key: add it yourself. See [Skip broken modules](/laravel-modules/concepts/how-modules-boot/#skip-broken-modules). |
+| `skip_broken_modules` | `false` | When `true`, the application boots without a module whose `module.json` is not valid JSON or whose provider class does not exist, and logs an error. When `false`, either problem stops the application. A published `config/modules.php` does not have this key: add it yourself. See [Skip broken modules](/concepts/how-modules-boot/#skip-broken-modules). |
 
 The `commands` value is an array of class names. The default `config/config.php` builds it from the default commands and a `merge()` call that takes the extra class names:
 
@@ -33,7 +33,7 @@ The `commands` value is an array of class names. The default `config/config.php`
 | `stubs.enabled` | `false` | When `true`, the generators read stubs from `stubs.path` first. When `false`, they read the package stubs. |
 | `stubs.path` | `base_path('vendor/nwidart/laravel-modules/src/Commands/stubs')` | Directory of the stubs used when `stubs.enabled` is `true`. A stub missing from this directory falls back to the package stub. |
 | `stubs.files` | see below | The files `module:make` writes into a new module, as `stub key => path inside the module`. |
-| `stubs.replacements` | see below | The replacement keys available to each stub of `stubs.files`. See [Stubs and placeholders](/laravel-modules/reference/stubs/). |
+| `stubs.replacements` | see below | The replacement keys available to each stub of `stubs.files`. See [Stubs and placeholders](/reference/stubs/). |
 | `stubs.gitkeep` | `true` | Write an empty `.gitkeep` file into each folder `module:make` creates. |
 
 ### Default `stubs.files`
@@ -73,7 +73,7 @@ The `commands` value is an array of class names. The default `config/config.php`
 
 | Key | Default | Description |
 | --- | --- | --- |
-| `paths.modules` | `base_path('Modules')` | Folder that holds modules. `module:make` writes here, and the repository always scans it. Match it in `extra.merge-plugin.include` (default `Modules/*/composer.json`) so classes autoload. See [Installation](/laravel-modules/start-here/installation/). |
+| `paths.modules` | `base_path('Modules')` | Folder that holds modules. `module:make` writes here, and the repository always scans it. Match it in `extra.merge-plugin.include` (default `Modules/*/composer.json`) so classes autoload. See [Installation](/start-here/installation/). |
 | `paths.assets` | `public_path('modules')` | Folder where `module:publish` copies module assets, one sub-folder per module. `module:setup` creates it. |
 | `paths.migration` | `base_path('database/migrations')` | Folder where `module:publish-migration` copies module migrations. |
 | `paths.app_folder` | `'app/'` | Folder inside each module that holds its classes. The module `composer.json` maps the module namespace to it. Every class generator path (`actions` through `request` below) must sit inside it, or `module:make` stops. Set `''` to map to the module root, then drop the `app/` prefix and use StudlyCase folders. |
@@ -163,8 +163,8 @@ For modules with no listener mappings, run `php artisan module:make Catalog --wi
 
 | Key | Default | Description |
 | --- | --- | --- |
-| `auto-discover.migrations` | `true` | Registers each enabled module's migration path with Laravel's migrator for `php artisan migrate`. See [Module migrations and `php artisan migrate`](/laravel-modules/reference/commands/database/#module-migrations-and-php-artisan-migrate). |
-| `auto-discover.translations` | `false` | Registers each enabled module's `lang` path with the translator under the lower-case module namespace and as a JSON path. `ModuleServiceProvider::registerTranslations()` registers the same namespace. See [Translations](/laravel-modules/reference/api/module-service-provider/#translations). |
+| `auto-discover.migrations` | `true` | Registers each enabled module's migration path with Laravel's migrator for `php artisan migrate`. See [Module migrations and `php artisan migrate`](/reference/commands/database/#module-migrations-and-php-artisan-migrate). |
+| `auto-discover.translations` | `false` | Registers each enabled module's `lang` path with the translator under the lower-case module namespace and as a JSON path. `ModuleServiceProvider::registerTranslations()` registers the same namespace. See [Translations](/reference/api/module-service-provider/#translations). |
 
 ## scan
 
@@ -211,4 +211,4 @@ Values the `composer` stub receives when `module:make` generates a module `compo
 
 | Key | Default | Description |
 | --- | --- | --- |
-| `actuator.enabled` | `true` | Registers the `modules` and module `$healthIndicators` health checks when [`nwidart/laravel-actuator`](https://github.com/nWidart/laravel-actuator) is installed. Set `false` to disable both; a missing key counts as `true`. Does not affect the `modules` actuator endpoint. See [Actuator integration](/laravel-modules/reference/api/actuator/), [Report module health with the actuator](/laravel-modules/guides/production/health-checks/), and [Expose the modules on the actuator](/laravel-modules/guides/production/actuator-modules-endpoint/). |
+| `actuator.enabled` | `true` | Registers the `modules` and module `$healthIndicators` health checks when [`nwidart/laravel-actuator`](https://github.com/nWidart/laravel-actuator) is installed. Set `false` to disable both; a missing key counts as `true`. Does not affect the `modules` actuator endpoint. See [Actuator integration](/reference/api/actuator/), [Report module health with the actuator](/guides/production/health-checks/), and [Expose the modules on the actuator](/guides/production/actuator-modules-endpoint/). |

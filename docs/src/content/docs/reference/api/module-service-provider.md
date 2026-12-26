@@ -3,7 +3,7 @@ title: Module service provider
 description: The Support\ModuleServiceProvider base class of a module provider, its properties and methods, and what it registers for a module.
 ---
 
-`Nwidart\Modules\Support\ModuleServiceProvider` extends `Illuminate\Support\ServiceProvider` and uses [`PathNamespace`](/laravel-modules/reference/api/contracts/#pathnamespace). `module:make` generates the main provider of a module from `scaffold/provider`, extending this class.
+`Nwidart\Modules\Support\ModuleServiceProvider` extends `Illuminate\Support\ServiceProvider` and uses [`PathNamespace`](/reference/api/contracts/#pathnamespace). `module:make` generates the main provider of a module from `scaffold/provider`, extending this class.
 
 ## Properties
 
@@ -115,7 +115,7 @@ An override of `registerConfig()` runs during `register()`. Do the work that nee
 
 ### Publish tags
 
-In the console, the provider registers these publish groups. See [vendor:publish tags](/laravel-modules/reference/commands/publish/#vendorpublish-tags).
+In the console, the provider registers these publish groups. See [vendor:publish tags](/reference/commands/publish/#vendorpublish-tags).
 
 | Tag | Source | Destination |
 | --- | --- | --- |
@@ -139,8 +139,8 @@ It registers the Blade component namespace `<modules.namespace>\<Name>\View\Comp
 
 ### Migrations
 
-`boot()` calls `loadMigrationsFrom()` with the module migration folder so `php artisan migrate` includes it. `auto-discover.migrations` (default `true`) registers the same folder in `LaravelModulesServiceProvider`. See [Module migrations and `php artisan migrate`](/laravel-modules/reference/commands/database/#module-migrations-and-php-artisan-migrate).
+`boot()` calls `loadMigrationsFrom()` with the module migration folder so `php artisan migrate` includes it. `auto-discover.migrations` (default `true`) registers the same folder in `LaravelModulesServiceProvider`. See [Module migrations and `php artisan migrate`](/reference/commands/database/#module-migrations-and-php-artisan-migrate).
 
 ### Health indicators
 
-`registerHealthIndicators()` registers each entry of `$healthIndicators` in `actuator.health.indicators` as `module:<nameLower>:<key>`. Nothing is registered when `nwidart/laravel-actuator` is not installed or `modules.actuator.enabled` is `false`. An indicator already defined by the application under the same name is kept. See [Actuator integration](/laravel-modules/reference/api/actuator/) and [Report module health with the actuator](/laravel-modules/guides/production/health-checks/).
+`registerHealthIndicators()` registers each entry of `$healthIndicators` in `actuator.health.indicators` as `module:<nameLower>:<key>`. Nothing is registered when `nwidart/laravel-actuator` is not installed or `modules.actuator.enabled` is `false`. An indicator already defined by the application under the same name is kept. See [Actuator integration](/reference/api/actuator/) and [Report module health with the actuator](/guides/production/health-checks/).

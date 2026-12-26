@@ -17,7 +17,7 @@ If you use a coding agent such as Claude Code, Codex or Cursor, give it the `lar
    /plugin install laravel-modules --marketplace nWidart/laravel-modules
    ```
 
-   This needs Claude Code 2.1.275 or later. For older versions and for other agents, see [Use the package with AI coding assistants](/laravel-modules/ecosystem/ai-assistants/#install-in-claude-code).
+   This needs Claude Code 2.1.275 or later. For older versions and for other agents, see [Use the package with AI coding assistants](/ecosystem/ai-assistants/#install-in-claude-code).
 
 2. Optional: install [Mortise](https://github.com/mortise-dev/mortise) to let the agent check module boundaries automatically.
 
@@ -89,7 +89,7 @@ build red today, but hold anything new to the rules.
 
 ## Upgrade the package
 
-Ask after `composer update`, or paste the error you get. The agent walks the [upgrade guide](/laravel-modules/upgrading/upgrade-to-13/) against your app and changes only what applies.
+Ask after `composer update`, or paste the error you get. The agent walks the [upgrade guide](/upgrading/upgrade-to-13/) against your app and changes only what applies.
 
 ```text
 We just moved from nwidart/laravel-modules 12 to 13. composer update went
@@ -109,6 +109,6 @@ enabled before the upgrade. Fix it.
 - Say what must not change: existing tests, other modules' migrations, the public behaviour.
 - Ask for a test, and ask the agent to run it.
 - Say when a record "belongs to" another module. The agent then designs the link between the modules instead of adding a model relation across them.
-- Review the diff. When the agent and the [Artisan commands](/laravel-modules/reference/commands/) or [Configuration](/laravel-modules/reference/configuration/) reference disagree, trust the reference.
+- Review the diff. When the agent and the [Artisan commands](/reference/commands/) or [Configuration](/reference/configuration/) reference disagree, trust the reference.
 
-To learn the package step by step without an agent, follow [Your first module](/laravel-modules/start-here/first-module/).
+To learn the package step by step without an agent, follow [Your first module](/start-here/first-module/).

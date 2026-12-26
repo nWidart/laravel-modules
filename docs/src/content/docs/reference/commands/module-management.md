@@ -3,11 +3,11 @@ title: Module management commands
 description: Artisan commands that list, enable, disable, install, update and delete modules, and inspect their commands, language files and models.
 ---
 
-This page lists the commands that manage existing modules. `module:make` and the `module:make-*` generators are in [Generator commands](/laravel-modules/reference/commands/generators/).
+This page lists the commands that manage existing modules. `module:make` and the `module:make-*` generators are in [Generator commands](/reference/commands/generators/).
 
 ## Shared behaviour
 
-`BaseCommand` runs one action per selected module (see [Contracts and base classes](/laravel-modules/reference/api/contracts/#basecommand)). Eight commands here extend it: `module:enable`, `module:disable`, `module:delete`, `module:use`, `module:update`, `module:dump`, `module:lang`, and `module:list-commands`. The other seven (`module:cache`, `module:list`, `module:unuse`, `module:install`, `module:surface`, `module:prune`, and `module:model-show`) define their own arguments.
+`BaseCommand` runs one action per selected module (see [Contracts and base classes](/reference/api/contracts/#basecommand)). Eight commands here extend it: `module:enable`, `module:disable`, `module:delete`, `module:use`, `module:update`, `module:dump`, `module:lang`, and `module:list-commands`. The other seven (`module:cache`, `module:list`, `module:unuse`, `module:install`, `module:surface`, `module:prune`, and `module:model-show`) define their own arguments.
 
 ### Arguments and options of `BaseCommand` commands
 
@@ -19,7 +19,7 @@ This page lists the commands that manage existing modules. `module:make` and the
 ### Module selection
 
 - With names, the command runs the action once per name, in the order given.
-- With `--all`, the command selects the module list automatically. Database commands select enabled modules ordered by priority (`--direction`, or ascending for `module:migrate-refresh`). See [Database commands](/laravel-modules/reference/commands/database/#shared-behaviour). Other commands select every module, enabled or disabled.
+- With `--all`, the command selects the module list automatically. Database commands select enabled modules ordered by priority (`--direction`, or ascending for `module:migrate-refresh`). See [Database commands](/reference/commands/database/#shared-behaviour). Other commands select every module, enabled or disabled.
 - With neither, an interactive terminal shows a `Select Modules` multi-select prompt listing `All` and the same module list as `--all`.
 - A module given by name runs whatever its status.
 - With neither and no interactive input (`--no-interaction`, or no TTY), the command prints `No module given. Pass a module name or --all.` and exits with `1`.
@@ -31,7 +31,7 @@ An action that fails does not stop the remaining modules. The command exits with
 
 ### Confirmation
 
-`module:delete` is the only confirmable command on this page: it has a `--force` option and asks for confirmation. See [ConfirmableCommand](/laravel-modules/reference/api/contracts/#confirmablecommand).
+`module:delete` is the only confirmable command on this page: it has a `--force` option and asks for confirmation. See [ConfirmableCommand](/reference/api/contracts/#confirmablecommand).
 
 ## module:cache
 
@@ -44,7 +44,7 @@ Builds an optional snapshot for web requests using the file repository. The comm
 
 A missing, unreadable, corrupt or incompatible snapshot falls back to normal discovery. The ordered scan paths must match exactly. Artisan bypasses the snapshot so you can rebuild after removing a provider. If broken source files prevent Artisan from booting, fix them first or remove the cache file manually.
 
-See [deployment instructions](/laravel-modules/guides/production/deploy/#optional-module-metadata-cache) for when to rebuild.
+See [deployment instructions](/guides/production/deploy/#optional-module-metadata-cache) for when to rebuild.
 
 ## module:list
 
@@ -69,7 +69,7 @@ This command has no arguments. It has no `--all` option.
 
 - Each row shows `[Enabled]` or `[Disabled]`, the module name, the module path and the priority in brackets.
 - `--only=priority` lists the enabled modules only, ordered by the `priority` field of `module.json`.
-- With `modules.skip_broken_modules` set to `true`, a skipped module shows `[Broken]`, its name and the reason instead of the path and priority. A module with a missing provider class is marked `[Broken]` in its own row, so it appears with `--only=enabled`. A module with an invalid `module.json` is an appended `[Broken] <label>` row, shown only without `--only`. The label is the folder name, or the directory relative to the base path when the folder name is already taken by a listed module. See [Skip broken modules](/laravel-modules/concepts/how-modules-boot/#skip-broken-modules).
+- With `modules.skip_broken_modules` set to `true`, a skipped module shows `[Broken]`, its name and the reason instead of the path and priority. A module with a missing provider class is marked `[Broken]` in its own row, so it appears with `--only=enabled`. A module with an invalid `module.json` is an appended `[Broken] <label>` row, shown only without `--only`. The label is the folder name, or the directory relative to the base path when the folder name is already taken by a listed module. See [Skip broken modules](/concepts/how-modules-boot/#skip-broken-modules).
 - The command always exits with `0`.
 
 ```bash
@@ -100,7 +100,7 @@ php artisan module:enable [<module>...] [-a|--all]
 
 - Each module prints its previous status.
 - The status is stored by the activator. The default `FileActivator` writes it to `modules_statuses.json` in the application root.
-- The module fires the `enabling` and `enabled` [events](/laravel-modules/reference/api/events/).
+- The module fires the `enabling` and `enabled` [events](/reference/api/events/).
 
 ```bash
 php artisan module:enable Blog Shop
@@ -129,7 +129,7 @@ php artisan module:disable [<module>...] [-a|--all]
 **Notes**
 
 - Each module prints its previous status.
-- The module fires the `disabling` and `disabled` [events](/laravel-modules/reference/api/events/).
+- The module fires the `disabling` and `disabled` [events](/reference/api/events/).
 - A module that has no entry in the statuses file counts as disabled.
 
 ```bash
@@ -159,8 +159,8 @@ php artisan module:delete [<module>...] [-a|--all] [--force]
 
 **Notes**
 
-- The command is confirmable, and it asks for confirmation in every environment. See [ConfirmableCommand](/laravel-modules/reference/api/contracts/#confirmablecommand). `Module::prohibitDestructiveCommands()` prohibits it too, and so does `ModuleDeleteCommand::prohibit()`, which prohibits only this command.
-- The module fires the `deleting` and `deleted` [events](/laravel-modules/reference/api/events/).
+- The command is confirmable, and it asks for confirmation in every environment. See [ConfirmableCommand](/reference/api/contracts/#confirmablecommand). `Module::prohibitDestructiveCommands()` prohibits it too, and so does `ModuleDeleteCommand::prohibit()`, which prohibits only this command.
+- The module fires the `deleting` and `deleted` [events](/reference/api/events/).
 - After the action, the command clears the repository cache of scanned modules.
 
 ```bash
@@ -190,8 +190,8 @@ php artisan module:use [<module>...] [-a|--all]
 **Notes**
 
 - The repository keeps one used module. The name is written to `storage/app/modules/modules.used` and stays there until [`module:unuse`](#moduleunuse) deletes the file. Each module processed overwrites the previous one, so the last module given wins.
-- The module fires the `used` [event](/laravel-modules/reference/api/events/).
-- Generator commands read the stored name when their optional `module` argument is empty. See [Generator commands](/laravel-modules/reference/commands/generators/#shared-behaviour).
+- The module fires the `used` [event](/reference/api/events/).
+- Generator commands read the stored name when their optional `module` argument is empty. See [Generator commands](/reference/commands/generators/#shared-behaviour).
 
 ```bash
 php artisan module:use Blog
@@ -220,7 +220,7 @@ php artisan module:unuse [<module>...] [-a|--all]
 **Notes**
 
 - The command takes no module name and never prompts. It deletes the file written by `module:use` and exits with status `0`.
-- When a module is in use, it prints `Forget Using Blog Module ......... DONE`, with the name of that module, and the module fires the `unused` [event](/laravel-modules/reference/api/events/).
+- When a module is in use, it prints `Forget Using Blog Module ......... DONE`, with the name of that module, and the module fires the `unused` [event](/reference/api/events/).
 - When no module is in use, or the stored name is a module that no longer exists, it prints `No module is in use.` and fires no event. The stored file is deleted in both cases.
 
 ```bash
@@ -272,7 +272,7 @@ Any other value—including a bare local path such as `/srv/git/blog.git`—fail
 - Destination is `--path` if given, otherwise the repository path for the studly-case last segment of `name`. Composer installs ignore it; `--tree` uses it as the subtree prefix.
 - `--tree` applies to Git sources only. It runs `git remote add` (named after the module) and `git subtree add --squash`. The destination must be inside the project. An existing remote with another URL fails.
 - After install (unless `--no-update` is passed), the command reloads modules and runs `module:update <module>`. The module name comes from `module.json` (`name`) for Git installs, or the package name for Composer installs. Missing modules print an error and exit with `1`.
-- Without `name`, the command installs each `require` entry from `modules.json` in the application root. See [modules.json](/laravel-modules/reference/module-json/#modulesjson). A failing entry does not stop the rest, and the command exits with `1`. A missing file prints `File 'modules.json' does not exist in your project root.` and exits with `1`.
+- Without `name`, the command installs each `require` entry from `modules.json` in the application root. See [modules.json](/reference/module-json/#modulesjson). A failing entry does not stop the rest, and the command exits with `1`. A missing file prints `File 'modules.json' does not exist in your project root.` and exits with `1`.
 - `--type` is the fallback for entries without `type`. `--tree` and `--timeout` apply to every entry. `modules.json` entries have no `tree` key.
 - `--path` sets the folder for a single module. When `modules.json` lists multiple entries, the command exits with `1` before installing and prints `The --path option sets the folder of a single module, but modules.json lists <count> modules. Remove --path and set a "path" on each entry of modules.json instead.`
 - With one entry, the entry's `path` wins over `--path`. Without an entry `path`, the command uses `--path`, then the default folder.
@@ -328,7 +328,7 @@ php artisan module:update [<module>...] [-a|--all]
 
 **Notes**
 
-- The command reads the `require`, `require-dev` and `scripts` keys of the module `composer.json`. See [module composer.json](/laravel-modules/reference/module-json/#module-composerjson).
+- The command reads the `require`, `require-dev` and `scripts` keys of the module `composer.json`. See [module composer.json](/reference/module-json/#module-composerjson).
 - It runs `composer require <package>:<constraint> ...` in the application root for `require`, and `composer require --dev ...` for `require-dev`. It does not run `composer update`. Composer runs with `--quiet` unless `composer.composer-output` is `true`.
 - It merges the module `scripts` into the `scripts` of the application `composer.json`. A script key that exists in both files keeps both commands, without duplicates.
 
@@ -430,7 +430,7 @@ php artisan module:lang Blog
 
 ### module:lang JSON output
 
-With `--json`, standard output holds one JSON line and the command follows the shared [JSON output](/laravel-modules/reference/commands/#json-output) rules. The `Checking languages ...`, `No language files found` and `Only one language file found` lines go to standard error. The exit code is the same as without `--json`.
+With `--json`, standard output holds one JSON line and the command follows the shared [JSON output](/reference/commands/#json-output) rules. The `Checking languages ...`, `No language files found` and `Only one language file found` lines go to standard error. The exit code is the same as without `--json`.
 
 ```bash
 php artisan module:lang Blog --json
@@ -474,7 +474,7 @@ When no module is found, or no module is given, standard output is `{"modules":[
 
 ## module:surface
 
-Shows, sets or clears the `surface` key of the `module.json` of a module: the classes, routes and console commands the module offers. The file format and match rules are in [`surface`](/laravel-modules/reference/module-json/#surface).
+Shows, sets or clears the `surface` key of the `module.json` of a module: the classes, routes and console commands the module offers. The file format and match rules are in [`surface`](/reference/module-json/#surface).
 
 ```bash
 php artisan module:surface <module> [--set [--class=CLASS]... [--route=ROUTE]... [--command=COMMAND]... [--stdin]] [--clear] [--json]
@@ -503,7 +503,7 @@ Without `--set` and `--clear`, the command shows the stored surface and writes n
 **Notes**
 
 - Every entry is checked before anything is written. One invalid entry writes nothing.
-- The lists are deduplicated and sorted as described in [`surface`](/laravel-modules/reference/module-json/#surface).
+- The lists are deduplicated and sorted as described in [`surface`](/reference/module-json/#surface).
 - The standard input object has the keys `classes`, `routes` and `commands`. A missing key is an empty list. An unknown key, a value that is not an array, or an entry that is not a string is an error. A leading byte order mark is ignored.
 - Use `--stdin` for long lists. `cmd.exe` limits a command line to about 8,000 characters.
 - The command edits only the `surface` member of `module.json`. It replaces the value in place, appends the member after the last one, or removes it with its comma. Every other byte of the file stays the same, including numbers PHP cannot hold exactly, escapes such as `\u00e9`, and the layout. The surface uses the indentation of the file (4 spaces when there is none), does not escape slashes, and gets CRLF line endings in a CRLF file.
@@ -560,7 +560,7 @@ The same in PowerShell:
 
 ### module:surface JSON output
 
-With `--json`, standard output holds one JSON line and the command follows the shared [JSON output](/laravel-modules/reference/commands/#json-output) rules. The exit code is the same as without `--json`.
+With `--json`, standard output holds one JSON line and the command follows the shared [JSON output](/reference/commands/#json-output) rules. The exit code is the same as without `--json`.
 
 ```bash
 php artisan module:surface Blog --json

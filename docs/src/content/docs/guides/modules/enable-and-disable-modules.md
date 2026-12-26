@@ -45,9 +45,9 @@ Status changes take effect on the next HTTP request or Artisan run, because modu
 
 ## Where the status is stored
 
-The default activator writes statuses to `modules_statuses.json` in the application root. Any module missing from that file counts as disabled, including modules discovered from extra scan paths or `vendor/` (see [Load modules from extra locations](/laravel-modules/guides/modules/scan-extra-locations/)).
+The default activator writes statuses to `modules_statuses.json` in the application root. Any module missing from that file counts as disabled, including modules discovered from extra scan paths or `vendor/` (see [Load modules from extra locations](/guides/modules/scan-extra-locations/)).
 
-To store statuses elsewhere, see [Store module status with a custom activator](/laravel-modules/guides/customise/custom-activator/).
+To store statuses elsewhere, see [Store module status with a custom activator](/guides/customise/custom-activator/).
 
 ## Check the result
 
@@ -59,10 +59,10 @@ Each module shows `[Enabled]` or `[Disabled]`. Add `--only=enabled` to list enab
 
 ## Related
 
-- [`module:enable`](/laravel-modules/reference/commands/module-management/#moduleenable), [`module:disable`](/laravel-modules/reference/commands/module-management/#moduledisable) and [`module:list`](/laravel-modules/reference/commands/module-management/#modulelist)
-- [Events](/laravel-modules/reference/api/events/): `enabling`, `enabled`, `disabling` and `disabled`
-- [Repository API](/laravel-modules/reference/api/repository/)
-- [Expose the modules on the actuator](/laravel-modules/guides/production/actuator-modules-endpoint/): read which modules are enabled over HTTP
-- [Create a module](/laravel-modules/guides/modules/create-a-module/)
-- [Delete a module](/laravel-modules/guides/modules/delete-a-module/)
-- [Module status and activators](/laravel-modules/concepts/status-and-activators/): why the status is not in `module.json`, and whether to commit the statuses file
+- [`module:enable`](/reference/commands/module-management/#moduleenable), [`module:disable`](/reference/commands/module-management/#moduledisable) and [`module:list`](/reference/commands/module-management/#modulelist)
+- [Events](/reference/api/events/): `enabling`, `enabled`, `disabling` and `disabled`
+- [Repository API](/reference/api/repository/)
+- [Expose the modules on the actuator](/guides/production/actuator-modules-endpoint/): read which modules are enabled over HTTP
+- [Create a module](/guides/modules/create-a-module/)
+- [Delete a module](/guides/modules/delete-a-module/)
+- [Module status and activators](/concepts/status-and-activators/): why the status is not in `module.json`, and whether to commit the statuses file

@@ -55,6 +55,6 @@ The output lists the names of the enabled modules, then `api/blog`. `Module::has
 
 ## Related
 
-- [Repository: macros](/laravel-modules/reference/api/repository/#macros)
-- [Module: macros](/laravel-modules/reference/api/module/#macros)
-- [Repository API](/laravel-modules/reference/api/repository/) and [Module API](/laravel-modules/reference/api/module/)
+- [Repository: macros](/reference/api/repository/#macros)
+- [Module: macros](/reference/api/module/#macros)
+- [Repository API](/reference/api/repository/) and [Module API](/reference/api/module/)

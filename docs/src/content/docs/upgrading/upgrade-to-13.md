@@ -5,8 +5,8 @@ description: Move an application from laravel-modules 12 to 13, together with La
 
 Are there breaking changes? It depends on the release:
 
-- **Version 13.0.0:** requires PHP `^8.3` instead of `>=8.2`. Its `src/` and `config/` files match `v12.0.5`. See [13.0.0](/laravel-modules/upgrading/13-x-release-notes/#1300).
-- **Releases 13.1 to 13.3 and `master`:** include behaviour changes. Composer installs the latest 13.x release, not 13.0.0, so review [Changes in 13.x](/laravel-modules/upgrading/13-x-release-notes/) before deploying.
+- **Version 13.0.0:** requires PHP `^8.3` instead of `>=8.2`. Its `src/` and `config/` files match `v12.0.5`. See [13.0.0](/upgrading/13-x-release-notes/#1300).
+- **Releases 13.1 to 13.3 and `master`:** include behaviour changes. Composer installs the latest 13.x release, not 13.0.0, so review [Changes in 13.x](/upgrading/13-x-release-notes/) before deploying.
 
 ## Steps
 
@@ -33,7 +33,7 @@ Are there breaking changes? It depends on the release:
 
    Keep your `wikimedia/composer-merge-plugin` entries in `extra` and `allow-plugins`. Version 13 uses the same autoloading setup as version 12.
 
-4. Review [Changes in 13.x](/laravel-modules/upgrading/13-x-release-notes/) and apply any items that affect your app. If you published `config/modules.php` or stubs, check [Published config and stubs](#published-config-and-stubs).
+4. Review [Changes in 13.x](/upgrading/13-x-release-notes/) and apply any items that affect your app. If you published `config/modules.php` or stubs, check [Published config and stubs](#published-config-and-stubs).
 
 5. Verify the installation:
 
@@ -79,16 +79,16 @@ Published stubs never update automatically. Compare your copies with `src/Comman
 - **Changed in 13.4.0:** `package.stub` (Vite 8), `vite.stub` (`hotFile` and `manifest: 'manifest.json'`), `views/master.stub`, `inertia/*` and `middleware/handle-inertia-requests.stub` (Inertia v3), `scaffold/provider.stub` (`$healthIndicators`), `event-provider.stub`, `routes/web.stub`, and `replacement.stub`.
 - **New stubs (need no action; missing stubs fall back to package copies):** `job-middleware.stub`, `resource-json-api.stub`, and `health-indicator.stub`.
 
-See [13.2.0](/laravel-modules/upgrading/13-x-release-notes/#action-may-be-required-1), [13.3.0](/laravel-modules/upgrading/13-x-release-notes/#1330), and [13.4.0](/laravel-modules/upgrading/13-x-release-notes/#1340) for details.
+See [13.2.0](/upgrading/13-x-release-notes/#action-may-be-required-1), [13.3.0](/upgrading/13-x-release-notes/#1330), and [13.4.0](/upgrading/13-x-release-notes/#1340) for details.
 
 ## Deprecated code
 
-Version 13.2.0 deprecates `Module::boot()`, `Module::register()`, and related methods and config keys. Post-13.3.0 changes on `master` also deprecate the Lumen classes and `FileRepository::$stubPath`, `getStubPath()`, and `setStubPath()`. All remain in 13.x and are removed in v14. Search your code for them: [Deprecations](/laravel-modules/upgrading/deprecations/).
+Version 13.2.0 deprecates `Module::boot()`, `Module::register()`, and related methods and config keys. Post-13.3.0 changes on `master` also deprecate the Lumen classes and `FileRepository::$stubPath`, `getStubPath()`, and `setStubPath()`. All remain in 13.x and are removed in v14. Search your code for them: [Deprecations](/upgrading/deprecations/).
 
 ## If something fails
 
 - `composer update` reports a conflict: check the package named in the error. The cause is usually another package without Laravel 13 support or a platform PHP constraint older than 8.3.
 - A module does not load after the update: run `composer dump-autoload` and check that `allow-plugins` still allows `wikimedia/composer-merge-plugin`.
-- `modules_statuses.json` throws `InvalidJsonException`: since 13.2.0, the file must hold a JSON object. See [Changes in 13.x](/laravel-modules/upgrading/13-x-release-notes/#action-may-be-required-1).
+- `modules_statuses.json` throws `InvalidJsonException`: since 13.2.0, the file must hold a JSON object. See [Changes in 13.x](/upgrading/13-x-release-notes/#action-may-be-required-1).
 
-Version 12 stays on the `12.x` branch for security fixes only. See [Version compatibility](/laravel-modules/upgrading/compatibility/).
+Version 12 stays on the `12.x` branch for security fixes only. See [Version compatibility](/upgrading/compatibility/).

@@ -1,0 +1,31 @@
+<!doctype html>
+<!--
+    The docs moved from https://nwidart.github.io/laravel-modules/ to https://laravel-modules.nwidart.com/.
+    .github/workflows/docs.yml publishes this file to GitHub Pages as index.html and as 404.html, which
+    Pages serves for every missing path. GitHub Pages cannot send a 301, so the script sends each old URL
+    to the same path on the new site, with its query and hash. Without JavaScript, the meta refresh goes
+    to the home page.
+-->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Laravel Modules documentation has moved</title>
+    <link rel="canonical" href="https://laravel-modules.nwidart.com/">
+    <noscript><meta http-equiv="refresh" content="0; url=https://laravel-modules.nwidart.com/"></noscript>
+    <script>
+        (function () {
+            var prefix = '/laravel-modules';
+            var path = location.pathname;
+            if (path === prefix || path.indexOf(prefix + '/') === 0) {
+                path = path.slice(prefix.length);
+            }
+            var target = 'https://laravel-modules.nwidart.com' + (path || '/') + location.search + location.hash;
+            document.querySelector('link[rel=canonical]').href = target;
+            location.replace(target);
+        })();
+    </script>
+</head>
+<body>
+    <p>The Laravel Modules documentation has moved to <a href="https://laravel-modules.nwidart.com/">laravel-modules.nwidart.com</a>.</p>
+</body>
+</html>
