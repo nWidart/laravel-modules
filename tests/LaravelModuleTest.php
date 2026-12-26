@@ -99,7 +99,7 @@ class LaravelModuleTest extends BaseTestCase
 
         $this->module = new TestingModule($this->app, 'Recipe Name', __DIR__.'/stubs/valid_symlink/Recipe');
 
-        $this->assertEquals(__DIR__.'/stubs/valid_symlink/Recipe', $this->module->getPath());
+        $this->assertSame(__DIR__.'/stubs/valid_symlink/Recipe', $this->module->getPath());
 
         // symlink deleted in tearDownAfterClass
     }
@@ -136,7 +136,7 @@ class LaravelModuleTest extends BaseTestCase
 
     public function test_it_casts_module_to_string()
     {
-        $this->assertEquals('RecipeName', (string) $this->module);
+        $this->assertSame('RecipeName', (string) $this->module);
     }
 
     public function test_it_module_status_check()
@@ -230,7 +230,7 @@ class LaravelModuleTest extends BaseTestCase
             app('foo');
             $this->assertTrue(false, "app('foo') should throw an exception.");
         } catch (\Exception $e) {
-            $this->assertEquals('Target class [foo] does not exist.', $e->getMessage());
+            $this->assertSame('Target class [foo] does not exist.', $e->getMessage());
         }
 
         app('deferred');

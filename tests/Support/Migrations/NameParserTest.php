@@ -12,27 +12,27 @@ class NameParserTest extends TestCase
     {
         $parser = new NameParser('create_users_table');
 
-        self::assertEquals('create_users_table', $parser->getOriginalName());
+        self::assertSame('create_users_table', $parser->getOriginalName());
     }
 
     public function test_it_gets_the_table_name()
     {
         $parser = new NameParser('create_users_table');
 
-        self::assertEquals('users', $parser->getTableName());
+        self::assertSame('users', $parser->getTableName());
     }
 
     public function test_it_gets_the_action_name()
     {
-        self::assertEquals('create', (new NameParser('create_users_table'))->getAction());
-        self::assertEquals('update', (new NameParser('update_users_table'))->getAction());
-        self::assertEquals('delete', (new NameParser('delete_users_table'))->getAction());
-        self::assertEquals('remove', (new NameParser('remove_users_table'))->getAction());
+        self::assertSame('create', (new NameParser('create_users_table'))->getAction());
+        self::assertSame('update', (new NameParser('update_users_table'))->getAction());
+        self::assertSame('delete', (new NameParser('delete_users_table'))->getAction());
+        self::assertSame('remove', (new NameParser('remove_users_table'))->getAction());
     }
 
     public function test_it_gets_first_part_of_name_if_no_action_was_guessed()
     {
-        self::assertEquals('something', (new NameParser('something_random'))->getAction());
+        self::assertSame('something', (new NameParser('something_random'))->getAction());
     }
 
     public function test_it_gets_the_correct_matched_results()
@@ -89,9 +89,9 @@ class NameParserTest extends TestCase
 
     public function test_it_makes_a_regex_pattern()
     {
-        self::assertEquals('/create_(.*)_table/', (new NameParser('create_users_table'))->getPattern());
-        self::assertEquals('/add_(.*)_to_(.*)_table/', (new NameParser('add_column_to_users_table'))->getPattern());
-        self::assertEquals('/delete_(.*)_from_(.*)_table/', (new NameParser('delete_users_table'))->getPattern());
+        self::assertSame('/create_(.*)_table/', (new NameParser('create_users_table'))->getPattern());
+        self::assertSame('/add_(.*)_to_(.*)_table/', (new NameParser('add_column_to_users_table'))->getPattern());
+        self::assertSame('/delete_(.*)_from_(.*)_table/', (new NameParser('delete_users_table'))->getPattern());
     }
 
     #[DataProvider('tableNameProvider')]

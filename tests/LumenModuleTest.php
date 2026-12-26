@@ -95,7 +95,7 @@ class LumenModuleTest extends BaseTestCase
 
     public function test_it_casts_module_to_string()
     {
-        $this->assertEquals('RecipeName', (string) $this->module);
+        $this->assertSame('RecipeName', (string) $this->module);
     }
 
     public function test_it_module_status_check()
