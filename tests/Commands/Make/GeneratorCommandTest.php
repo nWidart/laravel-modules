@@ -14,10 +14,7 @@ use Symfony\Component\Finder\SplFileInfo;
 
 class GeneratorCommandTest extends BaseTestCase
 {
-    /**
-     * @var Filesystem
-     */
-    private $finder;
+    private Filesystem $finder;
 
     /**
      * @var string

@@ -32,10 +32,7 @@ class GeneratorNestedNameTest extends BaseTestCase
         'module:make-view',
     ];
 
-    /**
-     * @var Filesystem
-     */
-    private $finder;
+    private Filesystem $finder;
 
     protected function setUp(): void
     {

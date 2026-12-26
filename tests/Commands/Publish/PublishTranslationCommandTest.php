@@ -9,10 +9,7 @@ use Nwidart\Modules\Tests\BaseTestCase;
 
 class PublishTranslationCommandTest extends BaseTestCase
 {
-    /**
-     * @var Filesystem
-     */
-    private $finder;
+    private Filesystem $finder;
 
     /**
      * Directories this test may create in the shared testbench skeleton, mapped to whether they existed before.

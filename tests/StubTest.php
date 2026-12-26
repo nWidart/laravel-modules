@@ -8,10 +8,7 @@ use Nwidart\Modules\Support\Stub;
 
 class StubTest extends BaseTestCase
 {
-    /**
-     * @var Filesystem
-     */
-    private $finder;
+    private Filesystem $finder;
 
     protected function setUp(): void
     {

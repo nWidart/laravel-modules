@@ -7,10 +7,7 @@ use Nwidart\Modules\Json;
 
 class JsonTest extends BaseTestCase
 {
-    /**
-     * @var Json
-     */
-    private $json;
+    private Json $json;
 
     protected function setUp(): void
     {

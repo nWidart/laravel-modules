@@ -17,10 +17,7 @@ class LaravelModuleTest extends BaseTestCase
      */
     private $module;
 
-    /**
-     * @var ActivatorInterface
-     */
-    private $activator;
+    private ActivatorInterface $activator;
 
     protected function setUp(): void
     {
