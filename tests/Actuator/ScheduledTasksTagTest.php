@@ -8,7 +8,7 @@ use Nwidart\Modules\LaravelModulesServiceProvider;
 use Nwidart\Modules\Support\ModuleServiceProvider;
 use Nwidart\Modules\Tests\BaseTestCase;
 
-class ScheduledTasksTagTest extends BaseTestCase
+final class ScheduledTasksTagTest extends BaseTestCase
 {
     protected function getPackageProviders($app)
     {

@@ -16,7 +16,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\Console\Exception\InvalidOptionException;
 use Symfony\Component\Console\Input\InputInterface;
 
-class ModelPruneCommandTest extends BaseTestCase
+final class ModelPruneCommandTest extends BaseTestCase
 {
     private RepositoryInterface $repository;
 

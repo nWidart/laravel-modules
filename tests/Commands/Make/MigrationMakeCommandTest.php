@@ -11,7 +11,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use Spatie\Snapshots\MatchesSnapshots;
 use Symfony\Component\Process\Process;
 
-class MigrationMakeCommandTest extends BaseTestCase
+final class MigrationMakeCommandTest extends BaseTestCase
 {
     use MatchesSnapshots;
 

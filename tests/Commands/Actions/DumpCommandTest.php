@@ -9,7 +9,7 @@ use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\Tests\BaseTestCase;
 use Symfony\Component\Console\Input\InputInterface;
 
-class DumpCommandTest extends BaseTestCase
+final class DumpCommandTest extends BaseTestCase
 {
     private RepositoryInterface $repository;
 

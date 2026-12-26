@@ -17,7 +17,7 @@ use Nwidart\Modules\Support\BrokenModules;
 use Nwidart\Modules\Tests\Fixtures\BrokenModules\BlogServiceProvider;
 use Nwidart\Modules\Tests\Fixtures\BrokenModules\CartServiceProvider;
 
-class SkipBrokenModulesTest extends BaseTestCase
+final class SkipBrokenModulesTest extends BaseTestCase
 {
     private const MISSING_PROVIDER = 'Modules\Cart\Providers\MissingServiceProvider';
 

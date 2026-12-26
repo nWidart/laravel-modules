@@ -12,7 +12,7 @@ use Symfony\Component\Console\Command\Command;
  * The agent skills in plugins/laravel-modules name package commands and their options. An agent
  * runs what a skill says, so a renamed command or removed option must fail here, not in a user's app.
  */
-class SkillCommandsTest extends BaseTestCase
+final class SkillCommandsTest extends BaseTestCase
 {
     private const SKILLS = __DIR__.'/../../plugins/laravel-modules/skills';
 

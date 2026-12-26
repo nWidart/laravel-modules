@@ -7,7 +7,7 @@ use Illuminate\Support\Str;
 use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\Exceptions\ModuleNotFoundException;
 
-class HelpersTest extends BaseTestCase
+final class HelpersTest extends BaseTestCase
 {
     protected function setUp(): void
     {

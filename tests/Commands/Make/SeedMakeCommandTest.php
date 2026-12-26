@@ -8,7 +8,7 @@ use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\Tests\BaseTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
-class SeedMakeCommandTest extends BaseTestCase
+final class SeedMakeCommandTest extends BaseTestCase
 {
     /**
      * @var Filesystem

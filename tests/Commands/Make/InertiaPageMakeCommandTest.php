@@ -10,7 +10,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use Spatie\Snapshots\MatchesSnapshots;
 use Symfony\Component\Finder\SplFileInfo;
 
-class InertiaPageMakeCommandTest extends BaseTestCase
+final class InertiaPageMakeCommandTest extends BaseTestCase
 {
     use MatchesSnapshots;
 

@@ -9,7 +9,7 @@ use Nwidart\Modules\Tests\BaseTestCase;
 use Nwidart\Modules\Tests\Traits\MemoryConsoleOutput;
 use Symfony\Component\Console\Input\ArrayInput;
 
-class MigrateStatusCommandTest extends BaseTestCase
+final class MigrateStatusCommandTest extends BaseTestCase
 {
     private const MIGRATION = '2020_01_01_000000_create_blog_posts_table';
 

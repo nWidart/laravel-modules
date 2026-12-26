@@ -5,7 +5,7 @@ namespace Nwidart\Modules\Tests\Facades;
 use Nwidart\Modules\Facades\Module;
 use Nwidart\Modules\Tests\BaseTestCase;
 
-class ModuleFacadeTest extends BaseTestCase
+final class ModuleFacadeTest extends BaseTestCase
 {
     public function test_it_resolves_the_module_facade()
     {

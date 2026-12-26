@@ -11,7 +11,7 @@ use Nwidart\Modules\Tests\BaseTestCase;
 use Nwidart\Modules\Tests\Support\Fixtures\ModuleConfigReadingProvider;
 use PHPUnit\Framework\Attributes\DataProvider;
 
-class ModuleServiceProviderTest extends BaseTestCase
+final class ModuleServiceProviderTest extends BaseTestCase
 {
     /**
      * @var Filesystem

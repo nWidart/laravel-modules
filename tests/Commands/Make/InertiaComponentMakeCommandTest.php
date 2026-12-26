@@ -9,7 +9,7 @@ use Nwidart\Modules\Tests\BaseTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\Finder\SplFileInfo;
 
-class InertiaComponentMakeCommandTest extends BaseTestCase
+final class InertiaComponentMakeCommandTest extends BaseTestCase
 {
     private Filesystem $finder;
 

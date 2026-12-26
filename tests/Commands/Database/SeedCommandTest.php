@@ -10,7 +10,7 @@ use Nwidart\Modules\Tests\Commands\Database\Fixtures\FailingSeeder;
 use Nwidart\Modules\Tests\Commands\Database\Fixtures\RecordingSeeder;
 use RuntimeException;
 
-class SeedCommandTest extends BaseTestCase
+final class SeedCommandTest extends BaseTestCase
 {
     private RepositoryInterface $repository;
 

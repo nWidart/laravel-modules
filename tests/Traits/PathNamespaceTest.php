@@ -5,7 +5,7 @@ namespace Nwidart\Modules\Tests\Traits;
 use Nwidart\Modules\Tests\BaseTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
-class PathNamespaceTest extends BaseTestCase
+final class PathNamespaceTest extends BaseTestCase
 {
     protected function setUp(): void
     {

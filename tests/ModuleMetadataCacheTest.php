@@ -10,7 +10,7 @@ use Nwidart\Modules\Laravel\LaravelFileRepository;
 use Nwidart\Modules\ModuleManifest;
 use Nwidart\Modules\Support\ModuleMetadataCache;
 
-class ModuleMetadataCacheTest extends BaseTestCase
+final class ModuleMetadataCacheTest extends BaseTestCase
 {
     private string $root;
 

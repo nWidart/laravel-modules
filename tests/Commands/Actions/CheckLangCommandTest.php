@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Artisan;
 use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\Tests\BaseTestCase;
 
-class CheckLangCommandTest extends BaseTestCase
+final class CheckLangCommandTest extends BaseTestCase
 {
     /**
      * The module name contains the locale "en", so a replace over the whole path would break it.

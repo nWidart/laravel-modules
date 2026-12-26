@@ -20,7 +20,7 @@ use Orchestra\Testbench\Attributes\DefineEnvironment;
 use Orchestra\Testbench\Attributes\ResolvesLaravel;
 use Orchestra\Testbench\Attributes\WithConfig;
 
-class LaravelModulesServiceProviderTest extends BaseTestCase
+final class LaravelModulesServiceProviderTest extends BaseTestCase
 {
     protected function tearDown(): void
     {

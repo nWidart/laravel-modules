@@ -5,7 +5,7 @@ namespace Nwidart\Modules\Tests;
 use Nwidart\Modules\Collection;
 use Nwidart\Modules\Laravel\Module;
 
-class CollectionTest extends BaseTestCase
+final class CollectionTest extends BaseTestCase
 {
     public function test_to_array_sets_path_attribute()
     {

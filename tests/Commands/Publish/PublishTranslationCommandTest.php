@@ -7,7 +7,7 @@ use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\Support\ModuleServiceProvider;
 use Nwidart\Modules\Tests\BaseTestCase;
 
-class PublishTranslationCommandTest extends BaseTestCase
+final class PublishTranslationCommandTest extends BaseTestCase
 {
     /**
      * @var Filesystem

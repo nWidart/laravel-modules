@@ -6,7 +6,7 @@ use Nwidart\Modules\Generators\ModuleGenerator;
 use Nwidart\Modules\Tests\BaseTestCase;
 use Nwidart\Modules\Tests\Support\Fixtures\StaticValueReplacement;
 
-class ModuleGeneratorTest extends BaseTestCase
+final class ModuleGeneratorTest extends BaseTestCase
 {
     public function test_get_module_returns_the_repository_module_make_sets()
     {

@@ -12,7 +12,7 @@ use Nwidart\Modules\Tests\Traits\MemoryConsoleOutput;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\Console\Input\ArrayInput;
 
-class GeneratorJsonResultTest extends BaseTestCase
+final class GeneratorJsonResultTest extends BaseTestCase
 {
     use InspectsGeneratorRuns;
 

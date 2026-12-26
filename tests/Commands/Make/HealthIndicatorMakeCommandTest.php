@@ -9,7 +9,7 @@ use Nwidart\Modules\Tests\BaseTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Spatie\Snapshots\MatchesSnapshots;
 
-class HealthIndicatorMakeCommandTest extends BaseTestCase
+final class HealthIndicatorMakeCommandTest extends BaseTestCase
 {
     use MatchesSnapshots;
 

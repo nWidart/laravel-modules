@@ -10,7 +10,7 @@ use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\Tests\BaseTestCase;
 use Spatie\Snapshots\MatchesSnapshots;
 
-class ModuleDeleteCommandTest extends BaseTestCase
+final class ModuleDeleteCommandTest extends BaseTestCase
 {
     use MatchesSnapshots;
 

@@ -6,7 +6,7 @@ use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Str;
 use Nwidart\Modules\Support\Stub;
 
-class StubTest extends BaseTestCase
+final class StubTest extends BaseTestCase
 {
     /**
      * @var Filesystem

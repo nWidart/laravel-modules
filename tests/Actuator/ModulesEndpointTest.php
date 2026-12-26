@@ -9,7 +9,7 @@ use Nwidart\Modules\LaravelModulesServiceProvider;
 use Nwidart\Modules\Tests\BaseTestCase;
 use Orchestra\Testbench\Attributes\DefineEnvironment;
 
-class ModulesEndpointTest extends BaseTestCase
+final class ModulesEndpointTest extends BaseTestCase
 {
     private const MODULES = ['BlogPost', 'Shop', 'analytics'];
 

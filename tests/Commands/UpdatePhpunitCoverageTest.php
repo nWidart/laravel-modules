@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Artisan;
 use Nwidart\Modules\Tests\BaseTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
-class UpdatePhpunitCoverageTest extends BaseTestCase
+final class UpdatePhpunitCoverageTest extends BaseTestCase
 {
     protected function setUp(): void
     {

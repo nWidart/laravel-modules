@@ -7,7 +7,7 @@ use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\Module;
 use Nwidart\Modules\Tests\BaseTestCase;
 
-class DisableCommandTest extends BaseTestCase
+final class DisableCommandTest extends BaseTestCase
 {
     private RepositoryInterface $repository;
 

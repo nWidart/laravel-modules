@@ -7,7 +7,7 @@ use Nwidart\Modules\Commands\Actions\ListCommands;
 use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\Tests\BaseTestCase;
 
-class ListCommandsTest extends BaseTestCase
+final class ListCommandsTest extends BaseTestCase
 {
     /**
      * @var Filesystem

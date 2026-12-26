@@ -12,7 +12,7 @@ use Nwidart\Modules\ModuleManifest;
 use Nwidart\Modules\Support\BrokenModules;
 use Nwidart\Modules\Tests\BaseTestCase;
 
-class ModulesHealthIndicatorTest extends BaseTestCase
+final class ModulesHealthIndicatorTest extends BaseTestCase
 {
     protected function setUp(): void
     {

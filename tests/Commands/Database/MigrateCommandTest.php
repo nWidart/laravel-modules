@@ -8,7 +8,7 @@ use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\Tests\BaseTestCase;
 use Nwidart\Modules\Tests\Commands\Database\Fixtures\RecordingSeeder;
 
-class MigrateCommandTest extends BaseTestCase
+final class MigrateCommandTest extends BaseTestCase
 {
     private RepositoryInterface $repository;
 

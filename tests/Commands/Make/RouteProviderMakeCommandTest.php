@@ -10,7 +10,7 @@ use Nwidart\Modules\Tests\BaseTestCase;
 use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use Spatie\Snapshots\MatchesSnapshots;
 
-class RouteProviderMakeCommandTest extends BaseTestCase
+final class RouteProviderMakeCommandTest extends BaseTestCase
 {
     use MatchesSnapshots;
 

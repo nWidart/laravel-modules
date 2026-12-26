@@ -10,7 +10,7 @@ use Nwidart\Modules\Commands\Actions\ModelShowCommand;
 use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\Tests\BaseTestCase;
 
-class ModelShowCommandTest extends BaseTestCase
+final class ModelShowCommandTest extends BaseTestCase
 {
     private ?Closure $autoloader = null;
 

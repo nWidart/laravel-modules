@@ -9,7 +9,7 @@ use Nwidart\Modules\Process\Installer;
 use Nwidart\Modules\Tests\BaseTestCase;
 use Nwidart\Modules\Tests\Process\Concerns\CreatesLocalGitRepository;
 
-class InstallerTest extends BaseTestCase
+final class InstallerTest extends BaseTestCase
 {
     use CreatesLocalGitRepository;
 

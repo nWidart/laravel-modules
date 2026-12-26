@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Process;
 use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\ModuleManifest;
 
-class BaseTestCaseTest extends BaseTestCase
+final class BaseTestCaseTest extends BaseTestCase
 {
     private string $bin;
 

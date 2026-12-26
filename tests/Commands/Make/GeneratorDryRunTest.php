@@ -12,7 +12,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\StreamOutput;
 
-class GeneratorDryRunTest extends BaseTestCase
+final class GeneratorDryRunTest extends BaseTestCase
 {
     use InspectsGeneratorRuns;
 
