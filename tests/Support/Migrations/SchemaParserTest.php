@@ -16,7 +16,7 @@ $table->string('username');
             $table->integer('password');
 TEXT;
 
-        self::assertEquals($expected, $parser->render());
+        self::assertSame($expected, $parser->render());
     }
 
     public function test_it_generates_migration_methods_for_up_method()
@@ -28,7 +28,7 @@ $table->string('username');
             $table->integer('password');
 TEXT;
 
-        self::assertEquals($expected, $parser->up());
+        self::assertSame($expected, $parser->up());
     }
 
     public function test_it_generates_migration_methods_for_down_method()
@@ -40,7 +40,7 @@ $table->dropColumn('username');
             $table->dropColumn('password');
 TEXT;
 
-        self::assertEquals($expected, $parser->down());
+        self::assertSame($expected, $parser->down());
     }
 
     public function test_it_keeps_every_relation_when_belongs_to_is_given_twice()
@@ -54,7 +54,7 @@ $table->integer('user_id')->unsigned();
             $table->foreign('category_id')->references('id')->on('categories');
 TEXT;
 
-        self::assertEquals($expected, $parser->up());
+        self::assertSame($expected, $parser->up());
         self::assertCount(2, $parser->getFields());
     }
 
@@ -69,7 +69,7 @@ $table->dropForeign(['user_id']);
             $table->dropColumn('category_id');
 TEXT;
 
-        self::assertEquals($expected, $parser->down());
+        self::assertSame($expected, $parser->down());
     }
 
     public function test_it_uses_drop_methods_for_custom_attributes_in_down_method()
@@ -86,8 +86,8 @@ $table->dropSoftDeletes();
             $table->dropRememberToken();
 TEXT;
 
-        self::assertEquals($up, $parser->up());
-        self::assertEquals($down, $parser->down());
+        self::assertSame($up, $parser->up());
+        self::assertSame($down, $parser->down());
     }
 
     public function test_it_keeps_whitespace_inside_quoted_strings()
@@ -99,7 +99,7 @@ $table->string('title')->default('Hello World');
             $table->text('body')->comment("A long body");
 TEXT;
 
-        self::assertEquals($expected, $parser->up());
+        self::assertSame($expected, $parser->up());
     }
 
     public function test_it_still_removes_whitespace_outside_quoted_strings()
@@ -111,7 +111,7 @@ $table->string('title')->nullable();
             $table->text('body');
 TEXT;
 
-        self::assertEquals($expected, $parser->up());
+        self::assertSame($expected, $parser->up());
     }
 
     public function test_it_does_not_split_on_commas_inside_parentheses_or_quotes()
@@ -124,7 +124,7 @@ $table->integer('votes')->default(1,5);
             $table->float('price')->default(1.5);
 TEXT;
 
-        self::assertEquals($expected, $parser->up());
+        self::assertSame($expected, $parser->up());
     }
 
     public function test_it_does_not_split_on_colons_inside_parentheses_or_quotes()
@@ -136,7 +136,7 @@ $table->time('starts_at')->default('12:00');
             $table->integer('total')->default(DB::raw('0'));
 TEXT;
 
-        self::assertEquals($expected, $parser->up());
+        self::assertSame($expected, $parser->up());
     }
 
     public function test_it_passes_column_type_arguments_after_the_column_name()
@@ -155,8 +155,8 @@ $table->dropColumn('amount');
             $table->dropColumn('flag');
 TEXT;
 
-        self::assertEquals($expected, $parser->up());
-        self::assertEquals($down, $parser->down());
+        self::assertSame($expected, $parser->up());
+        self::assertSame($down, $parser->down());
     }
 
     public function test_it_skips_empty_fields()
@@ -168,7 +168,7 @@ $table->string('username');
             $table->integer('password');
 TEXT;
 
-        self::assertEquals($expected, $parser->up());
+        self::assertSame($expected, $parser->up());
         self::assertSame('', (new SchemaParser(''))->up());
         self::assertSame('', (new SchemaParser)->up());
     }

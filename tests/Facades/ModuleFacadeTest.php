@@ -11,7 +11,7 @@ class ModuleFacadeTest extends BaseTestCase
     {
         $modules = Module::all();
 
-        $this->assertTrue(is_array($modules));
+        $this->assertIsArray($modules);
     }
 
     public function test_it_creates_macros_via_facade()

@@ -139,6 +139,6 @@ class JsonTest extends BaseTestCase
     ]
 }
 ';
-        $this->assertEquals($expected, (string) $this->json);
+        $this->assertSame($expected, (string) $this->json);
     }
 }

@@ -43,7 +43,7 @@ class ViewMakeCommandTest extends BaseTestCase
     {
         $code = $this->artisan('module:make-view', ['name' => 'Blog', 'module' => 'Blog']);
         $file = $this->finder->get($this->getModuleBasePath().'/resources/views/blog.blade.php');
-        $this->assertTrue(str_contains($file, '<div>'));
+        $this->assertStringContainsString('<div>', $file);
         $this->assertSame(0, $code);
     }
 
@@ -55,7 +55,7 @@ class ViewMakeCommandTest extends BaseTestCase
 
         $file = $this->finder->get($this->getModuleBasePath().'/resources/views/blog.blade.php');
 
-        $this->assertTrue(str_contains($file, '<div>'));
+        $this->assertStringContainsString('<div>', $file);
         $this->assertSame(0, $code);
     }
 }

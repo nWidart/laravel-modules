@@ -32,7 +32,7 @@ class ModuleHelperTest extends BaseTestCase
         $module = module('Blog', true);
 
         $this->assertInstanceOf(Module::class, $module);
-        $this->assertEquals('Blog', $module->getName());
+        $this->assertSame('Blog', $module->getName());
     }
 
     public function test_module_returns_false_when_disabled()
@@ -49,7 +49,7 @@ class ModuleHelperTest extends BaseTestCase
         $module = module('Blog', true);
 
         $this->assertInstanceOf(Module::class, $module);
-        $this->assertEquals('Blog', $module->getName());
+        $this->assertSame('Blog', $module->getName());
     }
 
     public function test_module_directive_renders_content_when_module_is_enabled()

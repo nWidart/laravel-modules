@@ -465,7 +465,7 @@ class PublishInertiaCommandTest extends BaseTestCase
             preg_replace('/\s+/', ' ', Artisan::output())
         );
         $this->assertSame('missing.js', readlink(resource_path('js/ssr.js')));
-        $this->assertFalse(file_exists(resource_path('js/missing.js')));
+        $this->assertFileDoesNotExist(resource_path('js/missing.js'));
         $this->assertFalse($this->finder->exists(resource_path('js/app.js')));
         $this->assertFalse($this->finder->exists(resource_path('js/inertia-pages.js')));
     }
@@ -484,7 +484,7 @@ class PublishInertiaCommandTest extends BaseTestCase
             preg_replace('/\s+/', ' ', Artisan::output())
         );
         $this->assertSame('inertia-pages.js', readlink(resource_path('js/ssr.js')));
-        $this->assertFalse(file_exists(resource_path('js/inertia-pages.js')));
+        $this->assertFileDoesNotExist(resource_path('js/inertia-pages.js'));
         $this->assertFalse($this->finder->exists(resource_path('js/app.js')));
     }
 
