@@ -9,10 +9,7 @@ use Nwidart\Modules\Tests\BaseTestCase;
 
 class PublishMigrationCommandTest extends BaseTestCase
 {
-    /**
-     * @var Filesystem
-     */
-    private $finder;
+    private Filesystem $finder;
 
     protected function setUp(): void
     {

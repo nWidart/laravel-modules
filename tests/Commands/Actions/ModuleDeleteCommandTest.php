@@ -19,10 +19,7 @@ class ModuleDeleteCommandTest extends BaseTestCase
      */
     private $finder;
 
-    /**
-     * @var FileActivator
-     */
-    private $activator;
+    private ?FileActivator $activator = null;
 
     protected function setUp(): void
     {

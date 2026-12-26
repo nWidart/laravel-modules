@@ -15,15 +15,9 @@ use Nwidart\Modules\Module;
 
 class LaravelFileRepositoryTest extends BaseTestCase
 {
-    /**
-     * @var LaravelFileRepository
-     */
-    private $repository;
+    private LaravelFileRepository $repository;
 
-    /**
-     * @var ActivatorInterface
-     */
-    private $activator;
+    private ActivatorInterface $activator;
 
     protected function setUp(): void
     {

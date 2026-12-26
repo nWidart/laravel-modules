@@ -10,15 +10,9 @@ use Nwidart\Modules\Lumen\Module;
 
 class LumenModuleTest extends BaseTestCase
 {
-    /**
-     * @var LumenTestingModule
-     */
-    private $module;
+    private LumenTestingModule $module;
 
-    /**
-     * @var ActivatorInterface
-     */
-    private $activator;
+    private ActivatorInterface $activator;
 
     protected function setUp(): void
     {

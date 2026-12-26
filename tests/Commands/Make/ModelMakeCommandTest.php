@@ -34,7 +34,7 @@ class ModelMakeCommandTest extends BaseTestCase
     /**
      * @var callable|null
      */
-    private $autoloader;
+    private ?\Closure $autoloader = null;
 
     protected function tearDown(): void
     {

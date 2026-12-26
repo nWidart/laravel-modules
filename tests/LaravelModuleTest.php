@@ -12,15 +12,9 @@ use Nwidart\Modules\Laravel\Module;
 
 class LaravelModuleTest extends BaseTestCase
 {
-    /**
-     * @var TestingModule
-     */
-    private $module;
+    private ?TestingModule $module = null;
 
-    /**
-     * @var ActivatorInterface
-     */
-    private $activator;
+    private ActivatorInterface $activator;
 
     protected function setUp(): void
     {

@@ -10,15 +10,9 @@ use PHPUnit\Framework\Attributes\DataProvider;
 
 class SeedMakeCommandTest extends BaseTestCase
 {
-    /**
-     * @var Filesystem
-     */
-    private $finder;
+    private Filesystem $finder;
 
-    /**
-     * @var string
-     */
-    private $seederPath;
+    private ?string $seederPath = null;
 
     protected function setUp(): void
     {
