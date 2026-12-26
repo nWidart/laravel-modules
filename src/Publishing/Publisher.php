@@ -53,9 +53,6 @@ abstract class Publisher implements PublisherInterface
      */
     protected array $skippedFiles = [];
 
-    /**
-     * The constructor.
-     */
     public function __construct(Module $module)
     {
         $this->module = $module;
@@ -167,14 +164,8 @@ abstract class Publisher implements PublisherInterface
         return $this->getRepository()->getFiles();
     }
 
-    /**
-     * Get destination path.
-     */
     abstract public function getDestinationPath(): string;
 
-    /**
-     * Get source path.
-     */
     abstract public function getSourcePath(): string;
 
     /**

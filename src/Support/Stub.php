@@ -71,8 +71,6 @@ class Stub
     }
 
     /**
-     * Set base path.
-     *
      * @return void
      */
     public static function setBasePath(string $path)
@@ -80,9 +78,6 @@ class Stub
         static::$basePath = $path;
     }
 
-    /**
-     * Get base path.
-     */
     public static function getBasePath(): ?string
     {
         return static::$basePath;

@@ -23,14 +23,9 @@ class FileGenerator extends Generator
      */
     protected ?Filesystem $filesystem;
 
-    /**
-     * Overwrite File
-     */
     private bool $overwriteFile = false;
 
     /**
-     * The constructor.
-     *
      * @param  Filesystem|null  $filesystem
      */
     public function __construct(string $path, string $contents, $filesystem = null)
@@ -41,8 +36,6 @@ class FileGenerator extends Generator
     }
 
     /**
-     * Get contents.
-     *
      * @return string
      */
     public function getContents()
@@ -50,9 +43,6 @@ class FileGenerator extends Generator
         return $this->contents;
     }
 
-    /**
-     * Set contents.
-     */
     public function setContents(string $contents): self
     {
         $this->contents = $contents;
@@ -61,8 +51,6 @@ class FileGenerator extends Generator
     }
 
     /**
-     * Get filesystem.
-     *
      * @return Filesystem|null
      */
     public function getFilesystem()
@@ -70,9 +58,6 @@ class FileGenerator extends Generator
         return $this->filesystem;
     }
 
-    /**
-     * Set filesystem.
-     */
     public function setFilesystem(Filesystem $filesystem): self
     {
         $this->filesystem = $filesystem;
@@ -81,8 +66,6 @@ class FileGenerator extends Generator
     }
 
     /**
-     * Get path.
-     *
      * @return string
      */
     public function getPath()
@@ -90,9 +73,6 @@ class FileGenerator extends Generator
         return $this->path;
     }
 
-    /**
-     * Set path.
-     */
     public function setPath(string $path): self
     {
         $this->path = $path;

@@ -49,8 +49,6 @@ abstract class FileRepository implements Countable, RepositoryInterface
     protected array $paths = [];
 
     /**
-     * Stub path
-     *
      * @deprecated The package does not read this value: generators read their stubs from
      *             Stub::setBasePath(), set from the modules.stubs.path config. Will be removed in v14.
      */
@@ -95,8 +93,6 @@ abstract class FileRepository implements Countable, RepositoryInterface
     private ?array $modules = null;
 
     /**
-     * The constructor.
-     *
      * @param  (Container&\Illuminate\Contracts\Foundation\Application)|(Container&Application)  $app
      */
     public function __construct(Container $app, ?string $path = null)
@@ -746,8 +742,6 @@ abstract class FileRepository implements Countable, RepositoryInterface
     }
 
     /**
-     * Get stub path.
-     *
      * @deprecated The package does not read this value: generators read their stubs from
      *             Stub::getBasePath(), set from the modules.stubs.path config. Will be removed in v14.
      */
@@ -765,8 +759,6 @@ abstract class FileRepository implements Countable, RepositoryInterface
     }
 
     /**
-     * Set stub path.
-     *
      * @deprecated The package does not read this value, so it does not change the stubs the
      *             generators use. Use Stub::setBasePath() or the modules.stubs.path config.
      *             Will be removed in v14.

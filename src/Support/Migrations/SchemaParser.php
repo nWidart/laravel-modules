@@ -41,8 +41,6 @@ class SchemaParser implements Arrayable
     protected string $indentation = '            ';
 
     /**
-     * The relationship keys.
-     *
      * @var array<int, string>
      */
     protected array $relationshipKeys = [
@@ -199,9 +197,6 @@ class SchemaParser implements Arrayable
         return $results.';';
     }
 
-    /**
-     * Add relation column.
-     */
     protected function addRelationColumn(int $key, string $field, ?string $column = null): string
     {
         if ($key === 0) {

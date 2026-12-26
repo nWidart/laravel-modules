@@ -35,8 +35,6 @@ class SetupCommand extends Command
     }
 
     /**
-     * Generate the modules folder.
-     *
      * @return int
      */
     public function generateModulesFolder()
@@ -49,8 +47,6 @@ class SetupCommand extends Command
     }
 
     /**
-     * Generate the assets folder.
-     *
      * @return int
      */
     public function generateAssetsFolder()

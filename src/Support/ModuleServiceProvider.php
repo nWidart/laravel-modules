@@ -106,8 +106,6 @@ abstract class ModuleServiceProvider extends ServiceProvider
     }
 
     /**
-     * Register command Schedules.
-     *
      * Modules that do not override configureSchedules() register nothing. For the others,
      * configureSchedules() runs when something resolves the Schedule (schedule:run,
      * schedule:list, ...), so web requests and other commands never build it. If the
@@ -194,8 +192,6 @@ abstract class ModuleServiceProvider extends ServiceProvider
     }
 
     /**
-     * Register translations.
-     *
      * Published translations (module:publish-translation) live in lang_path('modules/{name}').
      * lang_path() is resources/lang when that directory exists, so apps that published there keep working.
      */
@@ -214,8 +210,6 @@ abstract class ModuleServiceProvider extends ServiceProvider
     }
 
     /**
-     * Register config.
-     *
      * With cached config, the values come from the cache and publishing only matters to
      * vendor:publish, so outside the console the config directory is not read at all.
      */
@@ -346,9 +340,6 @@ abstract class ModuleServiceProvider extends ServiceProvider
         return is_array($value) && ! array_is_list($value);
     }
 
-    /**
-     * Register views.
-     */
     protected function registerViews(): void
     {
         $sourcePath = module_path($this->name, config('modules.paths.generator.views.path'));

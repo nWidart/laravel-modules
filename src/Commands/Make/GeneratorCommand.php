@@ -32,15 +32,11 @@ abstract class GeneratorCommand extends Command
     protected $argumentName = '';
 
     /**
-     * Get template contents.
-     *
      * @return string
      */
     abstract protected function getTemplateContents();
 
     /**
-     * Get the destination file path.
-     *
      * @return string
      */
     abstract protected function getDestinationFilePath();
@@ -278,17 +274,12 @@ abstract class GeneratorCommand extends Command
         return class_basename($this->getClassPath());
     }
 
-    /**
-     * Get default namespace.
-     */
     public function getDefaultNamespace(): string
     {
         return '';
     }
 
     /**
-     * Get class namespace.
-     *
      * @param  Module  $module
      * @return string
      */

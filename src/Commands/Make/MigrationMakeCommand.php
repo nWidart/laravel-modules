@@ -60,8 +60,6 @@ class MigrationMakeCommand extends GeneratorCommand
     }
 
     /**
-     * Get schema parser.
-     *
      * @return SchemaParser
      */
     public function getSchemaParser()

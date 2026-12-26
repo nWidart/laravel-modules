@@ -175,8 +175,6 @@ class ModuleGenerator extends Generator
     protected array $renderedStubs = [];
 
     /**
-     * The constructor.
-     *
      * @param  string|null  $name
      */
     public function __construct(
@@ -195,9 +193,6 @@ class ModuleGenerator extends Generator
         $this->activator = $activator;
     }
 
-    /**
-     * Set type.
-     */
     public function setType(string $type): self
     {
         $this->type = $type;
@@ -632,8 +627,6 @@ class ModuleGenerator extends Generator
     }
 
     /**
-     * Generate the folders.
-     *
      * @return void
      */
     public function generateFolders()
@@ -668,8 +661,6 @@ class ModuleGenerator extends Generator
     }
 
     /**
-     * Generate the files.
-     *
      * @return void
      */
     public function generateFiles()
