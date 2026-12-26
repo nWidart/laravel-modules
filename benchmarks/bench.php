@@ -60,7 +60,7 @@ try {
 function options(array $argv): array
 {
     $values = ['base', 'head', 'steps', 'runs', 'profile', 'json', 'markdown'];
-    $opts = getopt('', [...array_map(fn ($name): string => "{$name}:", $values), 'quick', 'full']);
+    $opts = getopt('', [...array_map(fn (string $name): string => "{$name}:", $values), 'quick', 'full']);
 
     // getopt() drops an option given without a value, such as --steps=.
     foreach ($values as $name) {
@@ -119,8 +119,8 @@ function main(array $opts, string $root, string $work, int $started): int
     $names = array_map(fn (int $i): string => sprintf('Bench%03d', $i), $poolSize > 0 ? range(1, $poolSize) : []);
     $sides = buildApps($work, $sides, $skeleton, $names);
 
-    $countScenarios = array_filter(scenarios($full, max($steps)), fn ($s): bool => in_array('count', $s['tables'], true) && ($full || ! $s['full_only']));
-    $weightScenarios = array_filter(scenarios($full, max($steps)), fn ($s): bool => in_array('weight', $s['tables'], true));
+    $countScenarios = array_filter(scenarios($full, max($steps)), fn (array $s): bool => in_array('count', $s['tables'], true) && ($full || ! $s['full_only']));
+    $weightScenarios = array_filter(scenarios($full, max($steps)), fn (array $s): bool => in_array('weight', $s['tables'], true));
     $results = [];
 
     foreach ($steps as $step) {
@@ -513,8 +513,8 @@ function summary(array $results, array $weights): ?array
         }
     }
 
-    $cells = array_filter($cells, fn ($cell): bool => $cell['verdict'] !== 'within noise');
-    usort($cells, fn ($a, $b): int => $b['delta_pct'] <=> $a['delta_pct']);
+    $cells = array_filter($cells, fn (array $cell): bool => $cell['verdict'] !== 'within noise');
+    usort($cells, fn (array $a, array $b): int => $b['delta_pct'] <=> $a['delta_pct']);
 
     foreach ($cells as $cell) {
         if ($cell['verdict'] === 'REGRESSION') {
@@ -765,7 +765,7 @@ function buildApps(string $work, array $sides, string $skeleton, array $names): 
     }
 
     @mkdir($work.'/apps', 0777, true);
-    parallel(array_map(fn ($side): array => [['cp', '-R', $skeleton, $side['app']], $work], array_values($sides)));
+    parallel(array_map(fn (array $side): array => [['cp', '-R', $skeleton, $side['app']], $work], array_values($sides)));
 
     foreach ($sides as $side) {
         $composer = json_decode(file_get_contents($side['app'].'/composer.json'), true);
@@ -911,7 +911,7 @@ function composer(): array
  */
 function perSide(array $sides, Closure $command): array
 {
-    return array_map(fn ($side): array => [$command($side), $side['app']], array_values($sides));
+    return array_map(fn (array $side): array => [$command($side), $side['app']], array_values($sides));
 }
 
 /**
@@ -924,7 +924,7 @@ function parallel(array $jobs): array
 {
     $started = array_map(fn ($job): array => start($job[0], $job[1]), $jobs);
 
-    return array_map(fn ($job): array => finish($job), $started);
+    return array_map(fn (array $job): array => finish($job), $started);
 }
 
 /**

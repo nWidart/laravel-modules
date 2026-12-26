@@ -270,8 +270,8 @@ class CheckLangCommand extends BaseCommand
 
             $document[$locale] = [
                 'missing_files' => array_values(array_map(
-                    fn ($missing) => $missing['file'],
-                    array_filter($findings['missing_files'], fn ($missing): bool => $missing['locale'] === $locale),
+                    fn (array $missing) => $missing['file'],
+                    array_filter($findings['missing_files'], fn (array $missing): bool => $missing['locale'] === $locale),
                 )),
                 'missing_keys' => (object) $missingKeys,
             ];
