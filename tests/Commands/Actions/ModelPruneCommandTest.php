@@ -49,7 +49,7 @@ class ModelPruneCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_checks_all_modules_with_all_without_interaction()
+    public function test_it_checks_all_modules_with_all_without_interaction(): void
     {
         $this->app['files']->ensureDirectoryExists(base_path('modules/Blog/app/Models'));
 
@@ -59,7 +59,7 @@ class ModelPruneCommandTest extends BaseTestCase
         $this->assertStringContainsString('No prunable models found.', $this->commandOutput());
     }
 
-    public function test_it_reports_nothing_prunable_with_all_when_no_module_has_a_models_directory()
+    public function test_it_reports_nothing_prunable_with_all_when_no_module_has_a_models_directory(): void
     {
         // BaseTestCase enables every generator, so module:make created the models directory.
         $this->app['files']->deleteDirectory(base_path('modules/Blog/app/Models'));
@@ -70,7 +70,7 @@ class ModelPruneCommandTest extends BaseTestCase
         $this->assertStringContainsString('No prunable models found.', $this->commandOutput());
     }
 
-    public function test_it_reports_nothing_prunable_for_a_named_module_without_a_models_directory()
+    public function test_it_reports_nothing_prunable_for_a_named_module_without_a_models_directory(): void
     {
         // BaseTestCase enables every generator, so module:make created the models directory.
         $this->app['files']->deleteDirectory(base_path('modules/Blog/app/Models'));
@@ -81,7 +81,7 @@ class ModelPruneCommandTest extends BaseTestCase
         $this->assertStringContainsString('No prunable models found.', $this->commandOutput());
     }
 
-    public function test_it_fails_for_an_unknown_module()
+    public function test_it_fails_for_an_unknown_module(): void
     {
         $this->createPrunableModel('Modules\Blog\Models', 'UnknownModulePost', 'app/Models');
 
@@ -92,7 +92,7 @@ class ModelPruneCommandTest extends BaseTestCase
         $this->assertSame(1, DB::table('unknownmoduleposts')->count());
     }
 
-    public function test_it_fails_for_an_unknown_module_before_pruning_a_known_one()
+    public function test_it_fails_for_an_unknown_module_before_pruning_a_known_one(): void
     {
         $this->createPrunableModel('Modules\Blog\Models', 'KnownPost', 'app/Models');
 
@@ -103,7 +103,7 @@ class ModelPruneCommandTest extends BaseTestCase
         $this->assertSame(1, DB::table('knownposts')->count());
     }
 
-    public function test_it_fails_for_an_unknown_module_when_models_are_given()
+    public function test_it_fails_for_an_unknown_module_when_models_are_given(): void
     {
         $this->createPrunableModel('Modules\Blog\Models', 'GivenPost', 'app/Models');
 
@@ -118,7 +118,7 @@ class ModelPruneCommandTest extends BaseTestCase
         $this->assertSame(1, DB::table('givenposts')->count());
     }
 
-    public function test_it_names_every_unknown_module_in_one_line()
+    public function test_it_names_every_unknown_module_in_one_line(): void
     {
         $this->createPrunableModel('Modules\Blog\Models', 'SeveralUnknownPost', 'app/Models');
 
@@ -129,7 +129,7 @@ class ModelPruneCommandTest extends BaseTestCase
         $this->assertSame(1, DB::table('severalunknownposts')->count());
     }
 
-    public function test_it_fails_without_a_module_when_not_interactive()
+    public function test_it_fails_without_a_module_when_not_interactive(): void
     {
         $this->createPrunableModel('Modules\Blog\Models', 'NoModulePost', 'app/Models');
 
@@ -140,7 +140,7 @@ class ModelPruneCommandTest extends BaseTestCase
         $this->assertSame(1, DB::table('nomoduleposts')->count());
     }
 
-    public function test_it_fails_without_a_module_when_the_prompt_cannot_be_shown()
+    public function test_it_fails_without_a_module_when_the_prompt_cannot_be_shown(): void
     {
         $command = new class extends ModelPruneCommand
         {
@@ -167,7 +167,7 @@ class ModelPruneCommandTest extends BaseTestCase
     }
 
     #[DataProvider('casedModuleNameProvider')]
-    public function test_it_resolves_a_differently_cased_module_name_to_the_module_path_and_namespace(string $name)
+    public function test_it_resolves_a_differently_cased_module_name_to_the_module_path_and_namespace(string $name): void
     {
         $this->createPrunableModel('Modules\Blog\Models', 'LowerPost', 'app/Models');
 
@@ -187,7 +187,7 @@ class ModelPruneCommandTest extends BaseTestCase
         ];
     }
 
-    public function test_all_prunes_enabled_modules_only_and_skips_disabled_modules()
+    public function test_all_prunes_enabled_modules_only_and_skips_disabled_modules(): void
     {
         $this->createModule('Shop');
         $this->repository->find('Shop')->disable();
@@ -204,7 +204,7 @@ class ModelPruneCommandTest extends BaseTestCase
         $this->assertSame(1, DB::table('disabledorders')->count());
     }
 
-    public function test_all_with_pretend_lists_enabled_modules_only()
+    public function test_all_with_pretend_lists_enabled_modules_only(): void
     {
         $this->createModule('Shop');
         $this->repository->find('Shop')->disable();
@@ -219,7 +219,7 @@ class ModelPruneCommandTest extends BaseTestCase
         $this->assertStringNotContainsString('PretendOrder', $output);
     }
 
-    public function test_it_prunes_a_disabled_module_given_by_name()
+    public function test_it_prunes_a_disabled_module_given_by_name(): void
     {
         $this->createModule('Shop');
         $this->repository->find('Shop')->disable();
@@ -231,7 +231,7 @@ class ModelPruneCommandTest extends BaseTestCase
         $this->assertStringContainsString('1 [Modules\Shop\Models\NamedOrder] records will be pruned.', $this->commandOutput());
     }
 
-    public function test_it_discovers_prunable_models_in_a_named_module()
+    public function test_it_discovers_prunable_models_in_a_named_module(): void
     {
         $this->createPrunableModel('Modules\Blog\Models', 'NamedPost', 'app/Models');
         $this->createModel('Modules\Blog\Models', 'NamedTag', 'app/Models', prunable: false);
@@ -244,7 +244,7 @@ class ModelPruneCommandTest extends BaseTestCase
         $this->assertStringNotContainsString('NamedTag', $output);
     }
 
-    public function test_it_discovers_prunable_models_in_all_modules()
+    public function test_it_discovers_prunable_models_in_all_modules(): void
     {
         $this->createPrunableModel('Modules\Blog\Models', 'AllPost', 'app/Models');
 
@@ -254,7 +254,7 @@ class ModelPruneCommandTest extends BaseTestCase
         $this->assertStringContainsString('1 [Modules\Blog\Models\AllPost] records will be pruned.', $this->commandOutput());
     }
 
-    public function test_it_discovers_prunable_models_in_subdirectories()
+    public function test_it_discovers_prunable_models_in_subdirectories(): void
     {
         $this->createPrunableModel('Modules\Blog\Models\Archive', 'ArchivedPost', 'app/Models/Archive');
 
@@ -264,7 +264,7 @@ class ModelPruneCommandTest extends BaseTestCase
         $this->assertStringContainsString('1 [Modules\Blog\Models\Archive\ArchivedPost] records will be pruned.', $this->commandOutput());
     }
 
-    public function test_it_discovers_prunable_models_with_a_custom_app_folder()
+    public function test_it_discovers_prunable_models_with_a_custom_app_folder(): void
     {
         $this->app['config']->set('modules.paths.app_folder', 'src/');
         $this->app['config']->set('modules.paths.generator.model.path', 'src/Models');
@@ -276,7 +276,7 @@ class ModelPruneCommandTest extends BaseTestCase
         $this->assertStringContainsString('1 [Modules\Blog\Models\SrcPost] records will be pruned.', $this->commandOutput());
     }
 
-    public function test_it_only_strips_the_app_folder_as_a_prefix()
+    public function test_it_only_strips_the_app_folder_as_a_prefix(): void
     {
         // ltrim('app/Models', 'app/') would strip a character set and break this namespace.
         $this->app['config']->set('modules.paths.generator.model.path', 'app/Appointments');
@@ -288,7 +288,7 @@ class ModelPruneCommandTest extends BaseTestCase
         $this->assertStringContainsString('1 [Modules\Blog\Appointments\Appointment] records will be pruned.', $this->commandOutput());
     }
 
-    public function test_it_discovers_prunable_models_with_a_custom_namespace()
+    public function test_it_discovers_prunable_models_with_a_custom_namespace(): void
     {
         $this->app['config']->set('modules.namespace', 'Custom\Modules');
         $this->createPrunableModel('Custom\Modules\Blog\Models', 'CustomPost', 'app/Models');
@@ -299,7 +299,7 @@ class ModelPruneCommandTest extends BaseTestCase
         $this->assertStringContainsString('1 [Custom\Modules\Blog\Models\CustomPost] records will be pruned.', $this->commandOutput());
     }
 
-    public function test_it_excludes_models_given_with_except()
+    public function test_it_excludes_models_given_with_except(): void
     {
         $this->createPrunableModel('Modules\Blog\Models', 'ExceptPost', 'app/Models');
 
@@ -314,7 +314,7 @@ class ModelPruneCommandTest extends BaseTestCase
         $this->assertStringContainsString('No prunable models found.', $this->commandOutput());
     }
 
-    public function test_it_does_not_combine_model_and_except()
+    public function test_it_does_not_combine_model_and_except(): void
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('The --model and --except options cannot be combined.');
@@ -327,14 +327,14 @@ class ModelPruneCommandTest extends BaseTestCase
         ]);
     }
 
-    public function test_it_has_no_path_option()
+    public function test_it_has_no_path_option(): void
     {
         $command = $this->app[Kernel::class]->all()['module:prune'];
 
         $this->assertFalse($command->getDefinition()->hasOption('path'));
     }
 
-    public function test_it_rejects_the_path_option_and_prunes_nothing()
+    public function test_it_rejects_the_path_option_and_prunes_nothing(): void
     {
         $this->createPrunableModel('Modules\Blog\Models', 'PathPost', 'app/Models');
 
@@ -353,7 +353,7 @@ class ModelPruneCommandTest extends BaseTestCase
         $this->assertSame(1, DB::table('pathposts')->count());
     }
 
-    public function test_it_prunes_a_model_given_by_its_short_name()
+    public function test_it_prunes_a_model_given_by_its_short_name(): void
     {
         $this->createPrunableModel('Modules\Blog\Models', 'ShortPost', 'app/Models');
 
@@ -364,7 +364,7 @@ class ModelPruneCommandTest extends BaseTestCase
     }
 
     #[DataProvider('subFolderModelNameProvider')]
-    public function test_it_prunes_a_model_given_by_its_name_in_a_sub_folder(string $name)
+    public function test_it_prunes_a_model_given_by_its_name_in_a_sub_folder(string $name): void
     {
         $this->createPrunableModel('Modules\Blog\Models\Archive', 'ArchivedShortPost', 'app/Models/Archive');
 
@@ -382,7 +382,7 @@ class ModelPruneCommandTest extends BaseTestCase
         ];
     }
 
-    public function test_a_short_name_does_not_match_a_model_in_a_sub_folder()
+    public function test_a_short_name_does_not_match_a_model_in_a_sub_folder(): void
     {
         $this->createPrunableModel('Modules\Blog\Models\Nested', 'NestedOnlyPost', 'app/Models/Nested');
 
@@ -393,7 +393,7 @@ class ModelPruneCommandTest extends BaseTestCase
         $this->assertSame(1, DB::table('nestedonlyposts')->count());
     }
 
-    public function test_it_prunes_a_short_name_in_every_selected_module()
+    public function test_it_prunes_a_short_name_in_every_selected_module(): void
     {
         $this->createModule('Shop');
         $this->createPrunableModel('Modules\Blog\Models', 'TwinPost', 'app/Models', table: 'blog_twinposts');
@@ -406,7 +406,7 @@ class ModelPruneCommandTest extends BaseTestCase
         $this->assertSame(0, DB::table('shop_twinposts')->count());
     }
 
-    public function test_it_fails_for_a_short_name_that_exists_only_in_a_module_that_is_not_selected()
+    public function test_it_fails_for_a_short_name_that_exists_only_in_a_module_that_is_not_selected(): void
     {
         $this->createModule('Shop');
         $this->createPrunableModel('Modules\Shop\Models', 'ShopOnlyPost', 'app/Models', 'Shop');
@@ -418,7 +418,7 @@ class ModelPruneCommandTest extends BaseTestCase
         $this->assertSame(1, DB::table('shoponlyposts')->count());
     }
 
-    public function test_it_prunes_nothing_when_one_of_the_given_models_does_not_exist()
+    public function test_it_prunes_nothing_when_one_of_the_given_models_does_not_exist(): void
     {
         $this->createPrunableModel('Modules\Blog\Models', 'ValidPost', 'app/Models');
 
@@ -433,7 +433,7 @@ class ModelPruneCommandTest extends BaseTestCase
         $this->assertSame(1, DB::table('validposts')->count());
     }
 
-    public function test_it_prunes_a_model_given_by_its_fully_qualified_name_outside_the_selected_modules()
+    public function test_it_prunes_a_model_given_by_its_fully_qualified_name_outside_the_selected_modules(): void
     {
         $this->createModule('Shop');
         $this->createPrunableModel('Modules\Shop\Models', 'QualifiedOrder', 'app/Models', 'Shop');
@@ -448,7 +448,7 @@ class ModelPruneCommandTest extends BaseTestCase
         $this->assertSame(0, DB::table('qualifiedorders')->count());
     }
 
-    public function test_it_resolves_a_short_name_with_a_custom_app_folder()
+    public function test_it_resolves_a_short_name_with_a_custom_app_folder(): void
     {
         $this->app['config']->set('modules.paths.app_folder', 'src/');
         $this->app['config']->set('modules.paths.generator.model.path', 'src/Models');
@@ -460,7 +460,7 @@ class ModelPruneCommandTest extends BaseTestCase
         $this->assertSame(0, DB::table('srcshortposts')->count());
     }
 
-    public function test_it_excludes_a_model_given_by_its_short_name_with_except()
+    public function test_it_excludes_a_model_given_by_its_short_name_with_except(): void
     {
         $this->createPrunableModel('Modules\Blog\Models', 'ExceptShortPost', 'app/Models');
         $this->createPrunableModel('Modules\Blog\Models', 'ExceptNeighbourPost', 'app/Models');
@@ -472,7 +472,7 @@ class ModelPruneCommandTest extends BaseTestCase
         $this->assertSame(0, DB::table('exceptneighbourposts')->count());
     }
 
-    public function test_except_excludes_a_short_name_in_every_selected_module()
+    public function test_except_excludes_a_short_name_in_every_selected_module(): void
     {
         $this->createModule('Shop');
         $this->createPrunableModel('Modules\Blog\Models', 'ExceptTwin', 'app/Models', table: 'blog_excepttwins');
@@ -486,7 +486,7 @@ class ModelPruneCommandTest extends BaseTestCase
         $this->assertSame(1, DB::table('shop_excepttwins')->count());
     }
 
-    public function test_it_prunes_a_module_model_whose_short_name_is_also_a_facade_alias()
+    public function test_it_prunes_a_module_model_whose_short_name_is_also_a_facade_alias(): void
     {
         // Testbench registers the default facade aliases, so the alias loader answers class_exists().
         $this->assertTrue(class_exists('Event'));
@@ -499,7 +499,7 @@ class ModelPruneCommandTest extends BaseTestCase
         $this->assertSame(0, DB::table('events')->count());
     }
 
-    public function test_except_keeps_a_module_model_whose_short_name_is_also_a_facade_alias()
+    public function test_except_keeps_a_module_model_whose_short_name_is_also_a_facade_alias(): void
     {
         // Testbench registers the default facade aliases, so the alias loader answers class_exists().
         $this->assertTrue(class_exists('Log'));
@@ -513,7 +513,7 @@ class ModelPruneCommandTest extends BaseTestCase
         $this->assertSame(0, DB::table('aliasneighbourposts')->count());
     }
 
-    public function test_it_prunes_nothing_when_an_excepted_model_does_not_exist()
+    public function test_it_prunes_nothing_when_an_excepted_model_does_not_exist(): void
     {
         $this->createPrunableModel('Modules\Blog\Models', 'KeptPost', 'app/Models');
 

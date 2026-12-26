@@ -28,7 +28,7 @@ class DumpCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_runs_composer_in_each_module_and_restores_the_working_directory()
+    public function test_it_runs_composer_in_each_module_and_restores_the_working_directory(): void
     {
         $cwd = getcwd();
         $command = $this->registerCommand(['Blog' => 0, 'Shop' => 0]);
@@ -43,7 +43,7 @@ class DumpCommandTest extends BaseTestCase
         $this->assertSame($cwd, getcwd());
     }
 
-    public function test_it_dumps_disabled_modules_too_with_all()
+    public function test_it_dumps_disabled_modules_too_with_all(): void
     {
         $this->repository->find('Shop')->disable();
         $command = $this->registerCommand(['Blog' => 0, 'Shop' => 0]);
@@ -57,7 +57,7 @@ class DumpCommandTest extends BaseTestCase
         ], $command->ranIn);
     }
 
-    public function test_it_fails_when_composer_fails_and_still_dumps_the_other_modules()
+    public function test_it_fails_when_composer_fails_and_still_dumps_the_other_modules(): void
     {
         $cwd = getcwd();
         $command = $this->registerCommand(['Blog' => 1, 'Shop' => 0]);
@@ -70,7 +70,7 @@ class DumpCommandTest extends BaseTestCase
         $this->assertSame($cwd, getcwd());
     }
 
-    public function test_it_restores_the_working_directory_when_composer_throws()
+    public function test_it_restores_the_working_directory_when_composer_throws(): void
     {
         $cwd = getcwd();
         $this->registerCommand(['Blog' => new \RuntimeException('Composer crashed.')]);
@@ -85,7 +85,7 @@ class DumpCommandTest extends BaseTestCase
         $this->assertSame($cwd, getcwd());
     }
 
-    public function test_it_reports_the_missing_module_when_the_prompt_cannot_be_shown()
+    public function test_it_reports_the_missing_module_when_the_prompt_cannot_be_shown(): void
     {
         $command = new class extends DumpCommand
         {

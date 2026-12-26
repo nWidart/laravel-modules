@@ -56,21 +56,21 @@ class BaseTestCaseTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_the_shim_runs_when_composer_is_called_for_real()
+    public function test_the_shim_runs_when_composer_is_called_for_real(): void
     {
         Process::run('composer --version');
 
         $this->assertSame("--version\n", $this->calls());
     }
 
-    public function test_module_make_does_not_run_a_real_composer_dump_autoload()
+    public function test_module_make_does_not_run_a_real_composer_dump_autoload(): void
     {
         $this->assertSame(0, $this->createModule());
 
         $this->assertSame('', $this->calls());
     }
 
-    public function test_a_test_can_still_assert_that_the_dump_ran()
+    public function test_a_test_can_still_assert_that_the_dump_ran(): void
     {
         Process::fake();
 
@@ -85,7 +85,7 @@ class BaseTestCaseTest extends BaseTestCase
         return is_file($this->bin.'/calls') ? (string) file_get_contents($this->bin.'/calls') : '';
     }
 
-    public function test_the_module_manifest_scans_the_test_modules_path()
+    public function test_the_module_manifest_scans_the_test_modules_path(): void
     {
         // The manifest keeps the scan paths it sees when the package providers register.
         $this->assertSame([base_path('modules/*')], $this->app[ModuleManifest::class]->paths->all());

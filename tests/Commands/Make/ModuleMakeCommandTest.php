@@ -62,7 +62,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_generates_module()
+    public function test_it_generates_module(): void
     {
         $code = $this->artisan('module:make', ['name' => ['Blog']]);
 
@@ -70,7 +70,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_module_folders()
+    public function test_it_generates_module_folders(): void
     {
         $code = $this->artisan('module:make', ['name' => ['Blog']]);
 
@@ -80,7 +80,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_module_files()
+    public function test_it_generates_module_files(): void
     {
         $code = $this->artisan('module:make', ['name' => ['Blog']]);
 
@@ -94,7 +94,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_web_route_file()
+    public function test_it_generates_web_route_file(): void
     {
         $files = $this->app['modules']->config('stubs.files');
         $code = $this->artisan('module:make', ['name' => ['Blog']]);
@@ -105,7 +105,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_web_route_file_with_multi_segment_default_namespace()
+    public function test_it_generates_web_route_file_with_multi_segment_default_namespace(): void
     {
         $this->app['config']->set('modules.namespace', 'Custom\Modules');
         $files = $this->app['modules']->config('stubs.files');
@@ -122,7 +122,7 @@ class ModuleMakeCommandTest extends BaseTestCase
      * so the generated web routes must be reachable without authentication.
      */
     #[RunInSeparateProcess]
-    public function test_it_generates_web_routes_that_are_reachable_without_authentication()
+    public function test_it_generates_web_routes_that_are_reachable_without_authentication(): void
     {
         $code = $this->artisan('module:make', ['name' => ['Blog']]);
         $this->assertSame(0, $code);
@@ -157,7 +157,7 @@ class ModuleMakeCommandTest extends BaseTestCase
             ->assertSee('Hello World');
     }
 
-    public function test_it_generates_api_route_file()
+    public function test_it_generates_api_route_file(): void
     {
         $files = $this->app['modules']->config('stubs.files');
         $code = $this->artisan('module:make', ['name' => ['Blog']]);
@@ -168,7 +168,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_api_route_file_with_multi_segment_default_namespace()
+    public function test_it_generates_api_route_file_with_multi_segment_default_namespace(): void
     {
         $this->app['config']->set('modules.namespace', 'Custom\Modules');
         $files = $this->app['modules']->config('stubs.files');
@@ -181,7 +181,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_vite_file()
+    public function test_it_generates_vite_file(): void
     {
         $code = $this->artisan('module:make', ['name' => ['Blog']]);
 
@@ -191,7 +191,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_vite_file_that_writes_the_manifest_where_laravel_reads_it()
+    public function test_it_generates_vite_file_that_writes_the_manifest_where_laravel_reads_it(): void
     {
         $code = $this->artisan('module:make', ['name' => ['Blog']]);
 
@@ -205,7 +205,7 @@ class ModuleMakeCommandTest extends BaseTestCase
     }
 
     #[DataProvider('moduleHotFileProvider')]
-    public function test_it_generates_a_vite_file_and_layout_that_share_a_hot_file_per_module(string $name, string $lowerName)
+    public function test_it_generates_a_vite_file_and_layout_that_share_a_hot_file_per_module(string $name, string $lowerName): void
     {
         $code = $this->artisan('module:make', ['name' => [$name]]);
 
@@ -234,7 +234,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         ];
     }
 
-    public function test_it_generates_package_json_with_the_vite_versions_of_a_laravel_app()
+    public function test_it_generates_package_json_with_the_vite_versions_of_a_laravel_app(): void
     {
         $code = $this->artisan('module:make', ['name' => ['Blog']]);
 
@@ -246,7 +246,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertSame('^3.1', $package['devDependencies']['laravel-vite-plugin']);
     }
 
-    public function test_it_generates_module_resources()
+    public function test_it_generates_module_resources(): void
     {
         $code = $this->artisan('module:make', ['name' => ['Blog']]);
 
@@ -273,7 +273,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_correct_composerjson_file()
+    public function test_it_generates_correct_composerjson_file(): void
     {
         $code = $this->artisan('module:make', ['name' => ['Blog']]);
 
@@ -283,7 +283,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_module_folder_using_studly_case()
+    public function test_it_generates_module_folder_using_studly_case(): void
     {
         $code = $this->artisan('module:make', ['name' => ['ModuleName']]);
 
@@ -291,7 +291,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_module_namespace_using_studly_case()
+    public function test_it_generates_module_namespace_using_studly_case(): void
     {
         $code = $this->artisan('module:make', ['name' => ['ModuleName']]);
 
@@ -301,7 +301,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_a_plain_module_with_no_resources()
+    public function test_it_generates_a_plain_module_with_no_resources(): void
     {
         $code = $this->artisan('module:make', ['name' => ['ModuleName'], '--plain' => true]);
 
@@ -317,7 +317,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_a_plain_module_with_no_files()
+    public function test_it_generates_a_plain_module_with_no_files(): void
     {
         $code = $this->artisan('module:make', ['name' => ['ModuleName'], '--plain' => true]);
 
@@ -330,7 +330,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_plain_module_with_no_service_provider_in_modulejson_file()
+    public function test_it_generates_plain_module_with_no_service_provider_in_modulejson_file(): void
     {
         $code = $this->artisan('module:make', ['name' => ['ModuleName'], '--plain' => true]);
 
@@ -341,7 +341,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_plain_module_with_no_service_provider_when_provider_path_is_custom()
+    public function test_it_generates_plain_module_with_no_service_provider_when_provider_path_is_custom(): void
     {
         $this->app['config']->set('modules.paths.generator.provider', ['path' => 'app/Base/Providers', 'generate' => true]);
 
@@ -354,7 +354,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_outputs_error_when_module_exists()
+    public function test_it_outputs_error_when_module_exists(): void
     {
         $this->artisan('module:make', ['name' => ['Blog']]);
         $code = $this->artisan('module:make', ['name' => ['Blog']]);
@@ -367,7 +367,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertSame(E_ERROR, $code);
     }
 
-    public function test_it_does_not_write_over_a_module_folder_with_an_invalid_module_json()
+    public function test_it_does_not_write_over_a_module_folder_with_an_invalid_module_json(): void
     {
         config(['modules.skip_broken_modules' => true]);
         $this->writeModuleFolder('Shop', '{ broken');
@@ -380,7 +380,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertSame('kept', $this->finder->get(base_path('modules/Shop/notes.txt')));
     }
 
-    public function test_it_does_not_write_over_a_module_folder_whose_module_json_has_another_name()
+    public function test_it_does_not_write_over_a_module_folder_whose_module_json_has_another_name(): void
     {
         $this->writeModuleFolder('Shop', json_encode(['name' => 'Store']));
 
@@ -391,7 +391,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertSame(json_encode(['name' => 'Store']), $this->finder->get(base_path('modules/Shop/module.json')));
     }
 
-    public function test_force_still_generates_a_module_over_a_folder_with_an_invalid_module_json()
+    public function test_force_still_generates_a_module_over_a_folder_with_an_invalid_module_json(): void
     {
         config(['modules.skip_broken_modules' => true]);
         $this->writeModuleFolder('Shop', '{ broken');
@@ -402,7 +402,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertSame('Shop', json_decode($this->finder->get(base_path('modules/Shop/module.json')), true)['name']);
     }
 
-    public function test_it_still_generates_module_if_it_exists_using_force_flag()
+    public function test_it_still_generates_module_if_it_exists_using_force_flag(): void
     {
         Event::fake();
 
@@ -415,7 +415,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         Event::assertDispatched(sprintf('modules.%s.'.ModuleEvent::CREATED, strtolower('Blog')));
     }
 
-    public function test_it_can_generate_module_with_old_config_format()
+    public function test_it_can_generate_module_with_old_config_format(): void
     {
         // The old format predates paths.app_folder: classes live at the module root.
         $this->app['config']->set('modules.paths.app_folder', '');
@@ -454,7 +454,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_can_ignore_some_folders_to_generate_with_old_format()
+    public function test_it_can_ignore_some_folders_to_generate_with_old_format(): void
     {
         $this->app['config']->set('modules.paths.generator.assets', false);
         $this->app['config']->set('modules.paths.generator.emails', false);
@@ -466,7 +466,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_can_ignore_some_folders_to_generate_with_new_format()
+    public function test_it_can_ignore_some_folders_to_generate_with_new_format(): void
     {
         $this->app['config']->set('modules.paths.generator.assets', ['path' => 'Assets', 'generate' => false]);
         $this->app['config']->set('modules.paths.generator.emails', ['path' => 'app/Emails', 'generate' => false]);
@@ -478,7 +478,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_can_ignore_resource_folders_to_generate()
+    public function test_it_can_ignore_resource_folders_to_generate(): void
     {
         $this->app['config']->set('modules.paths.generator.seeder', ['path' => 'Database/Seeders', 'generate' => false]
         );
@@ -499,7 +499,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_does_not_generate_asset_files_when_assets_generation_is_disabled()
+    public function test_it_does_not_generate_asset_files_when_assets_generation_is_disabled(): void
     {
         $this->app['config']->set('modules.paths.generator.assets.generate', false);
 
@@ -515,7 +515,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertFileExists($this->modulePath.'/module.json');
     }
 
-    public function test_it_does_not_generate_view_files_when_views_generation_is_disabled()
+    public function test_it_does_not_generate_view_files_when_views_generation_is_disabled(): void
     {
         $this->app['config']->set('modules.paths.generator.views.generate', false);
 
@@ -526,7 +526,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertFileDoesNotExist($this->modulePath.'/resources/views/components/layouts/master.blade.php');
     }
 
-    public function test_it_does_not_generate_route_files_when_routes_generation_is_disabled()
+    public function test_it_does_not_generate_route_files_when_routes_generation_is_disabled(): void
     {
         $this->app['config']->set('modules.paths.generator.routes.generate', false);
 
@@ -543,7 +543,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertStringNotContainsString('mapApiRoutes', $provider);
     }
 
-    public function test_it_does_not_generate_the_config_file_when_config_generation_is_disabled()
+    public function test_it_does_not_generate_the_config_file_when_config_generation_is_disabled(): void
     {
         $this->app['config']->set('modules.paths.generator.config.generate', false);
 
@@ -554,7 +554,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertDirectoryDoesNotExist($this->modulePath.'/config');
     }
 
-    public function test_it_generates_stub_files_whose_generator_key_is_not_configured()
+    public function test_it_generates_stub_files_whose_generator_key_is_not_configured(): void
     {
         // A config published before a generator key existed: the stubs it owns are still written.
         $this->app['config']->set('modules.paths.generator', array_diff_key(
@@ -573,7 +573,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertStringContainsString('mapWebRoutes', $this->finder->get($this->getModuleAppPath().'/Providers/RouteServiceProvider.php'));
     }
 
-    public function test_it_generates_a_custom_stub_file_when_every_generator_is_disabled()
+    public function test_it_generates_a_custom_stub_file_when_every_generator_is_disabled(): void
     {
         $this->finder->ensureDirectoryExists(base_path('custom-stubs/custom'));
         $this->finder->put(base_path('custom-stubs/custom/readme.stub'), '# $STUDLY_NAME$');
@@ -592,7 +592,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertFileExists($this->modulePath.'/composer.json');
     }
 
-    public function test_it_generates_enabled_module()
+    public function test_it_generates_enabled_module(): void
     {
         $code = $this->artisan('module:make', ['name' => ['Blog']]);
 
@@ -600,7 +600,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_disabled_module_with_disabled_flag()
+    public function test_it_generates_disabled_module_with_disabled_flag(): void
     {
         $code = $this->artisan('module:make', ['name' => ['Blog'], '--disabled' => true]);
 
@@ -608,7 +608,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generes_module_with_new_provider_location()
+    public function test_it_generes_module_with_new_provider_location(): void
     {
         $this->app['config']->set('modules.paths.generator.provider', ['path' => 'app/Base/Providers', 'generate' => true]);
 
@@ -622,7 +622,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_web_module_with_resources()
+    public function test_it_generates_web_module_with_resources(): void
     {
         $code = $this->artisan('module:make', ['name' => ['Blog'], '--web' => true]);
 
@@ -645,7 +645,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_api_module_with_resources()
+    public function test_it_generates_api_module_with_resources(): void
     {
         $code = $this->artisan('module:make', ['name' => ['Blog'], '--api' => true]);
 
@@ -668,7 +668,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_web_module_with_resources_when_adding_more_than_one_option()
+    public function test_it_generates_web_module_with_resources_when_adding_more_than_one_option(): void
     {
         $code = $this->artisan('module:make', ['name' => ['Blog'], '--api' => true, '--plain' => true]);
 
@@ -695,7 +695,7 @@ class ModuleMakeCommandTest extends BaseTestCase
      * @param  array<string, bool>  $options
      */
     #[DataProvider('typeOptionsCombinedWithWeb')]
-    public function test_the_web_option_wins_over_the_other_type_options(array $options)
+    public function test_the_web_option_wins_over_the_other_type_options(array $options): void
     {
         $code = $this->artisan('module:make', ['name' => ['Blog'], '--web' => true] + $options);
 
@@ -721,7 +721,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         ];
     }
 
-    public function test_it_generate_module_when_provider_is_enable_and_route_provider_is_enable()
+    public function test_it_generate_module_when_provider_is_enable_and_route_provider_is_enable(): void
     {
         $this->app['config']->set('modules.paths.generator.provider.generate', true);
         $this->app['config']->set('modules.paths.generator.route-provider.generate', true);
@@ -741,7 +741,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertStringContainsString('RouteServiceProvider::class', $content);
     }
 
-    public function test_it_does_not_map_web_routes_when_the_web_routes_stub_is_removed()
+    public function test_it_does_not_map_web_routes_when_the_web_routes_stub_is_removed(): void
     {
         $files = $this->app['config']->get('modules.stubs.files');
         $webRoutes = $files['routes/web'];
@@ -760,7 +760,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertStringContainsString('$this->mapApiRoutes();', $provider);
     }
 
-    public function test_it_generate_module_when_provider_is_enable_and_route_provider_is_disable()
+    public function test_it_generate_module_when_provider_is_enable_and_route_provider_is_disable(): void
     {
         $this->app['config']->set('modules.paths.generator.provider.generate', true);
         $this->app['config']->set('modules.paths.generator.route-provider.generate', false);
@@ -872,7 +872,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertSame('existing listener mappings', $this->finder->get($path));
     }
 
-    public function test_it_generate_module_when_provider_is_enable_and_event_provider_is_disable()
+    public function test_it_generate_module_when_provider_is_enable_and_event_provider_is_disable(): void
     {
         $this->app['config']->set('modules.paths.generator.provider.generate', true);
         $this->app['config']->set('modules.paths.generator.event-provider', ['path' => 'app/Providers', 'generate' => false]);
@@ -892,7 +892,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertStringContainsString('RouteServiceProvider::class', $content);
     }
 
-    public function test_it_does_not_generate_the_event_provider_when_its_generate_flag_is_false()
+    public function test_it_does_not_generate_the_event_provider_when_its_generate_flag_is_false(): void
     {
         $this->app['config']->set('modules.paths.generator.event-provider.generate', false);
 
@@ -910,7 +910,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertStringContainsString('RouteServiceProvider::class', $content);
     }
 
-    public function test_it_generate_module_when_provider_is_enable_and_route_and_event_providers_are_disable()
+    public function test_it_generate_module_when_provider_is_enable_and_route_and_event_providers_are_disable(): void
     {
         $this->app['config']->set('modules.paths.generator.provider.generate', true);
         $this->app['config']->set('modules.paths.generator.route-provider.generate', false);
@@ -932,7 +932,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertStringContainsString('protected array $providers = [];', $content);
     }
 
-    public function test_it_generate_module_when_provider_is_disable_and_route_provider_is_disable()
+    public function test_it_generate_module_when_provider_is_disable_and_route_provider_is_disable(): void
     {
         $this->app['config']->set('modules.paths.generator.provider.generate', false);
         $this->app['config']->set('modules.paths.generator.route-provider.generate', false);
@@ -951,7 +951,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertStringNotContainsString('Modules\Blog\Providers\BlogServiceProvider', $content);
     }
 
-    public function test_it_can_set_author_details()
+    public function test_it_can_set_author_details(): void
     {
         $code = $this->artisan(
             'module:make',
@@ -972,7 +972,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_fires_events_when_module_created()
+    public function test_it_fires_events_when_module_created(): void
     {
         $module_name = 'Blog';
         Event::fake();
@@ -985,7 +985,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         Event::assertDispatched(sprintf('modules.%s.'.ModuleEvent::CREATED, strtolower($module_name)));
     }
 
-    public function test_it_generates_studly_module_and_fires_created_event_from_kebab_case_name()
+    public function test_it_generates_studly_module_and_fires_created_event_from_kebab_case_name(): void
     {
         Event::fake();
 
@@ -1000,7 +1000,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         Event::assertDispatched('modules.zzprobemod.'.ModuleEvent::CREATED);
     }
 
-    public function test_it_fires_events_when_multi_module_created()
+    public function test_it_fires_events_when_multi_module_created(): void
     {
         Event::fake();
 
@@ -1020,7 +1020,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         }
     }
 
-    public function test_it_fails_when_class_generator_paths_are_outside_the_app_folder()
+    public function test_it_fails_when_class_generator_paths_are_outside_the_app_folder(): void
     {
         $this->app['config']->set('modules.paths.app_folder', 'domain/');
 
@@ -1047,7 +1047,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertArrayNotHasKey('Blog', $statuses);
     }
 
-    public function test_it_checks_class_generator_paths_with_an_explicit_namespace_or_generation_disabled()
+    public function test_it_checks_class_generator_paths_with_an_explicit_namespace_or_generation_disabled(): void
     {
         $this->app['config']->set('modules.paths.app_folder', 'domain/');
         $this->moveClassGeneratorPathsTo('domain');
@@ -1064,7 +1064,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertDirectoryDoesNotExist($this->modulePath);
     }
 
-    public function test_it_does_not_overwrite_an_existing_module_with_force_when_generator_paths_are_outside_the_app_folder()
+    public function test_it_does_not_overwrite_an_existing_module_with_force_when_generator_paths_are_outside_the_app_folder(): void
     {
         $this->artisan('module:make', ['name' => ['Blog']]);
         $this->app['config']->set('modules.paths.app_folder', 'domain/');
@@ -1075,7 +1075,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertFileExists($this->modulePath.'/app/Providers/BlogServiceProvider.php');
     }
 
-    public function test_it_generates_module_when_class_generator_paths_are_inside_a_custom_app_folder()
+    public function test_it_generates_module_when_class_generator_paths_are_inside_a_custom_app_folder(): void
     {
         $this->app['config']->set('modules.paths.app_folder', 'domain/');
         $this->moveClassGeneratorPathsTo('domain');
@@ -1093,7 +1093,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertSame('domain/', $composer['autoload']['psr-4']['Modules\\Blog\\']);
     }
 
-    public function test_it_generates_module_in_a_custom_app_folder_without_a_health_generator_path()
+    public function test_it_generates_module_in_a_custom_app_folder_without_a_health_generator_path(): void
     {
         // An application config built before the health indicator generator existed: every
         // class generator path it knew is moved under the app folder, "health" is not set.
@@ -1106,7 +1106,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertFileExists($this->modulePath.'/domain/Providers/BlogServiceProvider.php');
     }
 
-    public function test_it_checks_a_configured_health_generator_path()
+    public function test_it_checks_a_configured_health_generator_path(): void
     {
         $this->app['config']->set('modules.paths.app_folder', 'domain/');
         $this->moveClassGeneratorPathsTo('domain');
@@ -1119,7 +1119,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertDirectoryDoesNotExist($this->modulePath);
     }
 
-    public function test_it_fails_when_the_app_folder_is_empty_and_class_generator_paths_keep_the_app_prefix()
+    public function test_it_fails_when_the_app_folder_is_empty_and_class_generator_paths_keep_the_app_prefix(): void
     {
         // The namespace of "app/Providers" is App\Providers, but the composer.json maps
         // the module namespace to the module root, so PSR-4 looks in App/Providers.
@@ -1142,7 +1142,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertFalse($this->repository->has('Blog'));
     }
 
-    public function test_it_fails_when_the_app_folder_is_empty_and_a_class_generator_path_is_not_studly_case()
+    public function test_it_fails_when_the_app_folder_is_empty_and_a_class_generator_path_is_not_studly_case(): void
     {
         $this->app['config']->set('modules.paths.app_folder', '');
         $this->moveClassGeneratorPathsTo('');
@@ -1157,7 +1157,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertDirectoryDoesNotExist($this->modulePath);
     }
 
-    public function test_it_generates_module_when_the_app_folder_is_empty_and_class_generator_paths_are_studly_case()
+    public function test_it_generates_module_when_the_app_folder_is_empty_and_class_generator_paths_are_studly_case(): void
     {
         $this->app['config']->set('modules.paths.app_folder', '');
         $this->moveClassGeneratorPathsTo('');
@@ -1178,7 +1178,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertSame('', $composer['autoload']['psr-4']['Modules\\Blog\\']);
     }
 
-    public function test_it_does_not_check_generator_paths_when_the_composer_stub_does_not_use_the_app_folder()
+    public function test_it_does_not_check_generator_paths_when_the_composer_stub_does_not_use_the_app_folder(): void
     {
         // An older published composer.stub that maps the module namespace to the module root.
         $stubsPath = base_path('stubs/legacy-composer-stub');
@@ -1205,7 +1205,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertSame('', $composer['autoload']['psr-4']['Modules\\Blog\\']);
     }
 
-    public function test_it_does_not_check_generator_paths_when_no_composer_json_is_generated()
+    public function test_it_does_not_check_generator_paths_when_no_composer_json_is_generated(): void
     {
         $files = $this->app['config']->get('modules.stubs.files');
         unset($files['composer']);
@@ -1219,7 +1219,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertFileDoesNotExist($this->modulePath.'/composer.json');
     }
 
-    public function test_it_does_not_check_generator_paths_for_a_plain_module()
+    public function test_it_does_not_check_generator_paths_for_a_plain_module(): void
     {
         $this->app['config']->set('modules.paths.generator.model', ['path' => 'Entities', 'generate' => true]);
 
@@ -1245,7 +1245,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         }
     }
 
-    public function test_it_fails_without_a_name_in_non_interactive_mode()
+    public function test_it_fails_without_a_name_in_non_interactive_mode(): void
     {
         $this->expectException(RuntimeException::class);
         $this->expectExceptionMessage('Not enough arguments (missing: "name").');
@@ -1253,7 +1253,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->artisan('module:make', ['--no-interaction' => true]);
     }
 
-    public function test_it_prompts_for_the_name_in_interactive_mode()
+    public function test_it_prompts_for_the_name_in_interactive_mode(): void
     {
         $this->mockConsoleOutput = true;
 
@@ -1279,7 +1279,7 @@ class ModuleMakeCommandTest extends BaseTestCase
     }
 
     #[DataProvider('invalidModuleNames')]
-    public function test_it_rejects_module_names_that_are_not_valid_identifiers(string $name)
+    public function test_it_rejects_module_names_that_are_not_valid_identifiers(string $name): void
     {
         $before = $this->modulesFiles();
 
@@ -1303,7 +1303,7 @@ class ModuleMakeCommandTest extends BaseTestCase
     }
 
     #[DataProvider('acceptedModuleNames')]
-    public function test_it_accepts_names_that_studly_case_to_valid_identifiers(string $name, string $studly)
+    public function test_it_accepts_names_that_studly_case_to_valid_identifiers(string $name, string $studly): void
     {
         $code = $this->artisan('module:make', ['name' => [$name]]);
 
@@ -1311,7 +1311,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertFileExists(base_path("modules/{$studly}/module.json"));
     }
 
-    public function test_it_still_creates_valid_modules_next_to_a_rejected_name()
+    public function test_it_still_creates_valid_modules_next_to_a_rejected_name(): void
     {
         $code = $this->artisan('module:make', ['name' => ['../Evil', 'Blog']]);
 
@@ -1335,7 +1335,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         return array_map(fn (SplFileInfo $file) => $file->getPathname(), $this->finder->allFiles($modulesPath, true));
     }
 
-    public function test_it_generates_valid_json_and_routes_with_a_nested_module_namespace()
+    public function test_it_generates_valid_json_and_routes_with_a_nested_module_namespace(): void
     {
         $this->app['config']->set('modules.namespace', 'App\Modules');
 
@@ -1362,7 +1362,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         }
     }
 
-    public function test_it_escapes_replacements_by_output_format_in_published_stubs()
+    public function test_it_escapes_replacements_by_output_format_in_published_stubs(): void
     {
         $this->app['config']->set('modules.namespace', 'App\Modules');
         $this->app['config']->set('modules.stubs.replacements.views/index', ['MODULE_NAMESPACE', 'STUDLY_NAME']);
@@ -1384,7 +1384,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertSame('App\Modules\Blog', $package['namespace']);
     }
 
-    public function test_it_generates_a_plain_module_with_valid_json_and_no_providers()
+    public function test_it_generates_a_plain_module_with_valid_json_and_no_providers(): void
     {
         $code = $this->artisan('module:make', ['name' => ['Blog'], '--plain' => true]);
 
@@ -1398,7 +1398,7 @@ class ModuleMakeCommandTest extends BaseTestCase
         $this->assertStringContainsString('    "providers": [],', $content);
     }
 
-    public function test_it_keeps_user_listed_providers_in_a_plain_module()
+    public function test_it_keeps_user_listed_providers_in_a_plain_module(): void
     {
         $this->app['config']->set('modules.paths.generator.provider', ['path' => 'Base/Providers', 'generate' => true]);
 
@@ -1426,7 +1426,7 @@ STUB);
         $this->assertSame(['Acme\Shared\SharedServiceProvider'], $json['providers']);
     }
 
-    public function test_it_generates_valid_json_with_no_providers_when_provider_generation_is_disabled()
+    public function test_it_generates_valid_json_with_no_providers_when_provider_generation_is_disabled(): void
     {
         $this->app['config']->set('modules.paths.generator.provider.generate', false);
 
@@ -1441,7 +1441,7 @@ STUB);
         $this->assertSame('blog', $json['alias']);
     }
 
-    public function test_it_generates_a_module_without_stub_warnings_for_the_default_config()
+    public function test_it_generates_a_module_without_stub_warnings_for_the_default_config(): void
     {
         $code = $this->artisan('module:make', ['name' => ['Blog']]);
 
@@ -1452,7 +1452,7 @@ STUB);
         $this->assertStringNotContainsString('ERROR', $output);
     }
 
-    public function test_it_warns_about_an_unknown_replacement_key_and_still_generates_the_module()
+    public function test_it_warns_about_an_unknown_replacement_key_and_still_generates_the_module(): void
     {
         $this->app['config']->set('modules.stubs.replacements.views/index', ['LOWER_NAME', 'NOT_A_REAL_KEY']);
 
@@ -1466,7 +1466,7 @@ STUB);
         $this->assertFileExists($this->modulePath.'/'.config('modules.stubs.files.views/index'));
     }
 
-    public function test_it_warns_about_unreplaced_tokens_in_a_rendered_stub()
+    public function test_it_warns_about_unreplaced_tokens_in_a_rendered_stub(): void
     {
         $this->app['config']->set('modules.stubs.replacements.views/master', ['STUDLY_NAME', 'KEBAB_NAME']);
 
@@ -1479,7 +1479,7 @@ STUB);
         );
     }
 
-    public function test_it_fails_without_writing_when_a_custom_replacement_renders_invalid_composer_json()
+    public function test_it_fails_without_writing_when_a_custom_replacement_renders_invalid_composer_json(): void
     {
         $this->useQuotedReplacementFor('composer', 'VENDOR');
 
@@ -1494,7 +1494,7 @@ STUB);
         $this->assertModuleWasNotCreated('Blog');
     }
 
-    public function test_it_fails_without_writing_when_a_custom_replacement_renders_invalid_module_json()
+    public function test_it_fails_without_writing_when_a_custom_replacement_renders_invalid_module_json(): void
     {
         $this->useQuotedReplacementFor('json', 'LOWER_NAME');
 
@@ -1506,7 +1506,7 @@ STUB);
         $this->assertModuleWasNotCreated('Blog');
     }
 
-    public function test_it_fails_without_writing_for_a_plain_module_with_an_invalid_json_stub()
+    public function test_it_fails_without_writing_for_a_plain_module_with_an_invalid_json_stub(): void
     {
         $this->useQuotedReplacementFor('json', 'LOWER_NAME');
 
@@ -1517,7 +1517,7 @@ STUB);
         $this->assertModuleWasNotCreated('Blog');
     }
 
-    public function test_it_leaves_an_existing_module_untouched_with_force_when_a_json_stub_is_invalid()
+    public function test_it_leaves_an_existing_module_untouched_with_force_when_a_json_stub_is_invalid(): void
     {
         $this->artisan('module:make', ['name' => ['Blog']]);
         $composer = $this->finder->get($this->modulePath.'/composer.json');
@@ -1537,7 +1537,7 @@ STUB);
         $this->assertTrue($this->repository->has('Blog'));
     }
 
-    public function test_it_does_not_fire_the_creating_event_when_a_json_stub_is_invalid()
+    public function test_it_does_not_fire_the_creating_event_when_a_json_stub_is_invalid(): void
     {
         Event::fake();
         $this->useQuotedReplacementFor('composer', 'VENDOR');
@@ -1548,7 +1548,7 @@ STUB);
         Event::assertNotDispatched('modules.blog.'.ModuleEvent::CREATING);
     }
 
-    public function test_it_does_not_run_composer_dump_autoload_when_no_module_was_generated()
+    public function test_it_does_not_run_composer_dump_autoload_when_no_module_was_generated(): void
     {
         Process::fake();
         $this->useQuotedReplacementFor('composer', 'VENDOR');
@@ -1560,7 +1560,7 @@ STUB);
         Process::assertNothingRan();
     }
 
-    public function test_it_runs_composer_dump_autoload_when_at_least_one_module_was_generated()
+    public function test_it_runs_composer_dump_autoload_when_at_least_one_module_was_generated(): void
     {
         Process::fake();
 
@@ -1571,7 +1571,7 @@ STUB);
         Process::assertRan('composer dump-autoload');
     }
 
-    public function test_it_fails_when_composer_dump_autoload_fails()
+    public function test_it_fails_when_composer_dump_autoload_fails(): void
     {
         Process::fake([
             '*dump-autoload*' => Process::result(

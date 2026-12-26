@@ -19,7 +19,7 @@ class ComposerUpdateCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_moves_the_legacy_app_namespace_to_the_module_namespace()
+    public function test_it_moves_the_legacy_app_namespace_to_the_module_namespace(): void
     {
         $this->setAutoload(['Modules\\Blog\\App\\' => 'app/', 'Modules\\Blog\\Database\\Seeders\\' => 'database/seeders/']);
 
@@ -32,7 +32,7 @@ class ComposerUpdateCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_uses_the_configured_module_namespace()
+    public function test_it_uses_the_configured_module_namespace(): void
     {
         $this->app['config']->set('modules.namespace', 'Domains');
         $this->setAutoload(['Domains\\Blog\\App\\' => 'app/']);
@@ -42,7 +42,7 @@ class ComposerUpdateCommandTest extends BaseTestCase
         $this->assertSame(['Domains\\Blog\\' => 'app/'], $this->getAutoload());
     }
 
-    public function test_it_keeps_the_folder_of_the_legacy_entry()
+    public function test_it_keeps_the_folder_of_the_legacy_entry(): void
     {
         $this->app['config']->set('modules.paths.app_folder', 'src/');
         $this->setAutoload(['Modules\\Blog\\Src\\' => 'src/']);
@@ -52,7 +52,7 @@ class ComposerUpdateCommandTest extends BaseTestCase
         $this->assertSame(['Modules\\Blog\\' => 'src/'], $this->getAutoload());
     }
 
-    public function test_it_leaves_an_up_to_date_autoload_unchanged()
+    public function test_it_leaves_an_up_to_date_autoload_unchanged(): void
     {
         $this->setAutoload(['Modules\\Blog\\' => 'app/']);
 
@@ -61,7 +61,7 @@ class ComposerUpdateCommandTest extends BaseTestCase
         $this->assertSame(['Modules\\Blog\\' => 'app/'], $this->getAutoload());
     }
 
-    public function test_it_keeps_the_formatting_of_composer_json()
+    public function test_it_keeps_the_formatting_of_composer_json(): void
     {
         file_put_contents($this->composerPath(), <<<'JSON'
 {

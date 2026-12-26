@@ -36,7 +36,7 @@ class ObserverMakeCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_makes_observer()
+    public function test_it_makes_observer(): void
     {
         $code = $this->artisan('module:make-observer', ['name' => 'Post', 'module' => 'Blog']);
 
@@ -47,7 +47,7 @@ class ObserverMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_returns_an_error_when_the_observer_already_exists()
+    public function test_it_returns_an_error_when_the_observer_already_exists(): void
     {
         $this->artisan('module:make-observer', ['name' => 'Post', 'module' => 'Blog']);
         $code = $this->artisan('module:make-observer', ['name' => 'Post', 'module' => 'Blog']);

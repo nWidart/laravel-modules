@@ -50,7 +50,7 @@ class MigrateRollbackCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_rolls_back_the_module_migrations()
+    public function test_it_rolls_back_the_module_migrations(): void
     {
         $this->mockConsoleOutput = true;
         $this->artisan('module:migrate-rollback', ['module' => ['Blog']])
@@ -60,7 +60,7 @@ class MigrateRollbackCommandTest extends BaseTestCase
         $this->assertFalse($this->migrationIsLogged());
     }
 
-    public function test_it_only_shows_the_queries_when_pretending()
+    public function test_it_only_shows_the_queries_when_pretending(): void
     {
         $this->mockConsoleOutput = true;
         $this->artisan('module:migrate-rollback', ['module' => ['Blog'], '--pretend' => true])
@@ -72,7 +72,7 @@ class MigrateRollbackCommandTest extends BaseTestCase
         $this->assertTrue($this->migrationIsLogged());
     }
 
-    public function test_it_rolls_back_the_migrations_on_the_selected_database()
+    public function test_it_rolls_back_the_migrations_on_the_selected_database(): void
     {
         $this->app[Kernel::class]->call('module:migrate', ['module' => ['Blog'], '--database' => 'tenant']);
         $this->assertTrue(Schema::connection('tenant')->hasTable('blog_posts'));
@@ -88,7 +88,7 @@ class MigrateRollbackCommandTest extends BaseTestCase
         $this->assertSame('sqlite', DB::getDefaultConnection());
     }
 
-    public function test_it_restores_the_default_connection_when_a_migration_fails()
+    public function test_it_restores_the_default_connection_when_a_migration_fails(): void
     {
         $this->app['files']->put(base_path('modules/Blog/database/migrations/2020_01_02_000000_fail_on_rollback.php'), <<<'PHP'
 <?php
@@ -118,7 +118,7 @@ PHP);
         $this->assertSame('sqlite', DB::getDefaultConnection());
     }
 
-    public function test_it_runs_nothing_on_any_connection_when_pretending_on_another_database()
+    public function test_it_runs_nothing_on_any_connection_when_pretending_on_another_database(): void
     {
         $this->app[Kernel::class]->call('module:migrate', ['module' => ['Blog'], '--database' => 'tenant']);
         $this->assertTrue(Schema::connection('tenant')->hasTable('blog_posts'));
@@ -135,7 +135,7 @@ PHP);
         $this->assertSame('sqlite', DB::getDefaultConnection());
     }
 
-    public function test_it_does_nothing_in_production_when_the_confirmation_is_declined()
+    public function test_it_does_nothing_in_production_when_the_confirmation_is_declined(): void
     {
         $this->inProduction();
 
@@ -148,7 +148,7 @@ PHP);
         $this->assertTrue($this->migrationIsLogged());
     }
 
-    public function test_it_rolls_back_in_production_after_the_confirmation()
+    public function test_it_rolls_back_in_production_after_the_confirmation(): void
     {
         $this->inProduction();
 
@@ -161,7 +161,7 @@ PHP);
         $this->assertFalse($this->migrationIsLogged());
     }
 
-    public function test_it_rolls_back_in_production_without_prompting_when_forced()
+    public function test_it_rolls_back_in_production_without_prompting_when_forced(): void
     {
         $this->inProduction();
 
@@ -173,7 +173,7 @@ PHP);
         $this->assertFalse($this->migrationIsLogged());
     }
 
-    public function test_it_rolls_back_all_modules_in_descending_priority()
+    public function test_it_rolls_back_all_modules_in_descending_priority(): void
     {
         $this->createModule('Shop');
         $this->writeMigration(base_path('modules/Shop/database/migrations'), 'shop_orders');
@@ -195,7 +195,7 @@ PHP);
         );
     }
 
-    public function test_it_rolls_back_every_module_with_all_without_interaction()
+    public function test_it_rolls_back_every_module_with_all_without_interaction(): void
     {
         $this->mockConsoleOutput = true;
         $this->artisan('module:migrate-rollback', ['--all' => true, '--no-interaction' => true])
@@ -205,7 +205,7 @@ PHP);
         $this->assertFalse($this->migrationIsLogged());
     }
 
-    public function test_it_rolls_back_a_failing_down_inside_a_transaction()
+    public function test_it_rolls_back_a_failing_down_inside_a_transaction(): void
     {
         $this->supportSchemaTransactions();
         $this->writeFailingRollback(withinTransaction: true);
@@ -222,7 +222,7 @@ PHP);
         $this->assertTrue(Schema::hasTable('blog_tags'));
     }
 
-    public function test_it_does_not_use_a_transaction_when_the_migration_opts_out()
+    public function test_it_does_not_use_a_transaction_when_the_migration_opts_out(): void
     {
         $this->supportSchemaTransactions();
         $this->writeFailingRollback(withinTransaction: false);
@@ -239,7 +239,7 @@ PHP);
         $this->assertFalse(Schema::hasTable('blog_tags'));
     }
 
-    public function test_it_fails_without_a_module_when_not_interactive()
+    public function test_it_fails_without_a_module_when_not_interactive(): void
     {
         $code = $this->artisan('module:migrate-rollback', ['--no-interaction' => true]);
 
@@ -284,7 +284,7 @@ return new class extends Migration
 PHP);
     }
 
-    public function test_it_rolls_back_nothing_when_a_module_does_not_exist()
+    public function test_it_rolls_back_nothing_when_a_module_does_not_exist(): void
     {
         $code = $this->artisan('module:migrate-rollback', ['module' => ['Blog', 'Typo']]);
 
@@ -295,7 +295,7 @@ PHP);
     }
 
     #[DataProvider('subpaths')]
-    public function test_it_rolls_back_the_migrations_of_the_given_subpath(string $subpath)
+    public function test_it_rolls_back_the_migrations_of_the_given_subpath(string $subpath): void
     {
         $this->writeMigration(base_path('modules/Blog/database/migrations/v2'), 'blog_tags');
         $this->app[Kernel::class]->call('module:migrate', ['module' => ['Blog'], '--subpath' => 'v2']);
@@ -318,7 +318,7 @@ PHP);
         ];
     }
 
-    public function test_it_fails_when_the_subpath_does_not_exist()
+    public function test_it_fails_when_the_subpath_does_not_exist(): void
     {
         $code = $this->artisan('module:migrate-rollback', ['module' => ['Blog'], '--subpath' => 'missing']);
 
@@ -330,7 +330,7 @@ PHP);
         $this->assertTrue(Schema::hasTable('blog_posts'));
     }
 
-    public function test_it_rolls_back_the_migrations_of_a_path_registered_inside_the_module()
+    public function test_it_rolls_back_the_migrations_of_a_path_registered_inside_the_module(): void
     {
         $extra = base_path('modules/Blog/database/migrations/feature-flags');
         $this->writeMigration($extra, 'feature_flags');
@@ -347,7 +347,7 @@ PHP);
         $this->assertTrue($this->migrationIsLogged());
     }
 
-    public function test_it_rolls_back_a_migration_file_registered_inside_the_module()
+    public function test_it_rolls_back_a_migration_file_registered_inside_the_module(): void
     {
         $extra = base_path('modules/Blog/database/migrations/feature-flags');
         $this->writeMigration($extra, 'feature_flags');
@@ -362,7 +362,7 @@ PHP);
         $this->assertTrue(Schema::hasTable('blog_posts'));
     }
 
-    public function test_it_does_not_roll_back_registered_paths_outside_the_module()
+    public function test_it_does_not_roll_back_registered_paths_outside_the_module(): void
     {
         $extra = base_path('modules/Blog/database/migrations/feature-flags');
         $sibling = base_path('modules/BlogExtra/database/migrations');

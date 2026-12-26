@@ -36,7 +36,7 @@ class ExceptionMakeCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_generates_a_new_exception_class()
+    public function test_it_generates_a_new_exception_class(): void
     {
         $code = $this->artisan('module:make-exception', ['name' => 'MyException', 'module' => 'Blog']);
 
@@ -44,7 +44,7 @@ class ExceptionMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_a_new_exception_class_can_override_with_force_option()
+    public function test_it_generates_a_new_exception_class_can_override_with_force_option(): void
     {
         $this->artisan('module:make-exception', ['name' => 'MyException', 'module' => 'Blog']);
         $code = $this->artisan('module:make-exception', ['name' => 'MyException', 'module' => 'Blog', '--force' => true]);
@@ -53,7 +53,7 @@ class ExceptionMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_a_new_exception_class_can_use_render_option()
+    public function test_it_generates_a_new_exception_class_can_use_render_option(): void
     {
         $code = $this->artisan('module:make-exception', ['name' => 'MyException', 'module' => 'Blog', '--render' => true]);
 
@@ -61,7 +61,7 @@ class ExceptionMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_a_new_exception_class_can_use_report_option()
+    public function test_it_generates_a_new_exception_class_can_use_report_option(): void
     {
         $code = $this->artisan('module:make-exception', ['name' => 'MyException', 'module' => 'Blog', '--report' => true]);
 
@@ -69,7 +69,7 @@ class ExceptionMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_a_new_exception_class_can_use_report_and_render_option()
+    public function test_it_generates_a_new_exception_class_can_use_report_and_render_option(): void
     {
         $code = $this->artisan('module:make-exception', ['name' => 'MyException', 'module' => 'Blog', '--report' => true, '--render' => true]);
 
@@ -77,7 +77,7 @@ class ExceptionMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generated_correct_file_with_content()
+    public function test_it_generated_correct_file_with_content(): void
     {
         $code = $this->artisan('module:make-exception', ['name' => 'MyException', 'module' => 'Blog']);
 
@@ -87,7 +87,7 @@ class ExceptionMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_can_generate_a_exception_in_sub_namespace_in_correct_folder()
+    public function test_it_can_generate_a_exception_in_sub_namespace_in_correct_folder(): void
     {
         $code = $this->artisan('module:make-exception', ['name' => 'Api\\MyException', 'module' => 'Blog']);
 
@@ -95,7 +95,7 @@ class ExceptionMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_can_generate_a_exception_in_sub_namespace_with_correct_generated_file()
+    public function test_it_can_generate_a_exception_in_sub_namespace_with_correct_generated_file(): void
     {
         $code = $this->artisan('module:make-exception', ['name' => 'Api\\MyException', 'module' => 'Blog']);
 
@@ -105,7 +105,7 @@ class ExceptionMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_can_change_the_default_namespace()
+    public function test_it_can_change_the_default_namespace(): void
     {
         $this->app['config']->set('modules.paths.generator.exceptions.path', 'app/Domain/Exceptions');
 
@@ -118,7 +118,7 @@ class ExceptionMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_can_change_the_default_namespace_specific()
+    public function test_it_can_change_the_default_namespace_specific(): void
     {
         $this->app['config']->set('modules.paths.generator.exceptions.namespace', 'Support\\Exceptions');
 
@@ -131,7 +131,7 @@ class ExceptionMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_derives_the_namespace_from_a_path_in_a_custom_app_folder()
+    public function test_it_derives_the_namespace_from_a_path_in_a_custom_app_folder(): void
     {
         $this->app['config']->set('modules.paths.app_folder', 'src/');
         $this->app['config']->set('modules.paths.generator.exceptions.path', 'src/Domain/Exceptions');

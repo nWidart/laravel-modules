@@ -51,7 +51,7 @@ class GeneratorJsonResultTest extends BaseTestCase
      * @param  array<string, bool>  $options
      */
     #[DataProvider('moduleTypes')]
-    public function test_module_make_json_lists_the_files_it_created(array $options)
+    public function test_module_make_json_lists_the_files_it_created(array $options): void
     {
         $before = $this->listing(base_path('modules'));
 
@@ -78,7 +78,7 @@ class GeneratorJsonResultTest extends BaseTestCase
         $this->assertEqualsCanonicalizing($created, $paths);
     }
 
-    public function test_module_make_force_json_deletes_the_module_and_creates_its_files_again()
+    public function test_module_make_force_json_deletes_the_module_and_creates_its_files_again(): void
     {
         $this->createModule('Blog');
         $this->artisan('module:make-model', ['model' => 'Post', 'module' => 'Blog']);
@@ -113,7 +113,7 @@ class GeneratorJsonResultTest extends BaseTestCase
         $this->assertEqualsCanonicalizing($this->files($after), array_column($files, 'path'));
     }
 
-    public function test_module_make_json_for_an_existing_module_reports_the_error()
+    public function test_module_make_json_for_an_existing_module_reports_the_error(): void
     {
         $this->createModule('Blog');
 
@@ -123,7 +123,7 @@ class GeneratorJsonResultTest extends BaseTestCase
         $this->assertSame(['command' => 'module:make', 'dry_run' => false, 'files' => [], 'errors' => ['Module [Blog] already exists!']], $document);
     }
 
-    public function test_model_all_json_with_an_existing_file_reports_each_result()
+    public function test_model_all_json_with_an_existing_file_reports_each_result(): void
     {
         $this->createModule('Blog');
         $this->createModule('Shop');
@@ -149,7 +149,7 @@ class GeneratorJsonResultTest extends BaseTestCase
         $this->assertSame([], $this->changedFiles($before, $after), 'The existing file was changed.');
     }
 
-    public function test_model_all_force_json_reports_every_existing_file_replaced()
+    public function test_model_all_force_json_reports_every_existing_file_replaced(): void
     {
         $this->createModule('Blog');
         $this->artisan('module:make-model', ['model' => 'Post', 'module' => 'Blog', '--all' => true]);
@@ -175,7 +175,7 @@ class GeneratorJsonResultTest extends BaseTestCase
         }
     }
 
-    public function test_force_reports_a_replaced_file()
+    public function test_force_reports_a_replaced_file(): void
     {
         $this->createModule('Blog');
         $this->artisan('module:make-model', ['model' => 'Post', 'module' => 'Blog']);
@@ -187,7 +187,7 @@ class GeneratorJsonResultTest extends BaseTestCase
         $this->assertSame([['path' => $model, 'exists' => true, 'action' => 'replace', 'result' => 'replaced']], $document['files']);
     }
 
-    public function test_a_write_that_returns_false_is_reported_as_failed()
+    public function test_a_write_that_returns_false_is_reported_as_failed(): void
     {
         $failing = base_path('modules/Blog/routes/web.php');
 
@@ -210,7 +210,7 @@ class GeneratorJsonResultTest extends BaseTestCase
         $this->assertFileDoesNotExist($failing);
     }
 
-    public function test_a_write_that_throws_is_reported_as_failed_and_the_exception_is_kept()
+    public function test_a_write_that_throws_is_reported_as_failed_and_the_exception_is_kept(): void
     {
         $this->createModule('Blog');
         $this->readOnly = $this->getModuleAppPath('Blog').'/Models';
@@ -234,7 +234,7 @@ class GeneratorJsonResultTest extends BaseTestCase
         $this->assertFileDoesNotExist($model);
     }
 
-    public function test_composer_dump_autoload_failure_is_in_the_errors()
+    public function test_composer_dump_autoload_failure_is_in_the_errors(): void
     {
         Process::fake([
             '*dump-autoload*' => Process::result(
@@ -253,7 +253,7 @@ class GeneratorJsonResultTest extends BaseTestCase
         $this->assertNotEmpty($document['files']);
     }
 
-    public function test_stdout_has_only_the_json_line_and_messages_go_to_stderr()
+    public function test_stdout_has_only_the_json_line_and_messages_go_to_stderr(): void
     {
         Process::fake();
 
@@ -272,7 +272,7 @@ class GeneratorJsonResultTest extends BaseTestCase
         $this->assertStringContainsString("\e[", $stderr);
     }
 
-    public function test_the_health_indicator_hint_goes_to_stderr()
+    public function test_the_health_indicator_hint_goes_to_stderr(): void
     {
         $this->createModule('Blog');
 
@@ -286,7 +286,7 @@ class GeneratorJsonResultTest extends BaseTestCase
         $this->assertCount(1, json_decode($output->stdout(), true, flags: JSON_THROW_ON_ERROR)['files']);
     }
 
-    public function test_text_output_is_unchanged_without_json()
+    public function test_text_output_is_unchanged_without_json(): void
     {
         $this->createModule('Blog');
 
@@ -310,7 +310,7 @@ class GeneratorJsonResultTest extends BaseTestCase
     }
 
     #[DataProvider('generators')]
-    public function test_every_generator_reports_the_files_it_wrote(string $command)
+    public function test_every_generator_reports_the_files_it_wrote(string $command): void
     {
         $this->createModule('Blog');
         $this->createModule('Shop');

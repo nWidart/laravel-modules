@@ -36,7 +36,7 @@ class ModulesHealthIndicatorTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_is_up_and_lists_enabled_and_disabled_modules()
+    public function test_it_is_up_and_lists_enabled_and_disabled_modules(): void
     {
         $health = $this->app->make(ModulesHealthIndicator::class)->health();
 
@@ -49,7 +49,7 @@ class ModulesHealthIndicatorTest extends BaseTestCase
         ], $health->details);
     }
 
-    public function test_it_is_down_when_an_enabled_module_is_not_on_disk()
+    public function test_it_is_down_when_an_enabled_module_is_not_on_disk(): void
     {
         $this->app[ActivatorInterface::class]->setActiveByName('Ghost', true);
 
@@ -65,7 +65,7 @@ class ModulesHealthIndicatorTest extends BaseTestCase
         ], $health->details);
     }
 
-    public function test_a_disabled_module_that_is_not_on_disk_does_not_change_the_status()
+    public function test_a_disabled_module_that_is_not_on_disk_does_not_change_the_status(): void
     {
         $this->app[ActivatorInterface::class]->setActiveByName('Ghost', false);
 
@@ -75,7 +75,7 @@ class ModulesHealthIndicatorTest extends BaseTestCase
         $this->assertArrayNotHasKey('Ghost', $health->details['modules']);
     }
 
-    public function test_it_matches_stored_names_case_insensitively_like_the_repository()
+    public function test_it_matches_stored_names_case_insensitively_like_the_repository(): void
     {
         $this->app[ActivatorInterface::class]->setActiveByName('blog', true);
 
@@ -85,7 +85,7 @@ class ModulesHealthIndicatorTest extends BaseTestCase
         $this->assertSame(['Blog', 'Shop'], array_keys($health->details['modules']));
     }
 
-    public function test_it_skips_the_missing_module_check_with_an_activator_that_is_not_a_file_activator()
+    public function test_it_skips_the_missing_module_check_with_an_activator_that_is_not_a_file_activator(): void
     {
         $this->app[ActivatorInterface::class]->setActiveByName('Ghost', true);
 
@@ -102,7 +102,7 @@ class ModulesHealthIndicatorTest extends BaseTestCase
         ], $health->details);
     }
 
-    public function test_it_is_down_when_an_enabled_module_folder_is_removed_after_the_scan()
+    public function test_it_is_down_when_an_enabled_module_folder_is_removed_after_the_scan(): void
     {
         $repository = $this->app[RepositoryInterface::class];
         $this->assertCount(2, $repository->all());
@@ -121,7 +121,7 @@ class ModulesHealthIndicatorTest extends BaseTestCase
         ], $health->details);
     }
 
-    public function test_a_disabled_module_folder_removed_after_the_scan_is_left_out()
+    public function test_a_disabled_module_folder_removed_after_the_scan_is_left_out(): void
     {
         $this->assertCount(2, $this->app[RepositoryInterface::class]->all());
 
@@ -133,7 +133,7 @@ class ModulesHealthIndicatorTest extends BaseTestCase
         $this->assertSame(['modules' => ['Blog' => ['enabled' => true]]], $health->details);
     }
 
-    public function test_a_removed_module_folder_is_reported_with_an_activator_that_is_not_a_file_activator()
+    public function test_a_removed_module_folder_is_reported_with_an_activator_that_is_not_a_file_activator(): void
     {
         $this->assertCount(2, $this->app[RepositoryInterface::class]->all());
         $this->app['files']->deleteDirectory($this->getModuleBasePath('Blog'));
@@ -149,7 +149,7 @@ class ModulesHealthIndicatorTest extends BaseTestCase
         ], $health->details);
     }
 
-    public function test_it_is_down_and_lists_the_broken_modules_with_their_error()
+    public function test_it_is_down_and_lists_the_broken_modules_with_their_error(): void
     {
         $this->skipBrokenModules();
 
@@ -165,7 +165,7 @@ class ModulesHealthIndicatorTest extends BaseTestCase
         ], $health->details);
     }
 
-    public function test_a_broken_module_json_shows_the_stored_status_of_its_folder_name()
+    public function test_a_broken_module_json_shows_the_stored_status_of_its_folder_name(): void
     {
         $this->app[ActivatorInterface::class]->setActiveByName('Broken', false);
         $this->skipBrokenModules();
@@ -177,7 +177,7 @@ class ModulesHealthIndicatorTest extends BaseTestCase
         $this->assertArrayHasKey('error', $health->details['modules']['Broken']);
     }
 
-    public function test_an_invalid_module_json_does_not_replace_a_listed_module_with_its_folder_name()
+    public function test_an_invalid_module_json_does_not_replace_a_listed_module_with_its_folder_name(): void
     {
         config(['modules.skip_broken_modules' => true]);
         $this->app['files']->ensureDirectoryExists(base_path('extra-modules/Blog'));
@@ -196,7 +196,7 @@ class ModulesHealthIndicatorTest extends BaseTestCase
         ], $health->details);
     }
 
-    public function test_it_reports_broken_modules_with_a_repository_that_is_not_a_file_repository()
+    public function test_it_reports_broken_modules_with_a_repository_that_is_not_a_file_repository(): void
     {
         $repository = $this->createStub(RepositoryInterface::class);
         $repository->method('all')->willReturn([]);
@@ -213,7 +213,7 @@ class ModulesHealthIndicatorTest extends BaseTestCase
         ], $health->details);
     }
 
-    public function test_file_activator_returns_the_stored_statuses()
+    public function test_file_activator_returns_the_stored_statuses(): void
     {
         $activator = $this->app[ActivatorInterface::class];
         $this->assertInstanceOf(FileActivator::class, $activator);

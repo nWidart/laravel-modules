@@ -37,7 +37,7 @@ class ModelShowCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_resolves_a_short_model_name_to_the_model_of_a_module()
+    public function test_it_resolves_a_short_model_name_to_the_model_of_a_module(): void
     {
         $this->createModel('Webapp', 'Article');
 
@@ -50,7 +50,7 @@ class ModelShowCommandTest extends BaseTestCase
         $this->assertStringContainsString('articles', $output);
     }
 
-    public function test_it_resolves_a_model_name_in_a_subdirectory_of_the_models_directory()
+    public function test_it_resolves_a_model_name_in_a_subdirectory_of_the_models_directory(): void
     {
         $this->createModel('Webapp', 'Admin/Report');
 
@@ -60,7 +60,7 @@ class ModelShowCommandTest extends BaseTestCase
         $this->assertStringContainsString('Modules\\Webapp\\Models\\Admin\\Report', $this->commandOutput());
     }
 
-    public function test_it_shows_a_model_given_by_its_fully_qualified_name()
+    public function test_it_shows_a_model_given_by_its_fully_qualified_name(): void
     {
         $this->createModel('Webapp', 'Comment');
 
@@ -70,7 +70,7 @@ class ModelShowCommandTest extends BaseTestCase
         $this->assertStringContainsString('Modules\\Webapp\\Models\\Comment', $this->commandOutput());
     }
 
-    public function test_it_keeps_a_short_model_name_that_laravel_resolves_in_the_app()
+    public function test_it_keeps_a_short_model_name_that_laravel_resolves_in_the_app(): void
     {
         $this->createModel('Webapp', 'Member', table: false);
 
@@ -100,7 +100,7 @@ class ModelShowCommandTest extends BaseTestCase
         $this->assertStringNotContainsString('Modules\\Webapp\\Models\\Member', $output);
     }
 
-    public function test_it_fails_for_a_model_name_found_in_several_modules_without_interaction()
+    public function test_it_fails_for_a_model_name_found_in_several_modules_without_interaction(): void
     {
         $this->createModule('Shop');
         $this->artisan('module:make-model', ['model' => 'Tag', 'module' => 'Webapp']);
@@ -115,7 +115,7 @@ class ModelShowCommandTest extends BaseTestCase
         );
     }
 
-    public function test_it_asks_which_model_to_show_for_a_model_name_found_in_several_modules()
+    public function test_it_asks_which_model_to_show_for_a_model_name_found_in_several_modules(): void
     {
         $this->createModule('Shop');
         $this->createModel('Webapp', 'Label');
@@ -132,7 +132,7 @@ class ModelShowCommandTest extends BaseTestCase
             ->assertExitCode(0);
     }
 
-    public function test_it_reports_laravels_error_for_an_unknown_model_name()
+    public function test_it_reports_laravels_error_for_an_unknown_model_name(): void
     {
         $code = $this->artisan('module:model-show', ['model' => 'Unknown', '--no-interaction' => true]);
 
@@ -140,7 +140,7 @@ class ModelShowCommandTest extends BaseTestCase
         $this->assertStringContainsString('Target class [App\\Models\\Unknown] does not exist.', $this->commandOutput());
     }
 
-    public function test_it_finds_models_of_a_module_whose_name_contains_the_app_folder()
+    public function test_it_finds_models_of_a_module_whose_name_contains_the_app_folder(): void
     {
         $this->artisan('module:make-model', ['model' => 'Post', 'module' => 'Webapp']);
 
@@ -149,7 +149,7 @@ class ModelShowCommandTest extends BaseTestCase
         $this->assertSame(['Modules\\Webapp\\Models\\Post'], $models->all());
     }
 
-    public function test_it_uses_the_configured_module_namespace()
+    public function test_it_uses_the_configured_module_namespace(): void
     {
         $this->artisan('module:make-model', ['model' => 'Post', 'module' => 'Webapp']);
         $this->app['config']->set('modules.namespace', 'Domains');
@@ -159,7 +159,7 @@ class ModelShowCommandTest extends BaseTestCase
         $this->assertSame(['Domains\\Webapp\\Models\\Post'], $models->all());
     }
 
-    public function test_it_strips_a_custom_app_folder()
+    public function test_it_strips_a_custom_app_folder(): void
     {
         $this->app['config']->set('modules.paths.app_folder', 'src/');
         $this->app['config']->set('modules.paths.generator.model.path', 'src/Models');

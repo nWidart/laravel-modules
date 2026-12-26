@@ -61,7 +61,7 @@ class ModuleTestCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_runs_phpunit_when_there_is_no_artisan_test_and_no_pest()
+    public function test_it_runs_phpunit_when_there_is_no_artisan_test_and_no_pest(): void
     {
         $this->fakeRunner(['Blog' => 0]);
 
@@ -74,7 +74,7 @@ class ModuleTestCommandTest extends BaseTestCase
         Process::assertRan(fn (PendingProcess $process): bool => $process->path === base_path() && $process->timeout === null);
     }
 
-    public function test_it_runs_pest_when_installed()
+    public function test_it_runs_pest_when_installed(): void
     {
         $base = $this->temporaryFolder();
         File::ensureDirectoryExists($base.'/vendor/bin');
@@ -91,7 +91,7 @@ class ModuleTestCommandTest extends BaseTestCase
         Process::assertRan(fn (PendingProcess $process): bool => $process->path === $base);
     }
 
-    public function test_it_runs_artisan_test_when_the_app_has_it()
+    public function test_it_runs_artisan_test_when_the_app_has_it(): void
     {
         $this->registerArtisanTestCommand();
         $this->fakeRunner(['Blog' => 0]);
@@ -104,7 +104,7 @@ class ModuleTestCommandTest extends BaseTestCase
         ], $this->ran);
     }
 
-    public function test_artisan_test_gets_its_own_options_before_the_folder()
+    public function test_artisan_test_gets_its_own_options_before_the_folder(): void
     {
         // artisan test (Collision) passes everything after the first argument to PHPUnit,
         // which rejects --parallel, so the folder must come last.
@@ -119,7 +119,7 @@ class ModuleTestCommandTest extends BaseTestCase
         $this->assertSame([PHP_BINARY, 'artisan', 'test', '--parallel'], array_slice($command, 0, 4));
     }
 
-    public function test_parallel_with_plain_phpunit_fails_without_running_anything()
+    public function test_parallel_with_plain_phpunit_fails_without_running_anything(): void
     {
         Process::fake();
 
@@ -130,7 +130,7 @@ class ModuleTestCommandTest extends BaseTestCase
         Process::assertNothingRan();
     }
 
-    public function test_parallel_with_plain_phpunit_fails_in_json_mode()
+    public function test_parallel_with_plain_phpunit_fails_in_json_mode(): void
     {
         Process::fake();
         $output = new MemoryConsoleOutput;
@@ -143,7 +143,7 @@ class ModuleTestCommandTest extends BaseTestCase
         Process::assertNothingRan();
     }
 
-    public function test_it_returns_the_exit_code_of_the_runner()
+    public function test_it_returns_the_exit_code_of_the_runner(): void
     {
         foreach ([0, 1, 2] as $exitCode) {
             $this->ran = [];
@@ -153,7 +153,7 @@ class ModuleTestCommandTest extends BaseTestCase
         }
     }
 
-    public function test_it_returns_the_first_non_zero_exit_code_and_runs_every_module()
+    public function test_it_returns_the_first_non_zero_exit_code_and_runs_every_module(): void
     {
         $this->fakeRunner(['Blog' => 2, 'Shop' => 1]);
         $this->assertSame(2, $this->artisan('module:test', ['module' => ['Blog', 'Shop']]));
@@ -165,7 +165,7 @@ class ModuleTestCommandTest extends BaseTestCase
         $this->assertCount(2, $this->ran);
     }
 
-    public function test_it_runs_every_module_with_all_including_disabled_ones()
+    public function test_it_runs_every_module_with_all_including_disabled_ones(): void
     {
         $this->repository->find('Shop')->disable();
         $this->fakeRunner(['Blog' => 0, 'Shop' => 0]);
@@ -179,7 +179,7 @@ class ModuleTestCommandTest extends BaseTestCase
         );
     }
 
-    public function test_it_skips_a_module_without_tests_folder()
+    public function test_it_skips_a_module_without_tests_folder(): void
     {
         File::deleteDirectory($this->moduleTestsFolder('Shop'));
         $this->fakeRunner(['Blog' => 0]);
@@ -192,7 +192,7 @@ class ModuleTestCommandTest extends BaseTestCase
         $this->assertSame([$this->moduleTestsFolder('Blog')], $this->ranFolders());
     }
 
-    public function test_a_skipped_module_does_not_fail_the_run()
+    public function test_a_skipped_module_does_not_fail_the_run(): void
     {
         File::deleteDirectory($this->moduleTestsFolder('Shop'));
         Process::fake();
@@ -201,7 +201,7 @@ class ModuleTestCommandTest extends BaseTestCase
         Process::assertNothingRan();
     }
 
-    public function test_text_mode_streams_the_runner_output_to_stdout()
+    public function test_text_mode_streams_the_runner_output_to_stdout(): void
     {
         $this->fakeRunner(['Blog' => 0], output: "PHPUnit 12 by Sebastian Bergmann\n<ok> 3 tests\n");
         $output = new MemoryConsoleOutput;
@@ -212,7 +212,7 @@ class ModuleTestCommandTest extends BaseTestCase
         $this->assertSame('', $output->stderr());
     }
 
-    public function test_json_mode_writes_one_line_with_counts_and_totals()
+    public function test_json_mode_writes_one_line_with_counts_and_totals(): void
     {
         File::deleteDirectory($this->moduleTestsFolder('Shop'));
         $this->fakeRunner(['Blog' => 1], junit: ['tests' => 10, 'failures' => 2, 'errors' => 1, 'skipped' => 3]);
@@ -229,7 +229,7 @@ class ModuleTestCommandTest extends BaseTestCase
         );
     }
 
-    public function test_json_totals_sum_the_modules()
+    public function test_json_totals_sum_the_modules(): void
     {
         $this->fakeRunner(['Blog' => 0, 'Shop' => 2], junit: ['tests' => 5, 'failures' => 1, 'errors' => 0, 'skipped' => 1]);
 
@@ -240,7 +240,7 @@ class ModuleTestCommandTest extends BaseTestCase
         $this->assertSame([0, 2], array_column($document['modules'], 'exit_code'));
     }
 
-    public function test_counts_are_null_when_the_runner_writes_no_junit_report()
+    public function test_counts_are_null_when_the_runner_writes_no_junit_report(): void
     {
         $this->fakeRunner(['Blog' => 255], junit: null);
 
@@ -253,7 +253,7 @@ class ModuleTestCommandTest extends BaseTestCase
         );
     }
 
-    public function test_counts_are_null_when_the_junit_report_cannot_be_parsed()
+    public function test_counts_are_null_when_the_junit_report_cannot_be_parsed(): void
     {
         $this->fakeRunner(['Blog' => 2], junit: '<testsuites><testsuite tests="3"');
 
@@ -264,7 +264,7 @@ class ModuleTestCommandTest extends BaseTestCase
         $this->assertSame(2, $document['exit_code']);
     }
 
-    public function test_counts_are_read_from_a_root_with_attributes()
+    public function test_counts_are_read_from_a_root_with_attributes(): void
     {
         $this->fakeRunner(['Blog' => 0], junit: '<?xml version="1.0"?><testsuites tests="7" failures="0" errors="0" skipped="2"><testsuite name="a" tests="7" failures="0" errors="0" skipped="2"/></testsuites>');
 
@@ -274,7 +274,7 @@ class ModuleTestCommandTest extends BaseTestCase
         $this->assertSame(['passed' => 5, 'failed' => 0, 'skipped' => 2], array_intersect_key($document['modules'][0], array_flip(['passed', 'failed', 'skipped'])));
     }
 
-    public function test_the_junit_report_is_deleted()
+    public function test_the_junit_report_is_deleted(): void
     {
         $this->fakeRunner(['Blog' => 0]);
 
@@ -285,7 +285,7 @@ class ModuleTestCommandTest extends BaseTestCase
         $this->assertFileDoesNotExist($this->junitPaths[0]);
     }
 
-    public function test_json_mode_sends_the_runner_output_and_warnings_to_stderr()
+    public function test_json_mode_sends_the_runner_output_and_warnings_to_stderr(): void
     {
         File::deleteDirectory($this->moduleTestsFolder('Shop'));
         $this->fakeRunner(['Blog' => 0], output: "Runner says hello\n");
@@ -301,7 +301,7 @@ class ModuleTestCommandTest extends BaseTestCase
         $this->assertStringContainsString('Module [Shop] has no tests folder.', $output->stderr());
     }
 
-    public function test_decorated_json_mode_has_no_ansi_codes_on_stdout()
+    public function test_decorated_json_mode_has_no_ansi_codes_on_stdout(): void
     {
         File::deleteDirectory($this->moduleTestsFolder('Shop'));
         $this->fakeRunner(['Blog' => 0], output: "Runner output\n");
@@ -314,7 +314,7 @@ class ModuleTestCommandTest extends BaseTestCase
         $this->assertStringContainsString("\e[", $output->stderr());
     }
 
-    public function test_it_unsets_the_variables_of_the_env_file_for_the_runner()
+    public function test_it_unsets_the_variables_of_the_env_file_for_the_runner(): void
     {
         $folder = $this->temporaryFolder();
         File::put($folder.'/.env', "MODULE_TEST_FROM_DOTENV=local\nAPP_ENV=local\n");
@@ -326,7 +326,7 @@ class ModuleTestCommandTest extends BaseTestCase
         Process::assertRan(fn (PendingProcess $process): bool => $process->environment === ['MODULE_TEST_FROM_DOTENV' => false, 'APP_ENV' => false]);
     }
 
-    public function test_it_keeps_the_environment_without_env_file()
+    public function test_it_keeps_the_environment_without_env_file(): void
     {
         $this->app->useEnvironmentPath($this->temporaryFolder());
         $this->fakeRunner(['Blog' => 0]);

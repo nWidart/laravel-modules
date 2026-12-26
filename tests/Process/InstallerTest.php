@@ -33,7 +33,7 @@ class InstallerTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_clones_and_checks_out_into_a_path_containing_spaces()
+    public function test_it_clones_and_checks_out_into_a_path_containing_spaces(): void
     {
         $destination = $this->tmpDir.DIRECTORY_SEPARATOR.'my modules'.DIRECTORY_SEPARATOR.'Blog';
 
@@ -49,7 +49,7 @@ class InstallerTest extends BaseTestCase
         $this->assertSame(base_path(), $process->getWorkingDirectory());
     }
 
-    public function test_it_checks_out_a_commit_sha()
+    public function test_it_checks_out_a_commit_sha(): void
     {
         $destination = $this->tmpDir.DIRECTORY_SEPARATOR.'Blog';
         $sha = trim($this->git(['rev-parse', 'main'], $this->tmpDir.DIRECTORY_SEPARATOR.'source'));
@@ -64,7 +64,7 @@ class InstallerTest extends BaseTestCase
         $this->assertSame($sha, trim($this->git(['rev-parse', 'HEAD'], $destination)));
     }
 
-    public function test_it_does_not_run_commands_injected_through_the_version()
+    public function test_it_does_not_run_commands_injected_through_the_version(): void
     {
         foreach (["develop;touch {$this->marker}", "develop && touch {$this->marker}", "\$(touch {$this->marker})"] as $i => $version) {
             $process = (new Installer('acme/blog', $version, $this->repoUrl))
@@ -78,7 +78,7 @@ class InstallerTest extends BaseTestCase
         }
     }
 
-    public function test_it_does_not_run_commands_injected_through_the_path()
+    public function test_it_does_not_run_commands_injected_through_the_path(): void
     {
         $destination = $this->tmpDir.DIRECTORY_SEPARATOR."Blog;touch {$this->marker};";
 
@@ -93,7 +93,7 @@ class InstallerTest extends BaseTestCase
         $this->assertFileDoesNotExist($this->marker);
     }
 
-    public function test_it_does_not_run_commands_injected_through_the_repo_url()
+    public function test_it_does_not_run_commands_injected_through_the_repo_url(): void
     {
         // ${IFS} instead of a space, so the URL still passes FILTER_VALIDATE_URL.
         $type = $this->repoUrl.';touch${IFS}'.$this->marker;
@@ -109,7 +109,7 @@ class InstallerTest extends BaseTestCase
         $this->assertFileDoesNotExist($this->marker);
     }
 
-    public function test_git_command_line_contains_no_user_values()
+    public function test_git_command_line_contains_no_user_values(): void
     {
         $process = (new Installer('acme/blog;touch /tmp/pwned', 'main', 'github-https'))
             ->setPath('/var/www/my app/Modules/Blog')
@@ -122,7 +122,7 @@ class InstallerTest extends BaseTestCase
         $this->assertSame('main', $process->getEnv()['MODULE_BRANCH']);
     }
 
-    public function test_subtree_command_line_contains_no_user_values()
+    public function test_subtree_command_line_contains_no_user_values(): void
     {
         $process = (new Installer('acme/blog', 'main;touch /tmp/pwned', 'deploy@git.example.com', true))
             ->setPath('Modules/Blog')
@@ -139,7 +139,7 @@ class InstallerTest extends BaseTestCase
         ], $process->getEnv());
     }
 
-    public function test_it_rejects_a_version_that_git_would_parse_as_an_option()
+    public function test_it_rejects_a_version_that_git_would_parse_as_an_option(): void
     {
         $this->expectException(InvalidArgumentException::class);
 
@@ -148,7 +148,7 @@ class InstallerTest extends BaseTestCase
             ->getProcess();
     }
 
-    public function test_it_rejects_a_type_that_does_not_resolve_to_a_repo_url()
+    public function test_it_rejects_a_type_that_does_not_resolve_to_a_repo_url(): void
     {
         $this->expectException(InvalidArgumentException::class);
 
@@ -157,7 +157,7 @@ class InstallerTest extends BaseTestCase
             ->getProcess();
     }
 
-    public function test_composer_install_passes_the_package_as_one_argument()
+    public function test_composer_install_passes_the_package_as_one_argument(): void
     {
         $process = (new Installer('acme/blog;touch /tmp/pwned', '^1.0 || $(id)'))->getProcess();
 
@@ -168,21 +168,21 @@ class InstallerTest extends BaseTestCase
         $this->assertSame(base_path(), $process->getWorkingDirectory());
     }
 
-    public function test_composer_install_without_a_version_requires_dev_master()
+    public function test_composer_install_without_a_version_requires_dev_master(): void
     {
         $process = (new Installer('acme/blog'))->getProcess();
 
         $this->assertSame("'composer' 'require' 'acme/blog:dev-master'", $process->getCommandLine());
     }
 
-    public function test_composer_type_installs_via_composer()
+    public function test_composer_type_installs_via_composer(): void
     {
         $process = (new Installer('acme/blog', '^1.0', 'composer'))->getProcess();
 
         $this->assertSame("'composer' 'require' 'acme/blog:^1.0'", $process->getCommandLine());
     }
 
-    public function test_git_install_without_a_version_checks_out_master()
+    public function test_git_install_without_a_version_checks_out_master(): void
     {
         $this->addBranchToBareRepository('master');
         $destination = $this->tmpDir.DIRECTORY_SEPARATOR.'Blog';
@@ -198,7 +198,7 @@ class InstallerTest extends BaseTestCase
         $this->assertSame('master', $this->currentBranch($destination));
     }
 
-    public function test_git_install_without_a_path_uses_the_repository_module_path()
+    public function test_git_install_without_a_path_uses_the_repository_module_path(): void
     {
         $repository = $this->app[RepositoryInterface::class];
 
@@ -209,7 +209,7 @@ class InstallerTest extends BaseTestCase
         $this->assertSame($repository->getModulePath('Blog'), $process->getEnv()['MODULE_PATH']);
     }
 
-    public function test_subtree_install_without_a_path_uses_the_module_path_relative_to_the_project()
+    public function test_subtree_install_without_a_path_uses_the_module_path_relative_to_the_project(): void
     {
         $repository = $this->app[RepositoryInterface::class];
         $this->assertSame(base_path('modules/Blog/'), $repository->getModulePath('Blog'));
@@ -222,7 +222,7 @@ class InstallerTest extends BaseTestCase
         $this->assertSame(base_path(), $process->getWorkingDirectory());
     }
 
-    public function test_subtree_install_makes_an_absolute_path_inside_the_project_relative()
+    public function test_subtree_install_makes_an_absolute_path_inside_the_project_relative(): void
     {
         $process = (new Installer('acme/blog', 'develop', $this->repoUrl, true))
             ->setPath(base_path('Modules/Blog/'))
@@ -231,7 +231,7 @@ class InstallerTest extends BaseTestCase
         $this->assertSame('Modules/Blog', $process->getEnv()['MODULE_PATH']);
     }
 
-    public function test_subtree_install_rejects_an_absolute_path_outside_the_project()
+    public function test_subtree_install_rejects_an_absolute_path_outside_the_project(): void
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('must be inside the project');
@@ -241,7 +241,7 @@ class InstallerTest extends BaseTestCase
             ->getProcess();
     }
 
-    public function test_subtree_install_rejects_a_sibling_directory_sharing_the_project_prefix()
+    public function test_subtree_install_rejects_a_sibling_directory_sharing_the_project_prefix(): void
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('must be inside the project');
@@ -251,7 +251,7 @@ class InstallerTest extends BaseTestCase
             ->getProcess();
     }
 
-    public function test_git_install_without_a_path_or_repository_fails_with_a_clear_message()
+    public function test_git_install_without_a_path_or_repository_fails_with_a_clear_message(): void
     {
         $this->expectException(LogicException::class);
         $this->expectExceptionMessage('Unable to resolve the destination path for module [acme/blog]');
@@ -259,7 +259,7 @@ class InstallerTest extends BaseTestCase
         (new Installer('acme/blog', 'develop', $this->repoUrl))->getProcess();
     }
 
-    public function test_run_without_a_console_still_runs_the_process()
+    public function test_run_without_a_console_still_runs_the_process(): void
     {
         $destination = $this->tmpDir.DIRECTORY_SEPARATOR.'Blog';
 
@@ -271,7 +271,7 @@ class InstallerTest extends BaseTestCase
         $this->assertSame('develop', $this->currentBranch($destination));
     }
 
-    public function test_subtree_install_resolves_dot_segments_inside_the_project()
+    public function test_subtree_install_resolves_dot_segments_inside_the_project(): void
     {
         $process = (new Installer('acme/blog', 'develop', $this->repoUrl, true))
             ->setPath('./Modules/Shop/../Blog/')
@@ -280,7 +280,7 @@ class InstallerTest extends BaseTestCase
         $this->assertSame('Modules/Blog', $process->getEnv()['MODULE_PATH']);
     }
 
-    public function test_subtree_install_rejects_a_relative_path_outside_the_project()
+    public function test_subtree_install_rejects_a_relative_path_outside_the_project(): void
     {
         foreach (['../Blog', 'Modules/../../Blog', base_path('Modules/../../Blog')] as $path) {
             try {
@@ -295,7 +295,7 @@ class InstallerTest extends BaseTestCase
         }
     }
 
-    public function test_subtree_install_rejects_the_project_root()
+    public function test_subtree_install_rejects_the_project_root(): void
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Invalid subtree destination [Modules/..]');
@@ -305,7 +305,7 @@ class InstallerTest extends BaseTestCase
             ->getProcess();
     }
 
-    public function test_a_failed_subtree_install_removes_its_remote_so_a_retry_succeeds()
+    public function test_a_failed_subtree_install_removes_its_remote_so_a_retry_succeeds(): void
     {
         $project = $this->useGitProjectAsBasePath();
 
@@ -326,7 +326,7 @@ class InstallerTest extends BaseTestCase
         $this->assertSame($this->repoUrl, trim($this->git(['remote', 'get-url', 'Blog'], $project)));
     }
 
-    public function test_subtree_install_reuses_an_existing_remote_with_the_same_url()
+    public function test_subtree_install_reuses_an_existing_remote_with_the_same_url(): void
     {
         $project = $this->useGitProjectAsBasePath();
         $this->git(['remote', 'add', 'Blog', $this->repoUrl], $project);
@@ -340,7 +340,7 @@ class InstallerTest extends BaseTestCase
         $this->assertFileExists($project.'/Modules/Blog/module.json');
     }
 
-    public function test_a_failed_subtree_install_keeps_a_remote_that_existed_before()
+    public function test_a_failed_subtree_install_keeps_a_remote_that_existed_before(): void
     {
         $project = $this->useGitProjectAsBasePath();
         $this->git(['remote', 'add', 'Blog', $this->repoUrl], $project);
@@ -353,7 +353,7 @@ class InstallerTest extends BaseTestCase
         $this->assertSame($this->repoUrl, trim($this->git(['remote', 'get-url', 'Blog'], $project)));
     }
 
-    public function test_subtree_install_rejects_an_existing_remote_with_another_url()
+    public function test_subtree_install_rejects_an_existing_remote_with_another_url(): void
     {
         $project = $this->useGitProjectAsBasePath();
         $this->git(['remote', 'add', 'Blog', 'https://example.com/other/blog.git'], $project);
@@ -372,7 +372,7 @@ class InstallerTest extends BaseTestCase
         $this->assertDirectoryDoesNotExist($project.'/Modules/Blog');
     }
 
-    public function test_installed_module_name_comes_from_the_installed_module_json()
+    public function test_installed_module_name_comes_from_the_installed_module_json(): void
     {
         $destination = $this->tmpDir.DIRECTORY_SEPARATOR.'BlogModule';
         $installer = (new Installer('acme/blog-module', 'develop', $this->repoUrl))->setPath($destination);
@@ -383,7 +383,7 @@ class InstallerTest extends BaseTestCase
         $this->assertSame('Blog', $installer->getInstalledModuleName());
     }
 
-    public function test_installed_module_name_resolves_a_relative_subtree_prefix_from_the_project()
+    public function test_installed_module_name_resolves_a_relative_subtree_prefix_from_the_project(): void
     {
         $project = $this->useGitProjectAsBasePath();
         mkdir($project.'/Modules/BlogModule', 0777, true);
@@ -394,12 +394,12 @@ class InstallerTest extends BaseTestCase
         $this->assertSame('Blog', $installer->getInstalledModuleName());
     }
 
-    public function test_installed_module_name_of_a_composer_install_is_the_module_name()
+    public function test_installed_module_name_of_a_composer_install_is_the_module_name(): void
     {
         $this->assertSame('BlogModule', (new Installer('acme/blog-module', '^1.0'))->getInstalledModuleName());
     }
 
-    public function test_subtree_install_outside_a_git_repository_fails_with_a_clear_message()
+    public function test_subtree_install_outside_a_git_repository_fails_with_a_clear_message(): void
     {
         $project = $this->tmpDir.DIRECTORY_SEPARATOR.'project';
         mkdir($project);
@@ -411,7 +411,7 @@ class InstallerTest extends BaseTestCase
         );
     }
 
-    public function test_subtree_install_in_a_repository_without_a_commit_fails_with_a_clear_message()
+    public function test_subtree_install_in_a_repository_without_a_commit_fails_with_a_clear_message(): void
     {
         $project = $this->tmpDir.DIRECTORY_SEPARATOR.'project';
         mkdir($project);
@@ -424,7 +424,7 @@ class InstallerTest extends BaseTestCase
         );
     }
 
-    public function test_subtree_install_with_unstaged_changes_fails_with_a_clear_message()
+    public function test_subtree_install_with_unstaged_changes_fails_with_a_clear_message(): void
     {
         $project = $this->useGitProjectAsBasePath();
         file_put_contents($project.DIRECTORY_SEPARATOR.'composer.json', '{"name": "changed"}');
@@ -435,7 +435,7 @@ class InstallerTest extends BaseTestCase
         );
     }
 
-    public function test_subtree_install_with_staged_changes_fails_with_a_clear_message()
+    public function test_subtree_install_with_staged_changes_fails_with_a_clear_message(): void
     {
         $project = $this->useGitProjectAsBasePath();
         file_put_contents($project.DIRECTORY_SEPARATOR.'new.txt', 'new');
@@ -447,7 +447,7 @@ class InstallerTest extends BaseTestCase
         );
     }
 
-    public function test_subtree_install_accepts_untracked_files()
+    public function test_subtree_install_accepts_untracked_files(): void
     {
         $project = $this->useGitProjectAsBasePath();
         file_put_contents($project.DIRECTORY_SEPARATOR.'untracked.txt', 'untracked');

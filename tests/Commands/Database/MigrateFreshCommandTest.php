@@ -37,7 +37,7 @@ class MigrateFreshCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_does_nothing_in_production_when_the_confirmation_is_declined()
+    public function test_it_does_nothing_in_production_when_the_confirmation_is_declined(): void
     {
         $this->inProduction();
 
@@ -50,7 +50,7 @@ class MigrateFreshCommandTest extends BaseTestCase
         $this->assertFalse(Schema::hasTable('blog_posts'));
     }
 
-    public function test_it_runs_in_production_after_a_single_confirmation()
+    public function test_it_runs_in_production_after_a_single_confirmation(): void
     {
         $this->inProduction();
 
@@ -63,7 +63,7 @@ class MigrateFreshCommandTest extends BaseTestCase
         $this->assertTrue(Schema::hasTable('blog_posts'));
     }
 
-    public function test_it_runs_in_production_without_prompting_when_forced()
+    public function test_it_runs_in_production_without_prompting_when_forced(): void
     {
         $this->inProduction();
 
@@ -75,7 +75,7 @@ class MigrateFreshCommandTest extends BaseTestCase
         $this->assertTrue(Schema::hasTable('blog_posts'));
     }
 
-    public function test_it_runs_without_prompting_outside_production()
+    public function test_it_runs_without_prompting_outside_production(): void
     {
         $this->mockConsoleOutput = true;
         $this->artisan('module:migrate-fresh', ['module' => ['Blog']])
@@ -85,7 +85,7 @@ class MigrateFreshCommandTest extends BaseTestCase
         $this->assertTrue(Schema::hasTable('blog_posts'));
     }
 
-    public function test_it_does_nothing_when_prohibited()
+    public function test_it_does_nothing_when_prohibited(): void
     {
         MigrateFreshCommand::prohibit();
 
@@ -97,7 +97,7 @@ class MigrateFreshCommandTest extends BaseTestCase
         $this->assertFalse(Schema::hasTable('blog_posts'));
     }
 
-    public function test_it_does_not_wipe_the_database_when_a_module_does_not_exist()
+    public function test_it_does_not_wipe_the_database_when_a_module_does_not_exist(): void
     {
         $code = $this->artisan('module:migrate-fresh', ['module' => ['Blog', 'Unknown']]);
 
@@ -107,7 +107,7 @@ class MigrateFreshCommandTest extends BaseTestCase
         $this->assertFalse(Schema::hasTable('blog_posts'));
     }
 
-    public function test_it_does_not_wipe_the_database_without_a_module_when_not_interactive()
+    public function test_it_does_not_wipe_the_database_without_a_module_when_not_interactive(): void
     {
         $code = $this->artisan('module:migrate-fresh', ['--no-interaction' => true]);
 
@@ -116,7 +116,7 @@ class MigrateFreshCommandTest extends BaseTestCase
         $this->assertTrue(Schema::hasTable('legacy_records'));
     }
 
-    public function test_it_refuses_to_pretend_and_drops_nothing()
+    public function test_it_refuses_to_pretend_and_drops_nothing(): void
     {
         $code = $this->artisan('module:migrate-fresh', ['module' => ['Blog'], '--pretend' => true, '--force' => true]);
 

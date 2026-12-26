@@ -42,7 +42,7 @@ class MigrateStatusCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_lists_the_migrations_of_the_configured_and_the_registered_paths()
+    public function test_it_lists_the_migrations_of_the_configured_and_the_registered_paths(): void
     {
         $this->rebootMigrator();
         $this->app[Kernel::class]->call('module:migrate', ['module' => ['Blog']]);
@@ -60,7 +60,7 @@ class MigrateStatusCommandTest extends BaseTestCase
         $this->assertStringNotContainsString(self::APP_MIGRATION, $output);
     }
 
-    public function test_it_lists_the_configured_path_of_a_disabled_module()
+    public function test_it_lists_the_configured_path_of_a_disabled_module(): void
     {
         $this->repository->find('Blog')->disable();
         $this->rebootMigrator();
@@ -74,7 +74,7 @@ class MigrateStatusCommandTest extends BaseTestCase
         $this->assertStringNotContainsString(self::APP_MIGRATION, $output);
     }
 
-    public function test_it_fails_without_a_migration_table()
+    public function test_it_fails_without_a_migration_table(): void
     {
         $code = $this->artisan('module:migrate-status', ['module' => ['Blog']]);
         $output = $this->app[Kernel::class]->output();
@@ -83,7 +83,7 @@ class MigrateStatusCommandTest extends BaseTestCase
         $this->assertStringContainsString('Migration table not found.', $output);
     }
 
-    public function test_json_lists_the_ran_and_the_pending_migrations_sorted_by_name()
+    public function test_json_lists_the_ran_and_the_pending_migrations_sorted_by_name(): void
     {
         $this->rebootMigrator();
         $this->app[Kernel::class]->call('module:migrate', ['module' => ['Blog']]);
@@ -108,7 +108,7 @@ class MigrateStatusCommandTest extends BaseTestCase
         ], $document);
     }
 
-    public function test_json_reads_the_batch_of_each_migration()
+    public function test_json_reads_the_batch_of_each_migration(): void
     {
         $this->rebootMigrator();
         $this->app[Kernel::class]->call('module:migrate', ['module' => ['Blog']]);
@@ -123,7 +123,7 @@ class MigrateStatusCommandTest extends BaseTestCase
         ], $document['modules'][0]['migrations']);
     }
 
-    public function test_json_lists_all_modules_in_the_given_direction()
+    public function test_json_lists_all_modules_in_the_given_direction(): void
     {
         $this->createModule('Shop');
         $this->repository->find('Blog')->json()->set('priority', 1)->save();
@@ -143,7 +143,7 @@ class MigrateStatusCommandTest extends BaseTestCase
         );
     }
 
-    public function test_json_lists_every_migration_as_pending_without_a_migration_table()
+    public function test_json_lists_every_migration_as_pending_without_a_migration_table(): void
     {
         [$code, $document] = $this->statusJson(['module' => ['Blog']]);
 
@@ -157,7 +157,7 @@ class MigrateStatusCommandTest extends BaseTestCase
         ], $document);
     }
 
-    public function test_json_reads_the_migrations_of_the_given_database()
+    public function test_json_reads_the_migrations_of_the_given_database(): void
     {
         $this->app['config']->set('database.connections.tenant', [
             'driver' => 'sqlite',
@@ -177,7 +177,7 @@ class MigrateStatusCommandTest extends BaseTestCase
         $this->assertSame('sqlite', DB::getDefaultConnection());
     }
 
-    public function test_json_output_is_only_one_line_of_json()
+    public function test_json_output_is_only_one_line_of_json(): void
     {
         $this->app[Kernel::class]->call('migrate:install');
 
@@ -190,7 +190,7 @@ class MigrateStatusCommandTest extends BaseTestCase
         $this->assertIsArray(json_decode($output, true, flags: JSON_THROW_ON_ERROR));
     }
 
-    public function test_json_output_has_no_ansi_codes_with_ansi()
+    public function test_json_output_has_no_ansi_codes_with_ansi(): void
     {
         $this->app[Kernel::class]->call('migrate:install');
 
@@ -201,7 +201,7 @@ class MigrateStatusCommandTest extends BaseTestCase
         $this->assertSame('Blog', json_decode($output, true, flags: JSON_THROW_ON_ERROR)['modules'][0]['name']);
     }
 
-    public function test_json_reports_an_unknown_module_on_stderr_and_lists_no_module()
+    public function test_json_reports_an_unknown_module_on_stderr_and_lists_no_module(): void
     {
         $this->app[Kernel::class]->call('migrate:install');
         $output = new MemoryConsoleOutput;

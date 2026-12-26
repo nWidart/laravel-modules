@@ -40,7 +40,7 @@ class GeneratorCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_every_generator_has_a_force_option()
+    public function test_every_generator_has_a_force_option(): void
     {
         $generators = ConsoleServiceProvider::defaultCommands()
             ->filter(fn (string $class): bool => is_subclass_of($class, GeneratorCommand::class));
@@ -55,7 +55,7 @@ class GeneratorCommandTest extends BaseTestCase
         }
     }
 
-    public function test_every_generator_describes_its_force_option()
+    public function test_every_generator_describes_its_force_option(): void
     {
         $generators = ConsoleServiceProvider::defaultCommands()
             ->filter(fn (string $class): bool => is_subclass_of($class, GeneratorCommand::class));
@@ -68,7 +68,7 @@ class GeneratorCommandTest extends BaseTestCase
         }
     }
 
-    public function test_force_shortcut_does_not_replace_an_existing_f_shortcut()
+    public function test_force_shortcut_does_not_replace_an_existing_f_shortcut(): void
     {
         $definition = Artisan::all()['module:make-model']->getDefinition();
 
@@ -77,14 +77,14 @@ class GeneratorCommandTest extends BaseTestCase
         $this->assertNull($definition->getOption('force')->getShortcut());
     }
 
-    public function test_generator_without_own_force_option_gets_f_shortcut()
+    public function test_generator_without_own_force_option_gets_f_shortcut(): void
     {
         $definition = Artisan::all()['module:make-request']->getDefinition();
 
         $this->assertSame('force', $definition->getOptionForShortcut('f')->getName());
     }
 
-    public function test_it_keeps_an_existing_file_without_force()
+    public function test_it_keeps_an_existing_file_without_force(): void
     {
         $path = $this->modulePath.'/Http/Requests/CreateBlogPostRequest.php';
 
@@ -98,7 +98,7 @@ class GeneratorCommandTest extends BaseTestCase
         $this->assertSame('edited', $this->finder->get($path));
     }
 
-    public function test_it_overwrites_an_existing_file_with_force()
+    public function test_it_overwrites_an_existing_file_with_force(): void
     {
         $path = $this->modulePath.'/Http/Requests/CreateBlogPostRequest.php';
 
@@ -111,7 +111,7 @@ class GeneratorCommandTest extends BaseTestCase
         $this->assertStringContainsString('class CreateBlogPostRequest', $this->finder->get($path));
     }
 
-    public function test_model_force_overwrites_the_model_without_creating_a_factory()
+    public function test_model_force_overwrites_the_model_without_creating_a_factory(): void
     {
         $path = $this->modulePath.'/Models/Post.php';
 
@@ -125,7 +125,7 @@ class GeneratorCommandTest extends BaseTestCase
         $this->assertFileDoesNotExist($this->getModuleBasePath().'/database/factories/PostFactory.php');
     }
 
-    public function test_component_force_overwrites_the_class_and_the_view()
+    public function test_component_force_overwrites_the_class_and_the_view(): void
     {
         $classPath = $this->modulePath.'/View/Components/Alert.php';
         $viewPath = $this->getModuleBasePath().'/resources/views/components/alert.blade.php';
@@ -165,7 +165,7 @@ class GeneratorCommandTest extends BaseTestCase
     }
 
     #[DataProvider('unsafeNames')]
-    public function test_it_rejects_names_that_escape_the_module(string $command, string $argument, string $name, array $options = [])
+    public function test_it_rejects_names_that_escape_the_module(string $command, string $argument, string $name, array $options = []): void
     {
         $before = $this->moduleFiles();
 
@@ -196,7 +196,7 @@ class GeneratorCommandTest extends BaseTestCase
     }
 
     #[DataProvider('currentDirectorySegmentNames')]
-    public function test_it_rejects_names_with_current_directory_segments(string $command, string $argument, string $name)
+    public function test_it_rejects_names_with_current_directory_segments(string $command, string $argument, string $name): void
     {
         $before = $this->moduleFiles();
 
@@ -225,7 +225,7 @@ class GeneratorCommandTest extends BaseTestCase
     }
 
     #[DataProvider('emptyNames')]
-    public function test_it_rejects_an_empty_name(string $command, string $argument, string $name)
+    public function test_it_rejects_an_empty_name(string $command, string $argument, string $name): void
     {
         $before = $this->moduleFiles();
 
@@ -236,7 +236,7 @@ class GeneratorCommandTest extends BaseTestCase
         $this->assertSame($before, $this->moduleFiles());
     }
 
-    public function test_it_rejects_an_empty_module_argument_for_providers_named_by_module()
+    public function test_it_rejects_an_empty_module_argument_for_providers_named_by_module(): void
     {
         $before = $this->moduleFiles();
 
@@ -247,7 +247,7 @@ class GeneratorCommandTest extends BaseTestCase
         $this->assertSame($before, $this->moduleFiles());
     }
 
-    public function test_providers_named_by_module_still_use_the_current_module_when_none_is_given()
+    public function test_providers_named_by_module_still_use_the_current_module_when_none_is_given(): void
     {
         $path = $this->modulePath.'/Providers/RouteServiceProvider.php';
         $this->finder->delete($path);
@@ -263,7 +263,7 @@ class GeneratorCommandTest extends BaseTestCase
         $this->assertFileExists($path);
     }
 
-    public function test_every_generator_prints_an_error_line_for_an_unknown_module()
+    public function test_every_generator_prints_an_error_line_for_an_unknown_module(): void
     {
         foreach ($this->generators() as $class) {
             $command = $this->app->make($class);
@@ -278,7 +278,7 @@ class GeneratorCommandTest extends BaseTestCase
         }
     }
 
-    public function test_every_generator_with_an_optional_module_explains_a_missing_module()
+    public function test_every_generator_with_an_optional_module_explains_a_missing_module(): void
     {
         $this->app[RepositoryInterface::class]->forgetUsed();
         $before = $this->moduleFiles();
@@ -305,7 +305,7 @@ class GeneratorCommandTest extends BaseTestCase
         $this->assertSame($before, $this->moduleFiles());
     }
 
-    public function test_a_generator_explains_a_module_set_with_use_that_no_longer_exists()
+    public function test_a_generator_explains_a_module_set_with_use_that_no_longer_exists(): void
     {
         $this->createModule('Gone');
         $this->app[RepositoryInterface::class]->setUsed('Gone');
@@ -321,7 +321,7 @@ class GeneratorCommandTest extends BaseTestCase
         $this->assertStringContainsString('no module is set with module:use', Artisan::output());
     }
 
-    public function test_it_accepts_names_with_dots_that_are_not_parent_segments()
+    public function test_it_accepts_names_with_dots_that_are_not_parent_segments(): void
     {
         $code = $this->artisan('module:make-view', ['name' => 'posts.index', 'module' => 'Blog']);
 
@@ -329,7 +329,7 @@ class GeneratorCommandTest extends BaseTestCase
         $this->assertFileExists($this->getModuleBasePath().'/resources/views/posts.index.blade.php');
     }
 
-    public function test_it_accepts_names_with_hyphens_and_underscores()
+    public function test_it_accepts_names_with_hyphens_and_underscores(): void
     {
         $code = $this->artisan('module:make-action', ['name' => 'Api/Payment-Gateway_Check', 'module' => 'Blog']);
 

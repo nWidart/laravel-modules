@@ -36,7 +36,7 @@ class MiddlewareMakeCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_generates_a_new_middleware_class()
+    public function test_it_generates_a_new_middleware_class(): void
     {
         $code = $this->artisan('module:make-middleware', ['name' => 'SomeMiddleware', 'module' => 'Blog']);
 
@@ -44,7 +44,7 @@ class MiddlewareMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generated_correct_file_with_content()
+    public function test_it_generated_correct_file_with_content(): void
     {
         $code = $this->artisan('module:make-middleware', ['name' => 'SomeMiddleware', 'module' => 'Blog']);
 
@@ -54,7 +54,7 @@ class MiddlewareMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_an_inertia_middleware()
+    public function test_it_generates_an_inertia_middleware(): void
     {
         $code = $this->artisan('module:make-middleware', ['name' => 'HandleInertiaRequests', 'module' => 'Blog', '--inertia' => true]);
 
@@ -64,7 +64,7 @@ class MiddlewareMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_the_inertia_middleware_links_the_inertia_v3_docs()
+    public function test_the_inertia_middleware_links_the_inertia_v3_docs(): void
     {
         $this->artisan('module:make-middleware', ['name' => 'HandleInertiaRequests', 'module' => 'Blog', '--inertia' => true]);
 
@@ -79,7 +79,7 @@ class MiddlewareMakeCommandTest extends BaseTestCase
         ], $matches[1]);
     }
 
-    public function test_it_can_change_the_default_namespace()
+    public function test_it_can_change_the_default_namespace(): void
     {
         $this->app['config']->set('modules.paths.generator.filter.path', 'Middleware');
 
@@ -91,7 +91,7 @@ class MiddlewareMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_can_change_the_default_namespace_specific()
+    public function test_it_can_change_the_default_namespace_specific(): void
     {
         $this->app['config']->set('modules.paths.generator.filter.namespace', 'Middleware');
 
@@ -103,7 +103,7 @@ class MiddlewareMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_returns_an_error_when_the_middleware_already_exists()
+    public function test_it_returns_an_error_when_the_middleware_already_exists(): void
     {
         $this->artisan('module:make-middleware', ['name' => 'SomeMiddleware', 'module' => 'Blog']);
         $code = $this->artisan('module:make-middleware', ['name' => 'SomeMiddleware', 'module' => 'Blog']);

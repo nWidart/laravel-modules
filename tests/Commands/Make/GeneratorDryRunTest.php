@@ -45,7 +45,7 @@ class GeneratorDryRunTest extends BaseTestCase
      * @param  array<string, bool>  $options
      */
     #[DataProvider('moduleTypes')]
-    public function test_module_make_dry_run_lists_the_files_the_real_run_creates(array $options)
+    public function test_module_make_dry_run_lists_the_files_the_real_run_creates(array $options): void
     {
         $before = $this->listing(base_path());
 
@@ -81,7 +81,7 @@ class GeneratorDryRunTest extends BaseTestCase
         $this->assertEqualsCanonicalizing($this->createdFiles($modulesBefore, $this->listing(base_path('modules'))), $paths);
     }
 
-    public function test_model_all_dry_run_lists_the_files_the_real_run_creates()
+    public function test_model_all_dry_run_lists_the_files_the_real_run_creates(): void
     {
         $this->createModule('Blog');
 
@@ -109,7 +109,7 @@ class GeneratorDryRunTest extends BaseTestCase
         );
     }
 
-    public function test_model_all_dry_run_keeps_an_existing_file_and_fails_like_the_real_run()
+    public function test_model_all_dry_run_keeps_an_existing_file_and_fails_like_the_real_run(): void
     {
         $this->createModule('Blog');
         $this->artisan('module:make-controller', ['controller' => 'PostController', 'module' => 'Blog']);
@@ -128,7 +128,7 @@ class GeneratorDryRunTest extends BaseTestCase
         $this->assertSame(E_ERROR, $this->artisan('module:make-model', ['model' => 'Post', 'module' => 'Blog', '--all' => true]));
     }
 
-    public function test_model_all_force_dry_run_replaces_every_existing_file()
+    public function test_model_all_force_dry_run_replaces_every_existing_file(): void
     {
         $this->createModule('Blog');
         $this->artisan('module:make-model', ['model' => 'Post', 'module' => 'Blog', '--all' => true]);
@@ -155,7 +155,7 @@ class GeneratorDryRunTest extends BaseTestCase
         }
     }
 
-    public function test_force_replaces_an_existing_file()
+    public function test_force_replaces_an_existing_file(): void
     {
         $this->createModule('Blog');
         $this->artisan('module:make-model', ['model' => 'Post', 'module' => 'Blog']);
@@ -167,7 +167,7 @@ class GeneratorDryRunTest extends BaseTestCase
         $this->assertSame([['path' => $model, 'exists' => true, 'action' => 'replace']], $document['files']);
     }
 
-    public function test_module_make_dry_run_for_an_existing_module_fails_like_the_real_run()
+    public function test_module_make_dry_run_for_an_existing_module_fails_like_the_real_run(): void
     {
         $this->createModule('Blog');
         $before = $this->listing(base_path());
@@ -180,7 +180,7 @@ class GeneratorDryRunTest extends BaseTestCase
         $this->assertSame(['Module [Blog] already exists!'], $document['errors']);
     }
 
-    public function test_module_make_force_dry_run_deletes_the_module_first_and_deletes_nothing()
+    public function test_module_make_force_dry_run_deletes_the_module_first_and_deletes_nothing(): void
     {
         $this->createModule('Blog');
         $before = $this->listing(base_path());
@@ -198,7 +198,7 @@ class GeneratorDryRunTest extends BaseTestCase
         $this->assertContains(['path' => base_path('modules/Blog/module.json'), 'exists' => true, 'action' => 'create'], $document['files']);
     }
 
-    public function test_module_make_force_dry_run_ignores_a_case_conflict_in_the_module_it_deletes()
+    public function test_module_make_force_dry_run_ignores_a_case_conflict_in_the_module_it_deletes(): void
     {
         $this->createModule('Blog');
         $provider = base_path('modules/Blog/app/Providers/BlogServiceProvider.php');
@@ -211,7 +211,7 @@ class GeneratorDryRunTest extends BaseTestCase
         $this->assertContains($provider, array_column($document['files'], 'path'));
     }
 
-    public function test_module_make_dry_run_lists_every_module()
+    public function test_module_make_dry_run_lists_every_module(): void
     {
         [$code, $document] = $this->dryRunJson('module:make', ['name' => ['Blog', 'Shop']]);
 
@@ -224,7 +224,7 @@ class GeneratorDryRunTest extends BaseTestCase
         $this->assertDirectoryDoesNotExist(base_path('modules/Shop'));
     }
 
-    public function test_module_make_dry_run_reports_an_invalid_name()
+    public function test_module_make_dry_run_reports_an_invalid_name(): void
     {
         [$code, $document] = $this->dryRunJson('module:make', ['name' => ['1Blog']]);
 
@@ -233,7 +233,7 @@ class GeneratorDryRunTest extends BaseTestCase
         $this->assertSame(['The module name [1Blog] is not valid. Use letters, digits, "-", "_" or spaces, starting with a letter.'], $document['errors']);
     }
 
-    public function test_module_make_dry_run_reports_invalid_generator_paths()
+    public function test_module_make_dry_run_reports_invalid_generator_paths(): void
     {
         $this->app['config']->set('modules.paths.generator.model.path', 'Models');
 
@@ -247,7 +247,7 @@ class GeneratorDryRunTest extends BaseTestCase
         $this->assertDirectoryDoesNotExist(base_path('modules/Blog'));
     }
 
-    public function test_generator_dry_run_reports_an_unknown_module()
+    public function test_generator_dry_run_reports_an_unknown_module(): void
     {
         [$code, $document] = $this->dryRunJson('module:make-model', ['model' => 'Post', 'module' => 'Missing']);
 
@@ -255,7 +255,7 @@ class GeneratorDryRunTest extends BaseTestCase
         $this->assertSame(['command' => 'module:make-model', 'dry_run' => true, 'files' => [], 'errors' => ['Module [Missing] does not exist.']], $document);
     }
 
-    public function test_generator_dry_run_reports_a_path_traversal()
+    public function test_generator_dry_run_reports_a_path_traversal(): void
     {
         $this->createModule('Blog');
 
@@ -266,7 +266,7 @@ class GeneratorDryRunTest extends BaseTestCase
         $this->assertSame(['The model [../Post] must not be an absolute path or contain ".." segments.'], $document['errors']);
     }
 
-    public function test_generator_dry_run_reports_conflicting_inertia_frontends()
+    public function test_generator_dry_run_reports_conflicting_inertia_frontends(): void
     {
         $this->createModule('Blog');
 
@@ -277,7 +277,7 @@ class GeneratorDryRunTest extends BaseTestCase
         $this->assertSame(['The --vue and --react options cannot be used together. Pass only one of --vue, --react or --svelte.'], $document['errors']);
     }
 
-    public function test_dry_run_without_json_prints_one_line_per_file()
+    public function test_dry_run_without_json_prints_one_line_per_file(): void
     {
         $this->createModule('Blog');
         $this->artisan('module:make-controller', ['controller' => 'PostController', 'module' => 'Blog']);
@@ -296,7 +296,7 @@ class GeneratorDryRunTest extends BaseTestCase
         $this->assertStringNotContainsString('DONE', $output);
     }
 
-    public function test_a_second_call_of_the_command_is_not_in_json_mode()
+    public function test_a_second_call_of_the_command_is_not_in_json_mode(): void
     {
         $this->createModule('Blog');
 
@@ -307,7 +307,7 @@ class GeneratorDryRunTest extends BaseTestCase
         $this->assertStringContainsString('  create  modules/Blog/app/Models/Post.php', Artisan::output());
     }
 
-    public function test_dry_run_json_stdout_has_no_ansi_codes()
+    public function test_dry_run_json_stdout_has_no_ansi_codes(): void
     {
         $this->createModule('Blog');
 
@@ -328,7 +328,7 @@ class GeneratorDryRunTest extends BaseTestCase
         $this->assertCount(8, json_decode($contents, true, flags: JSON_THROW_ON_ERROR)['files']);
     }
 
-    public function test_every_generator_has_dry_run_arguments()
+    public function test_every_generator_has_dry_run_arguments(): void
     {
         $generators = array_keys(ListGeneratorsCommand::GROUPS);
         $generators = array_values(array_diff($generators, ['module:make']));
@@ -352,7 +352,7 @@ class GeneratorDryRunTest extends BaseTestCase
     }
 
     #[DataProvider('generators')]
-    public function test_every_generator_dry_run_lists_the_files_the_real_run_creates(string $command)
+    public function test_every_generator_dry_run_lists_the_files_the_real_run_creates(string $command): void
     {
         $this->createModule('Blog');
         $arguments = self::GENERATOR_ARGUMENTS[$command] + ['module' => 'Blog'];

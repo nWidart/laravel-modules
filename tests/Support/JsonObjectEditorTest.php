@@ -55,7 +55,7 @@ class JsonObjectEditorTest extends TestCase
     }
 
     #[DataProvider('setCases')]
-    public function test_it_sets_a_member(string $json, string $expected)
+    public function test_it_sets_a_member(string $json, string $expected): void
     {
         $result = JsonObjectEditor::set($json, 's', ['x' => ['y']], JSON_PRETTY_PRINT);
 
@@ -78,7 +78,7 @@ class JsonObjectEditorTest extends TestCase
     }
 
     #[DataProvider('removeCases')]
-    public function test_it_removes_a_member(string $json, string $expected)
+    public function test_it_removes_a_member(string $json, string $expected): void
     {
         $this->assertSame($expected, JsonObjectEditor::remove($json, 's'));
     }

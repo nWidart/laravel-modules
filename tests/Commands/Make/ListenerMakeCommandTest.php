@@ -36,7 +36,7 @@ class ListenerMakeCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_generates_a_new_event_class()
+    public function test_it_generates_a_new_event_class(): void
     {
         $code = $this->artisan(
             'module:make-listener',
@@ -47,7 +47,7 @@ class ListenerMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generated_correct_sync_event_with_content()
+    public function test_it_generated_correct_sync_event_with_content(): void
     {
         $code = $this->artisan(
             'module:make-listener',
@@ -60,7 +60,7 @@ class ListenerMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generated_correct_sync_event_in_a_subdirectory_with_content()
+    public function test_it_generated_correct_sync_event_in_a_subdirectory_with_content(): void
     {
         $code = $this->artisan(
             'module:make-listener',
@@ -73,7 +73,7 @@ class ListenerMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generated_correct_sync_duck_event_with_content()
+    public function test_it_generated_correct_sync_duck_event_with_content(): void
     {
         $code = $this->artisan(
             'module:make-listener',
@@ -86,7 +86,7 @@ class ListenerMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generated_correct_queued_event_with_content()
+    public function test_it_generated_correct_queued_event_with_content(): void
     {
         $code = $this->artisan(
             'module:make-listener',
@@ -99,7 +99,7 @@ class ListenerMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generated_correct_queued_event_in_a_subdirectory_with_content()
+    public function test_it_generated_correct_queued_event_in_a_subdirectory_with_content(): void
     {
         $code = $this->artisan(
             'module:make-listener',
@@ -112,7 +112,7 @@ class ListenerMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generated_correct_queued_duck_event_with_content()
+    public function test_it_generated_correct_queued_duck_event_with_content(): void
     {
         $code = $this->artisan(
             'module:make-listener',
@@ -125,7 +125,7 @@ class ListenerMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_can_change_the_default_namespace()
+    public function test_it_can_change_the_default_namespace(): void
     {
         $this->app['config']->set('modules.paths.generator.listener.path', 'Events/Handlers');
 
@@ -140,7 +140,7 @@ class ListenerMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_can_change_the_default_namespace_specific()
+    public function test_it_can_change_the_default_namespace_specific(): void
     {
         $this->app['config']->set('modules.paths.generator.listener.namespace', 'Events\\Handlers');
 
@@ -155,7 +155,7 @@ class ListenerMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_uses_the_configured_event_path_for_the_event_import()
+    public function test_it_uses_the_configured_event_path_for_the_event_import(): void
     {
         $this->app['config']->set('modules.paths.generator.event.path', 'app/Domain/Events');
 
@@ -170,7 +170,7 @@ class ListenerMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_uses_the_configured_event_namespace_for_the_event_import()
+    public function test_it_uses_the_configured_event_namespace_for_the_event_import(): void
     {
         $this->app['config']->set('modules.paths.generator.event.namespace', 'Domain\\Events');
 
@@ -185,7 +185,7 @@ class ListenerMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_uses_the_configured_module_namespace_for_the_event_import()
+    public function test_it_uses_the_configured_module_namespace_for_the_event_import(): void
     {
         $this->app['config']->set('modules.namespace', 'Domains');
 
@@ -200,7 +200,7 @@ class ListenerMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generated_correct_sync_event_with_a_fully_qualified_app_event()
+    public function test_it_generated_correct_sync_event_with_a_fully_qualified_app_event(): void
     {
         $code = $this->artisan(
             'module:make-listener',
@@ -213,7 +213,7 @@ class ListenerMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generated_correct_queued_event_with_a_fully_qualified_app_event()
+    public function test_it_generated_correct_queued_event_with_a_fully_qualified_app_event(): void
     {
         $code = $this->artisan(
             'module:make-listener',
@@ -227,7 +227,7 @@ class ListenerMakeCommandTest extends BaseTestCase
     }
 
     #[DataProvider('qualifiedEventProvider')]
-    public function test_it_keeps_a_fully_qualified_event_as_given(string $event, bool $queued, string $use, string $short)
+    public function test_it_keeps_a_fully_qualified_event_as_given(string $event, bool $queued, string $use, string $short): void
     {
         $code = $this->artisan(
             'module:make-listener',
@@ -263,7 +263,7 @@ class ListenerMakeCommandTest extends BaseTestCase
         return $data;
     }
 
-    public function test_it_keeps_an_event_in_the_configured_module_namespace_as_given()
+    public function test_it_keeps_an_event_in_the_configured_module_namespace_as_given(): void
     {
         $this->app['config']->set('modules.namespace', 'Domains');
 

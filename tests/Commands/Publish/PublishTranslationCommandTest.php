@@ -44,7 +44,7 @@ class PublishTranslationCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_published_module_translations()
+    public function test_it_published_module_translations(): void
     {
         $code = $this->artisan('module:publish-translation', ['module' => 'Blog']);
 
@@ -52,7 +52,7 @@ class PublishTranslationCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_does_not_create_resources_lang_when_the_app_uses_base_lang()
+    public function test_it_does_not_create_resources_lang_when_the_app_uses_base_lang(): void
     {
         $this->assertDirectoryDoesNotExist(resource_path('lang'));
         $this->assertSame(base_path('lang'), lang_path());
@@ -63,7 +63,7 @@ class PublishTranslationCommandTest extends BaseTestCase
         $this->assertDirectoryDoesNotExist(resource_path('lang'));
     }
 
-    public function test_published_translations_are_loaded_by_the_module_service_provider()
+    public function test_published_translations_are_loaded_by_the_module_service_provider(): void
     {
         $this->putModuleTranslation('Hello from the module');
 
@@ -80,7 +80,7 @@ class PublishTranslationCommandTest extends BaseTestCase
         $this->assertSame('Hello from the app', __('blog::messages.greeting'));
     }
 
-    public function test_translations_published_to_resources_lang_modules_still_load()
+    public function test_translations_published_to_resources_lang_modules_still_load(): void
     {
         $this->putModuleTranslation('Hello from the module');
 
@@ -97,7 +97,7 @@ class PublishTranslationCommandTest extends BaseTestCase
         $this->assertSame('Hello from resources/lang', __('blog::messages.greeting'));
     }
 
-    public function test_it_keeps_edited_translations_and_publishes_new_files_when_published_again()
+    public function test_it_keeps_edited_translations_and_publishes_new_files_when_published_again(): void
     {
         $this->putModuleTranslation('Hello from the module');
         $this->artisan('module:publish-translation', ['module' => 'Blog']);
@@ -116,7 +116,7 @@ class PublishTranslationCommandTest extends BaseTestCase
         $this->assertStringContainsString('Hello again from the module', $this->finder->get(lang_path('modules/blog/en/new.php')));
     }
 
-    public function test_it_overwrites_edited_translations_with_force()
+    public function test_it_overwrites_edited_translations_with_force(): void
     {
         $this->putModuleTranslation('Hello from the module');
         $this->artisan('module:publish-translation', ['module' => 'Blog']);

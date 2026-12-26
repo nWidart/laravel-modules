@@ -36,7 +36,7 @@ class WritesJsonOutputTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_json_goes_to_stdout_and_messages_to_stderr()
+    public function test_json_goes_to_stdout_and_messages_to_stderr(): void
     {
         $output = new MemoryConsoleOutput;
 
@@ -48,7 +48,7 @@ class WritesJsonOutputTest extends BaseTestCase
         $this->assertStringContainsString('a plain line', $output->stderr());
     }
 
-    public function test_decorated_output_gets_no_ansi_codes_in_the_json()
+    public function test_decorated_output_gets_no_ansi_codes_in_the_json(): void
     {
         $output = new MemoryConsoleOutput(decorated: true);
 
@@ -59,7 +59,7 @@ class WritesJsonOutputTest extends BaseTestCase
         $this->assertStringContainsString("\e[", $output->stderr());
     }
 
-    public function test_json_is_written_in_quiet_mode()
+    public function test_json_is_written_in_quiet_mode(): void
     {
         $output = new MemoryConsoleOutput;
         $output->setVerbosity(OutputInterface::VERBOSITY_QUIET);
@@ -69,7 +69,7 @@ class WritesJsonOutputTest extends BaseTestCase
         $this->assertStringStartsWith('{"status":"done"', $output->stdout());
     }
 
-    public function test_messages_are_dropped_when_the_output_has_no_error_stream()
+    public function test_messages_are_dropped_when_the_output_has_no_error_stream(): void
     {
         $output = new BufferedOutput(decorated: true);
 
@@ -78,7 +78,7 @@ class WritesJsonOutputTest extends BaseTestCase
         $this->assertSame('{"status":"done","note":"<info>literal</info>","path":"a/b","name":"Zoë"}'."\n", $output->fetch());
     }
 
-    public function test_without_json_the_command_prints_as_before()
+    public function test_without_json_the_command_prints_as_before(): void
     {
         $output = new MemoryConsoleOutput;
 
@@ -90,7 +90,7 @@ class WritesJsonOutputTest extends BaseTestCase
         $this->assertSame('', $output->stderr());
     }
 
-    public function test_each_run_of_the_same_command_instance_uses_its_own_output()
+    public function test_each_run_of_the_same_command_instance_uses_its_own_output(): void
     {
         $command = $this->plainCommand();
         $first = new MemoryConsoleOutput;
@@ -109,7 +109,7 @@ class WritesJsonOutputTest extends BaseTestCase
         $this->assertStringContainsString('Working on it', $third->stderr());
     }
 
-    public function test_it_works_for_a_base_command()
+    public function test_it_works_for_a_base_command(): void
     {
         $this->createModule('Blog');
 
@@ -123,7 +123,7 @@ class WritesJsonOutputTest extends BaseTestCase
         $this->assertStringContainsString('Handled Blog', $output->stderr());
     }
 
-    public function test_it_works_for_a_generator_command()
+    public function test_it_works_for_a_generator_command(): void
     {
         $output = new MemoryConsoleOutput;
 

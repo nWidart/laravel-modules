@@ -34,7 +34,7 @@ class BaseCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_succeeds_when_every_module_action_succeeds()
+    public function test_it_succeeds_when_every_module_action_succeeds(): void
     {
         $command = $this->registerCommand(['Blog' => null, 'Shop' => null]);
 
@@ -44,7 +44,7 @@ class BaseCommandTest extends BaseTestCase
         $this->assertSame(['Blog', 'Shop'], $command->ran);
     }
 
-    public function test_it_fails_when_a_module_action_returns_false_and_runs_the_remaining_modules()
+    public function test_it_fails_when_a_module_action_returns_false_and_runs_the_remaining_modules(): void
     {
         $command = $this->registerCommand(['Blog' => false, 'Shop' => null]);
 
@@ -54,7 +54,7 @@ class BaseCommandTest extends BaseTestCase
         $this->assertSame(['Blog', 'Shop'], $command->ran);
     }
 
-    public function test_it_fails_when_a_module_action_returns_a_failure_code()
+    public function test_it_fails_when_a_module_action_returns_a_failure_code(): void
     {
         $command = $this->registerCommand(['Blog' => null, 'Shop' => BaseCommand::FAILURE]);
 
@@ -64,7 +64,7 @@ class BaseCommandTest extends BaseTestCase
         $this->assertSame(['Blog', 'Shop'], $command->ran);
     }
 
-    public function test_it_fails_when_a_module_action_marks_the_run_as_failed()
+    public function test_it_fails_when_a_module_action_marks_the_run_as_failed(): void
     {
         $command = $this->registerCommand(['Blog' => 'mark', 'Shop' => null]);
 
@@ -74,7 +74,7 @@ class BaseCommandTest extends BaseTestCase
         $this->assertSame(['Blog', 'Shop'], $command->ran);
     }
 
-    public function test_a_failure_does_not_carry_over_to_the_next_run()
+    public function test_a_failure_does_not_carry_over_to_the_next_run(): void
     {
         $command = $this->registerCommand(['Blog' => false, 'Shop' => null]);
 
@@ -83,7 +83,7 @@ class BaseCommandTest extends BaseTestCase
         $this->assertSame(['Blog', 'Shop'], $command->ran);
     }
 
-    public function test_it_fails_without_a_module_when_not_interactive()
+    public function test_it_fails_without_a_module_when_not_interactive(): void
     {
         $command = $this->registerCommand([]);
 
@@ -97,7 +97,7 @@ class BaseCommandTest extends BaseTestCase
         );
     }
 
-    public function test_it_fails_without_a_module_when_prompts_cannot_ask()
+    public function test_it_fails_without_a_module_when_prompts_cannot_ask(): void
     {
         $command = $this->registerCommand([], promptsCanAsk: false);
 
@@ -111,7 +111,7 @@ class BaseCommandTest extends BaseTestCase
         );
     }
 
-    public function test_it_runs_every_module_with_all_without_interaction()
+    public function test_it_runs_every_module_with_all_without_interaction(): void
     {
         $command = $this->registerCommand([]);
 
@@ -122,7 +122,7 @@ class BaseCommandTest extends BaseTestCase
         $this->assertEqualsCanonicalizing(['blog', 'shop'], array_map('strtolower', $command->ran));
     }
 
-    public function test_it_succeeds_with_all_when_there_are_no_modules()
+    public function test_it_succeeds_with_all_when_there_are_no_modules(): void
     {
         $this->repository->delete('Blog');
         $this->repository->delete('Shop');
@@ -139,7 +139,7 @@ class BaseCommandTest extends BaseTestCase
         $this->assertSame([], $command->ran);
     }
 
-    public function test_it_checks_every_module_exists_before_running_any_action()
+    public function test_it_checks_every_module_exists_before_running_any_action(): void
     {
         $command = $this->registerCommand([]);
 
@@ -150,7 +150,7 @@ class BaseCommandTest extends BaseTestCase
         $this->assertStringContainsString('Module [Typo] does not exist.', $this->app[Kernel::class]->output());
     }
 
-    public function test_it_prints_an_error_line_for_an_unknown_module()
+    public function test_it_prints_an_error_line_for_an_unknown_module(): void
     {
         $command = $this->registerCommand([]);
 
@@ -163,7 +163,7 @@ class BaseCommandTest extends BaseTestCase
         $this->assertSame(1, substr_count($output, 'ERROR'));
     }
 
-    public function test_it_names_every_unknown_module_in_one_error_line()
+    public function test_it_names_every_unknown_module_in_one_error_line(): void
     {
         $command = $this->registerCommand([]);
 
@@ -176,7 +176,7 @@ class BaseCommandTest extends BaseTestCase
         $this->assertSame(1, substr_count($output, 'ERROR'));
     }
 
-    public function test_every_confirmable_command_has_the_confirmable_force_option()
+    public function test_every_confirmable_command_has_the_confirmable_force_option(): void
     {
         $commands = ConsoleServiceProvider::defaultCommands()
             ->filter(fn (string $class): bool => is_subclass_of($class, ConfirmableCommand::class))

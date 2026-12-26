@@ -33,7 +33,7 @@ class PublishCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_published_module_assets()
+    public function test_it_published_module_assets(): void
     {
         $code = $this->artisan('module:publish', ['module' => 'Blog']);
 
@@ -41,7 +41,7 @@ class PublishCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_refreshes_published_assets_when_published_again()
+    public function test_it_refreshes_published_assets_when_published_again(): void
     {
         $this->artisan('module:publish', ['module' => 'Blog']);
         $this->finder->put(public_path('modules/blog/script.js'), 'stale build');

@@ -41,7 +41,7 @@ class ModuleServiceProviderTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_sub_providers_can_read_module_config_in_register()
+    public function test_sub_providers_can_read_module_config_in_register(): void
     {
         $this->writeModuleConfig('config.php', ['name' => 'Blog']);
 
@@ -57,7 +57,7 @@ class ModuleServiceProviderTest extends BaseTestCase
         $this->assertSame('Blog', $this->app->getProvider(ModuleConfigReadingProvider::class)->moduleName);
     }
 
-    public function test_later_providers_can_read_module_config_before_module_boot()
+    public function test_later_providers_can_read_module_config_before_module_boot(): void
     {
         $this->writeModuleConfig('config.php', ['name' => 'Blog']);
 
@@ -68,7 +68,7 @@ class ModuleServiceProviderTest extends BaseTestCase
         $this->assertSame('Blog', $reader->moduleName);
     }
 
-    public function test_boot_merges_config_when_register_does_not_call_parent()
+    public function test_boot_merges_config_when_register_does_not_call_parent(): void
     {
         $this->writeModuleConfig('config.php', ['name' => 'Blog']);
         $provider = new class($this->app) extends ModuleServiceProvider
@@ -90,7 +90,7 @@ class ModuleServiceProviderTest extends BaseTestCase
         );
     }
 
-    public function test_boot_skips_config_already_registered_by_the_base_provider()
+    public function test_boot_skips_config_already_registered_by_the_base_provider(): void
     {
         $this->writeModuleConfig('config.php', ['name' => 'Blog']);
         $provider = $this->registerModuleConfig();
@@ -101,7 +101,7 @@ class ModuleServiceProviderTest extends BaseTestCase
         $this->assertSame(['name' => 'Blog'], config('blog'));
     }
 
-    public function test_explicitly_registering_config_again_in_boot_preserves_values_and_publish_paths()
+    public function test_explicitly_registering_config_again_in_boot_preserves_values_and_publish_paths(): void
     {
         $this->writeModuleConfig('config.php', ['name' => 'Blog', 'settings' => ['theme' => 'light']]);
         $this->writeModuleConfig('nested/options.php', ['tags' => ['a', 'b'], 'cache' => ['store' => 'file']]);
@@ -142,7 +142,7 @@ class ModuleServiceProviderTest extends BaseTestCase
         $this->assertSame($paths, ServiceProvider::pathsToPublish($provider::class, 'config'));
     }
 
-    public function test_app_config_values_override_module_defaults()
+    public function test_app_config_values_override_module_defaults(): void
     {
         $this->writeModuleConfig('config.php', ['name' => 'Blog', 'posts_per_page' => 15]);
         $this->writeModuleConfig('settings.php', ['theme' => 'light']);
@@ -159,7 +159,7 @@ class ModuleServiceProviderTest extends BaseTestCase
         $this->assertSame('dark', config('blog.settings.theme'));
     }
 
-    public function test_module_only_config_keys_stay_available_when_the_app_overrides_others()
+    public function test_module_only_config_keys_stay_available_when_the_app_overrides_others(): void
     {
         $this->writeModuleConfig('config.php', ['name' => 'Blog', 'posts_per_page' => 15]);
         $this->writeModuleConfig('settings.php', ['theme' => 'light', 'cache' => true]);
@@ -176,7 +176,7 @@ class ModuleServiceProviderTest extends BaseTestCase
         $this->assertTrue(config('blog.settings.cache'));
     }
 
-    public function test_app_only_config_keys_are_kept_when_the_app_overrides_others()
+    public function test_app_only_config_keys_are_kept_when_the_app_overrides_others(): void
     {
         $this->writeModuleConfig('config.php', ['name' => 'Blog']);
         $this->writeModuleConfig('settings.php', ['theme' => 'light']);
@@ -193,7 +193,7 @@ class ModuleServiceProviderTest extends BaseTestCase
         $this->assertSame('serif', config('blog.settings.font'));
     }
 
-    public function test_nested_config_arrays_merge_with_the_app_value_winning()
+    public function test_nested_config_arrays_merge_with_the_app_value_winning(): void
     {
         $this->writeModuleConfig('config.php', [
             'cache' => ['enabled' => false, 'store' => 'file', 'ttl' => ['posts' => 60, 'tags' => 120]],
@@ -213,7 +213,7 @@ class ModuleServiceProviderTest extends BaseTestCase
         $this->assertSame(['name' => 'redis', 'path' => 'blog'], config('blog.nested.options.driver'));
     }
 
-    public function test_a_shorter_app_list_replaces_the_module_list()
+    public function test_a_shorter_app_list_replaces_the_module_list(): void
     {
         $this->writeModuleConfig('config.php', ['tags' => ['a', 'b', 'c']]);
         $this->writeModuleConfig('settings.php', ['themes' => ['light', 'dark']]);
@@ -228,7 +228,7 @@ class ModuleServiceProviderTest extends BaseTestCase
         $this->assertSame(['dark'], config('blog.settings.themes'));
     }
 
-    public function test_an_empty_app_array_clears_the_module_value()
+    public function test_an_empty_app_array_clears_the_module_value(): void
     {
         $this->writeModuleConfig('config.php', ['tags' => ['a', 'b', 'c'], 'cache' => ['store' => 'file']]);
         config(['blog' => ['tags' => [], 'cache' => []]]);
@@ -239,7 +239,7 @@ class ModuleServiceProviderTest extends BaseTestCase
         $this->assertSame([], config('blog.cache'));
     }
 
-    public function test_a_list_nested_in_an_associative_array_is_replaced_while_the_rest_merges()
+    public function test_a_list_nested_in_an_associative_array_is_replaced_while_the_rest_merges(): void
     {
         $this->writeModuleConfig('config.php', [
             'cache' => ['enabled' => false, 'store' => 'file', 'tags' => ['posts', 'comments', 'users']],
@@ -261,7 +261,7 @@ class ModuleServiceProviderTest extends BaseTestCase
         );
     }
 
-    public function test_an_app_list_replaces_a_module_associative_array_and_the_reverse()
+    public function test_an_app_list_replaces_a_module_associative_array_and_the_reverse(): void
     {
         $this->writeModuleConfig('config.php', ['drivers' => ['file' => true], 'channels' => ['mail', 'sms']]);
         config(['blog' => ['drivers' => ['redis'], 'channels' => ['mail' => true]]]);
@@ -272,7 +272,7 @@ class ModuleServiceProviderTest extends BaseTestCase
         $this->assertSame(['mail' => true], config('blog.channels'));
     }
 
-    public function test_a_dedicated_config_file_still_wins_over_config_php_when_the_app_has_config()
+    public function test_a_dedicated_config_file_still_wins_over_config_php_when_the_app_has_config(): void
     {
         $this->writeModuleConfig('config.php', ['name' => 'Blog', 'settings' => ['theme' => 'dark', 'per_page' => 10]]);
         $this->writeModuleConfig('settings.php', ['theme' => 'light']);
@@ -286,7 +286,7 @@ class ModuleServiceProviderTest extends BaseTestCase
         $this->assertSame(10, config('blog.settings.per_page'));
     }
 
-    public function test_a_dedicated_config_file_wins_over_the_same_key_in_config_php()
+    public function test_a_dedicated_config_file_wins_over_the_same_key_in_config_php(): void
     {
         // Written in this order so a directory listing in creation order would load config.php last.
         $this->writeModuleConfig('settings.php', ['theme' => 'light']);
@@ -306,7 +306,7 @@ class ModuleServiceProviderTest extends BaseTestCase
         $this->assertSame('file', config('blog.nested.options.driver'));
     }
 
-    public function test_config_files_are_published_to_the_path_of_their_config_key()
+    public function test_config_files_are_published_to_the_path_of_their_config_key(): void
     {
         $this->writeModuleConfig('config.php', ['name' => 'Blog']);
         $this->writeModuleConfig('settings.php', ['theme' => 'light']);
@@ -334,7 +334,7 @@ class ModuleServiceProviderTest extends BaseTestCase
         $this->assertTrue(config('blog.extra.enabled'));
     }
 
-    public function test_cached_config_still_registers_publish_paths_in_the_console()
+    public function test_cached_config_still_registers_publish_paths_in_the_console(): void
     {
         $this->writeModuleConfig('config.php', ['name' => 'Blog']);
         $this->writeModuleConfig('settings.php', ['theme' => 'light']);
@@ -352,7 +352,7 @@ class ModuleServiceProviderTest extends BaseTestCase
         $this->assertSame(['name' => 'Cached Blog'], config('blog'));
     }
 
-    public function test_views_are_published_in_the_console()
+    public function test_views_are_published_in_the_console(): void
     {
         $provider = $this->moduleProvider();
         $provider->registerModuleViews();

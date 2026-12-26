@@ -25,7 +25,7 @@ class ScheduledTasksTagTest extends BaseTestCase
         $app['config']->set('actuator.exposure.include', ['scheduledtasks']);
     }
 
-    public function test_a_task_of_a_module_has_the_module_tag()
+    public function test_a_task_of_a_module_has_the_module_tag(): void
     {
         $this->app->make(Schedule::class)->command('migrate')->daily();
         $this->app->register(new class($this->app) extends ModuleServiceProvider

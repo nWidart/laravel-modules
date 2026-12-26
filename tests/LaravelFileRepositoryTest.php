@@ -39,7 +39,7 @@ class LaravelFileRepositoryTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_adds_location_to_paths()
+    public function test_it_adds_location_to_paths(): void
     {
         $this->repository->addLocation('some/path');
 
@@ -48,7 +48,7 @@ class LaravelFileRepositoryTest extends BaseTestCase
         $this->assertEquals('some/path', $paths[0]);
     }
 
-    public function test_it_returns_a_collection()
+    public function test_it_returns_a_collection(): void
     {
         $this->repository->addLocation(__DIR__.'/stubs/valid');
 
@@ -56,7 +56,7 @@ class LaravelFileRepositoryTest extends BaseTestCase
         $this->assertInstanceOf(Collection::class, $this->repository->collections());
     }
 
-    public function test_it_returns_all_enabled_modules()
+    public function test_it_returns_all_enabled_modules(): void
     {
         $this->repository->addLocation(__DIR__.'/stubs/valid');
 
@@ -64,7 +64,7 @@ class LaravelFileRepositoryTest extends BaseTestCase
         $this->assertCount(0, $this->repository->allEnabled());
     }
 
-    public function test_it_returns_all_disabled_modules()
+    public function test_it_returns_all_disabled_modules(): void
     {
         $this->repository->addLocation(__DIR__.'/stubs/valid');
 
@@ -72,21 +72,21 @@ class LaravelFileRepositoryTest extends BaseTestCase
         $this->assertCount(2, $this->repository->allDisabled());
     }
 
-    public function test_it_counts_all_modules()
+    public function test_it_counts_all_modules(): void
     {
         $this->repository->addLocation(__DIR__.'/stubs/valid');
 
         $this->assertEquals(2, $this->repository->count());
     }
 
-    public function test_it_finds_a_module()
+    public function test_it_finds_a_module(): void
     {
         $this->repository->addLocation(__DIR__.'/stubs/valid');
 
         $this->assertInstanceOf(Module::class, $this->repository->find('recipe'));
     }
 
-    public function test_it_finds_a_module_by_the_kebab_or_snake_name_it_was_made_with()
+    public function test_it_finds_a_module_by_the_kebab_or_snake_name_it_was_made_with(): void
     {
         $this->createModule('zz-probe-mod');
 
@@ -100,7 +100,7 @@ class LaravelFileRepositoryTest extends BaseTestCase
         $this->assertFalse($this->repository->has('zz-other-mod'));
     }
 
-    public function test_an_exact_module_name_match_wins_over_the_studly_fallback()
+    public function test_an_exact_module_name_match_wins_over_the_studly_fallback(): void
     {
         $this->createModule('BlogPost');
 
@@ -115,7 +115,7 @@ class LaravelFileRepositoryTest extends BaseTestCase
         $this->assertSame('BlogPost', $this->repository->find('blog_post')?->getName());
     }
 
-    public function test_it_keeps_the_scanned_modules_until_they_are_reset()
+    public function test_it_keeps_the_scanned_modules_until_they_are_reset(): void
     {
         $files = $this->app['files'];
         $location = sys_get_temp_dir().'/laravel-modules-'.uniqid();
@@ -139,7 +139,7 @@ class LaravelFileRepositoryTest extends BaseTestCase
         $this->assertTrue($this->repository->has('Store'));
     }
 
-    public function test_a_missed_lookup_scans_again_when_the_modules_path_changed()
+    public function test_a_missed_lookup_scans_again_when_the_modules_path_changed(): void
     {
         $files = $this->app['files'];
         $location = sys_get_temp_dir().'/laravel-modules-'.uniqid();
@@ -155,7 +155,7 @@ class LaravelFileRepositoryTest extends BaseTestCase
         $this->assertArrayHasKey('shop', $this->repository->all());
     }
 
-    public function test_it_sees_modules_made_changed_and_deleted_in_the_same_application()
+    public function test_it_sees_modules_made_changed_and_deleted_in_the_same_application(): void
     {
         $repository = $this->app[RepositoryInterface::class];
         $this->assertFalse($repository->has('Blog'));
@@ -180,14 +180,14 @@ class LaravelFileRepositoryTest extends BaseTestCase
         $this->assertFalse($repository->has('Plain'));
     }
 
-    public function test_it_find_or_fail_throws_exception_if_module_not_found()
+    public function test_it_find_or_fail_throws_exception_if_module_not_found(): void
     {
         $this->expectException(ModuleNotFoundException::class);
 
         $this->repository->findOrFail('something');
     }
 
-    public function test_it_finds_the_module_asset_path()
+    public function test_it_finds_the_module_asset_path(): void
     {
         $this->repository->addLocation(__DIR__.'/stubs/valid/Recipe');
         $assetPath = $this->repository->assetPath('recipe');
@@ -195,14 +195,14 @@ class LaravelFileRepositoryTest extends BaseTestCase
         $this->assertEquals(public_path('modules/recipe'), $assetPath);
     }
 
-    public function test_it_gets_the_used_storage_path()
+    public function test_it_gets_the_used_storage_path(): void
     {
         $path = $this->repository->getUsedStoragePath();
 
         $this->assertEquals(storage_path('app/modules/modules.used'), $path);
     }
 
-    public function test_it_sets_used_module()
+    public function test_it_sets_used_module(): void
     {
         $this->repository->addLocation(__DIR__.'/stubs/valid');
 
@@ -211,7 +211,7 @@ class LaravelFileRepositoryTest extends BaseTestCase
         $this->assertEquals('Recipe', $this->repository->getUsedNow());
     }
 
-    public function test_it_returns_the_used_module_name_as_a_string()
+    public function test_it_returns_the_used_module_name_as_a_string(): void
     {
         $this->repository->addLocation(__DIR__.'/stubs/valid');
         $this->repository->setUsed('recipe');
@@ -222,7 +222,7 @@ class LaravelFileRepositoryTest extends BaseTestCase
         $this->assertSame('Recipe', $used);
     }
 
-    public function test_it_fires_the_unused_event_on_the_module_it_forgets()
+    public function test_it_fires_the_unused_event_on_the_module_it_forgets(): void
     {
         $this->repository->addLocation(__DIR__.'/stubs/valid');
         $this->repository->setUsed('Recipe');
@@ -237,7 +237,7 @@ class LaravelFileRepositoryTest extends BaseTestCase
         );
     }
 
-    public function test_it_fires_no_unused_event_when_no_module_or_a_missing_module_is_used()
+    public function test_it_fires_no_unused_event_when_no_module_or_a_missing_module_is_used(): void
     {
         $this->repository->addLocation(__DIR__.'/stubs/valid');
         Event::fake();
@@ -251,31 +251,31 @@ class LaravelFileRepositoryTest extends BaseTestCase
         Event::assertNothingDispatched();
     }
 
-    public function test_it_returns_laravel_filesystem()
+    public function test_it_returns_laravel_filesystem(): void
     {
         $this->assertInstanceOf(Filesystem::class, $this->repository->getFiles());
     }
 
-    public function test_it_gets_the_assets_path()
+    public function test_it_gets_the_assets_path(): void
     {
         $this->assertEquals(public_path('modules'), $this->repository->getAssetsPath());
     }
 
-    public function test_it_gets_a_specific_module_asset()
+    public function test_it_gets_a_specific_module_asset(): void
     {
         $path = $this->repository->asset('recipe:test.js');
 
         $this->assertEquals('//localhost/modules/recipe/test.js', $path);
     }
 
-    public function test_it_keeps_the_asset_path_after_a_second_colon()
+    public function test_it_keeps_the_asset_path_after_a_second_colon(): void
     {
         $path = $this->repository->asset('recipe:img/a:b.png');
 
         $this->assertSame('//localhost/modules/recipe/img/a:b.png', $path);
     }
 
-    public function test_it_throws_exception_if_module_is_omitted()
+    public function test_it_throws_exception_if_module_is_omitted(): void
     {
         $this->expectException(InvalidAssetPath::class);
         $this->expectExceptionMessage('Module name was not specified in asset [test.js].');
@@ -283,7 +283,7 @@ class LaravelFileRepositoryTest extends BaseTestCase
         $this->repository->asset('test.js');
     }
 
-    public function test_it_can_detect_if_module_is_active()
+    public function test_it_can_detect_if_module_is_active(): void
     {
         $this->repository->addLocation(__DIR__.'/stubs/valid');
 
@@ -292,7 +292,7 @@ class LaravelFileRepositoryTest extends BaseTestCase
         $this->assertTrue($this->repository->isEnabled('Recipe'));
     }
 
-    public function test_it_can_detect_if_module_is_inactive()
+    public function test_it_can_detect_if_module_is_inactive(): void
     {
         $this->repository->addLocation(__DIR__.'/stubs/valid');
 
@@ -301,26 +301,26 @@ class LaravelFileRepositoryTest extends BaseTestCase
         $this->assertTrue($this->repository->isDisabled('Recipe'));
     }
 
-    public function test_it_can_get_and_set_the_stubs_path()
+    public function test_it_can_get_and_set_the_stubs_path(): void
     {
         $this->repository->setStubPath('some/stub/path');
 
         $this->assertEquals('some/stub/path', $this->repository->getStubPath());
     }
 
-    public function test_it_gets_the_configured_stubs_path_if_enabled()
+    public function test_it_gets_the_configured_stubs_path_if_enabled(): void
     {
         $this->app['config']->set('modules.stubs.enabled', true);
 
         $this->assertEquals(base_path('vendor/nwidart/laravel-modules/src/Commands/stubs'), $this->repository->getStubPath());
     }
 
-    public function test_it_returns_default_stub_path()
+    public function test_it_returns_default_stub_path(): void
     {
         $this->assertNull($this->repository->getStubPath());
     }
 
-    public function test_it_can_disabled_a_module()
+    public function test_it_can_disabled_a_module(): void
     {
         $this->repository->addLocation(__DIR__.'/stubs/valid');
 
@@ -329,7 +329,7 @@ class LaravelFileRepositoryTest extends BaseTestCase
         $this->assertTrue($this->repository->isDisabled('Recipe'));
     }
 
-    public function test_it_can_enable_a_module()
+    public function test_it_can_enable_a_module(): void
     {
         $this->repository->addLocation(__DIR__.'/stubs/valid');
 
@@ -338,7 +338,7 @@ class LaravelFileRepositoryTest extends BaseTestCase
         $this->assertTrue($this->repository->isEnabled('Recipe'));
     }
 
-    public function test_it_can_delete_a_module()
+    public function test_it_can_delete_a_module(): void
     {
         $this->artisan('module:make', ['name' => ['Blog']]);
 
@@ -347,19 +347,19 @@ class LaravelFileRepositoryTest extends BaseTestCase
         $this->assertFalse(is_dir(base_path('modules/Blog')));
     }
 
-    public function test_it_can_register_macros()
+    public function test_it_can_register_macros(): void
     {
         Module::macro('registeredMacro', function (): void {});
 
         $this->assertTrue(Module::hasMacro('registeredMacro'));
     }
 
-    public function test_it_does_not_have_unregistered_macros()
+    public function test_it_does_not_have_unregistered_macros(): void
     {
         $this->assertFalse(Module::hasMacro('unregisteredMacro'));
     }
 
-    public function test_it_calls_macros_on_modules()
+    public function test_it_calls_macros_on_modules(): void
     {
         Module::macro('getReverseName', function (): string {
             return strrev($this->getLowerName());

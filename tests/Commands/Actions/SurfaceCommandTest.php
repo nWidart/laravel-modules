@@ -47,7 +47,7 @@ JSON;
         parent::tearDown();
     }
 
-    public function test_it_says_when_no_surface_is_stored()
+    public function test_it_says_when_no_surface_is_stored(): void
     {
         [$code, $output] = $this->surface([]);
 
@@ -55,7 +55,7 @@ JSON;
         $this->assertStringContainsString('Module [Blog] has no surface stored.', $output);
     }
 
-    public function test_json_shows_a_missing_surface_as_null()
+    public function test_json_shows_a_missing_surface_as_null(): void
     {
         [$code, $output] = $this->surface(['--json' => true]);
 
@@ -66,7 +66,7 @@ JSON;
         );
     }
 
-    public function test_it_shows_the_stored_surface()
+    public function test_it_shows_the_stored_surface(): void
     {
         $this->surface(['--set' => true, '--class' => ['Modules\Blog\Models\Post'], '--route' => ['api/posts/{post}'], '--command' => ['blog:publish']]);
 
@@ -87,7 +87,7 @@ JSON;
         );
     }
 
-    public function test_it_sets_the_surface_deduplicated_and_sorted()
+    public function test_it_sets_the_surface_deduplicated_and_sorted(): void
     {
         [$code, $output] = $this->surface([
             '--set' => true,
@@ -108,7 +108,7 @@ JSON;
         $this->assertSame($surface, json_decode(file_get_contents($this->path()), true)['surface']);
     }
 
-    public function test_set_alone_stores_three_empty_lists()
+    public function test_set_alone_stores_three_empty_lists(): void
     {
         file_put_contents($this->path(), self::MODULE_JSON);
 
@@ -126,7 +126,7 @@ JSON;
 JSON, self::MODULE_JSON), file_get_contents($this->path()));
     }
 
-    public function test_it_keeps_the_rest_of_module_json_intact()
+    public function test_it_keeps_the_rest_of_module_json_intact(): void
     {
         file_put_contents($this->path(), self::MODULE_JSON);
 
@@ -160,7 +160,7 @@ JSON, self::MODULE_JSON), file_get_contents($this->path()));
 JSON, file_get_contents($this->path()));
     }
 
-    public function test_it_replaces_a_stored_surface_in_place()
+    public function test_it_replaces_a_stored_surface_in_place(): void
     {
         file_put_contents($this->path(), "{\n    \"name\": \"Blog\",\n    \"surface\": {\n        \"classes\": [\"Old\"]\n    },\n    \"files\": []\n}");
 
@@ -183,7 +183,7 @@ JSON, file_get_contents($this->path()));
 JSON, file_get_contents($this->path()));
     }
 
-    public function test_setting_the_same_surface_again_does_not_touch_the_file()
+    public function test_setting_the_same_surface_again_does_not_touch_the_file(): void
     {
         $this->surface(['--set' => true, '--class' => ['Modules\Blog\Models\Post']]);
 
@@ -202,7 +202,7 @@ JSON, file_get_contents($this->path()));
         $this->assertSame($mtime, filemtime($this->path()));
     }
 
-    public function test_it_says_when_a_set_changes_nothing()
+    public function test_it_says_when_a_set_changes_nothing(): void
     {
         $this->surface(['--set' => true]);
 
@@ -212,7 +212,7 @@ JSON, file_get_contents($this->path()));
         $this->assertStringContainsString('The surface of module [Blog] is unchanged:', $output);
     }
 
-    public function test_it_sets_the_surface_from_standard_input()
+    public function test_it_sets_the_surface_from_standard_input(): void
     {
         [$code, $output] = $this->surfaceWithStdin(['--json' => true], json_encode([
             'routes' => ['/api/posts/'],
@@ -227,7 +227,7 @@ JSON, file_get_contents($this->path()));
         $this->assertSame(['classes' => [], 'routes' => ['api/posts'], 'commands' => ['blog:publish']], $this->storedSurface());
     }
 
-    public function test_it_reads_a_long_list_from_standard_input()
+    public function test_it_reads_a_long_list_from_standard_input(): void
     {
         $classes = array_map(fn (int $i): string => sprintf('Modules\Blog\Models\Model%03d', $i), range(150, 1));
 
@@ -255,7 +255,7 @@ JSON, file_get_contents($this->path()));
     }
 
     #[DataProvider('invalidStandardInput')]
-    public function test_it_rejects_invalid_standard_input(string $stdin, ?string $list, ?string $value)
+    public function test_it_rejects_invalid_standard_input(string $stdin, ?string $list, ?string $value): void
     {
         $before = file_get_contents($this->path());
 
@@ -270,7 +270,7 @@ JSON, file_get_contents($this->path()));
         $this->assertSame($before, file_get_contents($this->path()));
     }
 
-    public function test_command_is_an_option_on_the_command_line()
+    public function test_command_is_an_option_on_the_command_line(): void
     {
         $output = new BufferedOutput;
 
@@ -285,7 +285,7 @@ JSON, file_get_contents($this->path()));
         );
     }
 
-    public function test_it_clears_the_surface()
+    public function test_it_clears_the_surface(): void
     {
         file_put_contents($this->path(), self::MODULE_JSON);
         $this->surface(['--set' => true, '--class' => ['Modules\Blog\Models\Post']]);
@@ -297,7 +297,7 @@ JSON, file_get_contents($this->path()));
         $this->assertSame(self::MODULE_JSON, file_get_contents($this->path()));
     }
 
-    public function test_clearing_a_missing_surface_changes_nothing()
+    public function test_clearing_a_missing_surface_changes_nothing(): void
     {
         $before = file_get_contents($this->path());
 
@@ -313,7 +313,7 @@ JSON, file_get_contents($this->path()));
         $this->assertStringContainsString('Module [Blog] has no surface stored. Nothing to remove.', $output);
     }
 
-    public function test_it_keeps_every_other_byte_of_module_json()
+    public function test_it_keeps_every_other_byte_of_module_json(): void
     {
         // Numbers PHP cannot hold exactly, escapes, a zero fraction, {} and a two-space indent.
         $original = <<<'JSON'
@@ -359,7 +359,7 @@ JSON, file_get_contents($this->path()));
         $this->assertSame($original, file_get_contents($this->path()));
     }
 
-    public function test_it_writes_crlf_line_breaks_in_a_crlf_file()
+    public function test_it_writes_crlf_line_breaks_in_a_crlf_file(): void
     {
         $original = "{\r\n    \"name\": \"Blog\",\r\n    \"files\": []\r\n}\r\n";
         file_put_contents($this->path(), $original);
@@ -373,7 +373,7 @@ JSON, file_get_contents($this->path()));
         );
     }
 
-    public function test_it_sets_the_surface_in_an_empty_object()
+    public function test_it_sets_the_surface_in_an_empty_object(): void
     {
         file_put_contents($this->path(), "{}\n");
 
@@ -391,7 +391,7 @@ JSON, file_get_contents($this->path()));
         $this->assertSame("{}\n", file_get_contents($this->path()));
     }
 
-    public function test_a_concurrent_edit_is_kept()
+    public function test_a_concurrent_edit_is_kept(): void
     {
         $command = new class extends SurfaceCommand
         {
@@ -412,7 +412,7 @@ JSON, file_get_contents($this->path()));
         $this->assertSame('{"name": "Blog", "edited": true}', file_get_contents($this->path()));
     }
 
-    public function test_it_writes_module_json_in_place()
+    public function test_it_writes_module_json_in_place(): void
     {
         $this->skipUnlessLinksWork();
 
@@ -429,7 +429,7 @@ JSON, file_get_contents($this->path()));
         $this->assertSame(['blog:publish'], json_decode(file_get_contents($link), true)['surface']['commands']);
     }
 
-    public function test_a_symlinked_module_json_stays_a_symlink()
+    public function test_a_symlinked_module_json_stays_a_symlink(): void
     {
         $this->skipUnlessLinksWork();
 
@@ -459,7 +459,7 @@ JSON, file_get_contents($this->path()));
     }
 
     #[DataProvider('invalidStoredEntries')]
-    public function test_show_rejects_an_invalid_stored_entry(string $list, string $entry)
+    public function test_show_rejects_an_invalid_stored_entry(string $list, string $entry): void
     {
         $surface = ['classes' => [], 'routes' => [], 'commands' => []];
         $surface[$list] = [$entry];
@@ -475,7 +475,7 @@ JSON, file_get_contents($this->path()));
         $this->assertSame($entry, $document['errors'][0]['value']);
     }
 
-    public function test_show_prints_valid_stored_entries_as_stored()
+    public function test_show_prints_valid_stored_entries_as_stored(): void
     {
         $surface = [
             'classes' => ['Modules\Blog\Post', 'modules\blog\post'],
@@ -490,7 +490,7 @@ JSON, file_get_contents($this->path()));
         $this->assertSame($surface, json_decode($output, true)['surface']);
     }
 
-    public function test_a_module_name_with_invalid_utf8_gives_a_parseable_document()
+    public function test_a_module_name_with_invalid_utf8_gives_a_parseable_document(): void
     {
         [$code, $output] = $this->surface(['module' => "\xB1\x31", '--json' => true]);
 
@@ -501,7 +501,7 @@ JSON, file_get_contents($this->path()));
         $this->assertNull($document['errors'][0]['list']);
     }
 
-    public function test_the_module_returns_the_new_surface_in_the_same_process()
+    public function test_the_module_returns_the_new_surface_in_the_same_process(): void
     {
         $module = $this->app[RepositoryInterface::class]->find('Blog');
         $this->assertNull($module->get('surface'));
@@ -518,7 +518,7 @@ JSON, file_get_contents($this->path()));
         $this->assertNull($this->app[RepositoryInterface::class]->find('Blog')->get('surface'));
     }
 
-    public function test_an_unknown_module_fails()
+    public function test_an_unknown_module_fails(): void
     {
         [$code, $output] = $this->surface(['module' => 'Shop', '--json' => true]);
 
@@ -529,7 +529,7 @@ JSON, file_get_contents($this->path()));
         );
     }
 
-    public function test_an_invalid_module_json_fails()
+    public function test_an_invalid_module_json_fails(): void
     {
         // The repository already read the file, so the command finds the module and reads the broken file.
         file_put_contents($this->path(), '{"name": "Blog",');
@@ -541,7 +541,7 @@ JSON, file_get_contents($this->path()));
         $this->assertSame('{"name": "Blog",', file_get_contents($this->path()));
     }
 
-    public function test_an_unreadable_module_json_fails()
+    public function test_an_unreadable_module_json_fails(): void
     {
         $this->skipUnlessPermissionsApply();
 
@@ -557,7 +557,7 @@ JSON, file_get_contents($this->path()));
         $this->assertStringStartsWith('Could not read '.$this->path(), json_decode($output, true)['errors'][0]['message']);
     }
 
-    public function test_an_unreadable_module_json_found_by_a_new_scan_fails()
+    public function test_an_unreadable_module_json_found_by_a_new_scan_fails(): void
     {
         $this->skipUnlessPermissionsApply();
 
@@ -581,7 +581,7 @@ JSON, file_get_contents($this->path()));
         $this->assertStringContainsString('Permission denied', $document['errors'][0]['message']);
     }
 
-    public function test_an_invalid_module_json_found_by_a_new_scan_fails()
+    public function test_an_invalid_module_json_found_by_a_new_scan_fails(): void
     {
         $before = file_get_contents($this->path());
         file_put_contents($this->path(), '{"name": "Blog",');
@@ -601,7 +601,7 @@ JSON, file_get_contents($this->path()));
         $this->assertSame('{"name": "Blog",', $after);
     }
 
-    public function test_a_module_skipped_as_broken_fails_with_the_reason()
+    public function test_a_module_skipped_as_broken_fails_with_the_reason(): void
     {
         $this->app['config']->set('modules.skip_broken_modules', true);
 
@@ -645,7 +645,7 @@ JSON, file_get_contents($this->path()));
     }
 
     #[DataProvider('invalidEntries')]
-    public function test_it_rejects_an_invalid_entry_and_writes_nothing(string $option, string $entry)
+    public function test_it_rejects_an_invalid_entry_and_writes_nothing(string $option, string $entry): void
     {
         $before = file_get_contents($this->path());
 
@@ -664,7 +664,7 @@ JSON, file_get_contents($this->path()));
         $this->assertSame($before, file_get_contents($this->path()));
     }
 
-    public function test_it_reports_every_invalid_entry()
+    public function test_it_reports_every_invalid_entry(): void
     {
         [$code, $output] = $this->surface([
             '--set' => true,
@@ -694,7 +694,7 @@ JSON, file_get_contents($this->path()));
     }
 
     #[DataProvider('conflictingOptions')]
-    public function test_conflicting_options_are_a_usage_error(array $options)
+    public function test_conflicting_options_are_a_usage_error(array $options): void
     {
         $before = file_get_contents($this->path());
 

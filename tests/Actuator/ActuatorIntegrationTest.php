@@ -25,36 +25,36 @@ class ActuatorIntegrationTest extends BaseTestCase
         ];
     }
 
-    public function test_it_registers_the_modules_indicator()
+    public function test_it_registers_the_modules_indicator(): void
     {
         $this->assertSame(ModulesHealthIndicator::class, config('actuator.health.indicators')['modules']);
     }
 
-    public function test_it_keeps_the_actuator_indicators()
+    public function test_it_keeps_the_actuator_indicators(): void
     {
         $this->assertArrayHasKey('ping', config('actuator.health.indicators'));
     }
 
     #[DefineEnvironment('disableIntegration')]
-    public function test_it_registers_no_modules_indicator_when_the_integration_is_disabled()
+    public function test_it_registers_no_modules_indicator_when_the_integration_is_disabled(): void
     {
         $this->assertArrayNotHasKey('modules', config('actuator.health.indicators'));
     }
 
     #[DefineEnvironment('removeIntegrationConfig')]
-    public function test_a_missing_actuator_config_key_enables_the_integration()
+    public function test_a_missing_actuator_config_key_enables_the_integration(): void
     {
         $this->assertNull(config('modules.actuator'));
         $this->assertSame(ModulesHealthIndicator::class, config('actuator.health.indicators')['modules']);
     }
 
     #[DefineEnvironment('defineApplicationIndicators')]
-    public function test_an_application_modules_indicator_wins()
+    public function test_an_application_modules_indicator_wins(): void
     {
         $this->assertSame(PingHealthIndicator::class, config('actuator.health.indicators')['modules']);
     }
 
-    public function test_a_module_provider_registers_its_indicators_under_the_module_name()
+    public function test_a_module_provider_registers_its_indicators_under_the_module_name(): void
     {
         $this->registerModuleProvider();
 
@@ -66,7 +66,7 @@ class ActuatorIntegrationTest extends BaseTestCase
         $this->assertArrayHasKey('ping', $indicators);
     }
 
-    public function test_a_module_provider_registers_no_indicators_when_the_integration_is_disabled()
+    public function test_a_module_provider_registers_no_indicators_when_the_integration_is_disabled(): void
     {
         config(['modules.actuator.enabled' => false]);
 
@@ -75,7 +75,7 @@ class ActuatorIntegrationTest extends BaseTestCase
         $this->assertSame([], preg_grep('/^module:/', array_keys(config('actuator.health.indicators'))));
     }
 
-    public function test_an_application_indicator_wins_over_a_module_indicator_with_the_same_name()
+    public function test_an_application_indicator_wins_over_a_module_indicator_with_the_same_name(): void
     {
         config(['actuator.health.indicators' => ['module:blog:payments' => PingHealthIndicator::class]]);
 
@@ -88,7 +88,7 @@ class ActuatorIntegrationTest extends BaseTestCase
     }
 
     #[DefineEnvironment('showOnlyPing')]
-    public function test_the_health_endpoint_reports_the_modules_and_the_module_indicators()
+    public function test_the_health_endpoint_reports_the_modules_and_the_module_indicators(): void
     {
         $this->createModule('Blog');
 
@@ -122,7 +122,7 @@ class ActuatorIntegrationTest extends BaseTestCase
     }
 
     #[DefineEnvironment('showOnlyPing')]
-    public function test_the_health_endpoint_reports_a_single_module_indicator()
+    public function test_the_health_endpoint_reports_a_single_module_indicator(): void
     {
         $this->registerModuleProvider();
 

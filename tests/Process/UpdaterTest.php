@@ -43,7 +43,7 @@ class UpdaterTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_escapes_malicious_package_names_and_versions()
+    public function test_it_escapes_malicious_package_names_and_versions(): void
     {
         $packages = [
             'acme/foo";touch '.$this->marker.';"' => '^1.0',
@@ -74,7 +74,7 @@ class UpdaterTest extends BaseTestCase
         $this->assertFileDoesNotExist($this->marker);
     }
 
-    public function test_it_keeps_regular_version_constraints_intact()
+    public function test_it_keeps_regular_version_constraints_intact(): void
     {
         $this->writeModuleComposer(['require' => ['acme/foo' => '^1.0 || ^2.0', 'acme/bar' => 'dev-main']]);
 
@@ -83,14 +83,14 @@ class UpdaterTest extends BaseTestCase
         $this->assertSame(["composer require 'acme/foo:^1.0 || ^2.0' 'acme/bar:dev-main' "], $commands);
     }
 
-    public function test_it_runs_nothing_without_requirements()
+    public function test_it_runs_nothing_without_requirements(): void
     {
         $this->writeModuleComposer([]);
 
         $this->assertSame([], $this->runUpdater());
     }
 
-    public function test_it_adds_a_scripts_section_when_the_app_composer_json_has_none()
+    public function test_it_adds_a_scripts_section_when_the_app_composer_json_has_none(): void
     {
         $this->writeAppComposer(['name' => 'acme/app', 'require-dev' => new \stdClass]);
         $this->writeModuleComposer(['scripts' => ['post-update-cmd' => ['@php artisan blog:sync']]]);
@@ -103,7 +103,7 @@ class UpdaterTest extends BaseTestCase
         $this->assertStringContainsString('"require-dev": {}', file_get_contents(base_path('composer.json')));
     }
 
-    public function test_it_merges_scripts_defined_as_strings()
+    public function test_it_merges_scripts_defined_as_strings(): void
     {
         $this->writeAppComposer(['scripts' => [
             'post-update-cmd' => '@php artisan vendor:publish',
@@ -124,7 +124,7 @@ class UpdaterTest extends BaseTestCase
         ], $this->readAppComposer()['scripts']);
     }
 
-    public function test_merged_scripts_are_written_as_a_json_list()
+    public function test_merged_scripts_are_written_as_a_json_list(): void
     {
         $this->writeAppComposer(['scripts' => ['post-autoload-dump' => ['@php artisan package:discover', '@php artisan blog:sync']]]);
         $this->writeModuleComposer(['scripts' => ['post-autoload-dump' => ['@php artisan package:discover', '@php artisan blog:cache']]]);
@@ -140,7 +140,7 @@ class UpdaterTest extends BaseTestCase
         $this->assertStringEndsWith("}\n", $contents);
     }
 
-    public function test_it_leaves_the_app_composer_json_untouched_without_module_scripts()
+    public function test_it_leaves_the_app_composer_json_untouched_without_module_scripts(): void
     {
         $this->writeAppComposer(['name' => 'acme/app', 'require-dev' => new \stdClass]);
         $before = file_get_contents(base_path('composer.json'));

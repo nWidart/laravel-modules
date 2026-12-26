@@ -38,7 +38,7 @@ class JobMakeCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_generates_the_job_class()
+    public function test_it_generates_the_job_class(): void
     {
         $code = $this->artisan('module:make-job', ['name' => 'SomeJob', 'module' => 'Blog']);
 
@@ -46,7 +46,7 @@ class JobMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generated_correct_file_with_content()
+    public function test_it_generated_correct_file_with_content(): void
     {
         $code = $this->artisan('module:make-job', ['name' => 'SomeJob', 'module' => 'Blog']);
 
@@ -56,7 +56,7 @@ class JobMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generated_correct_sync_job_file_with_content()
+    public function test_it_generated_correct_sync_job_file_with_content(): void
     {
         $code = $this->artisan('module:make-job', ['name' => 'SomeJob', 'module' => 'Blog', '--sync' => true]);
 
@@ -66,7 +66,7 @@ class JobMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_can_change_the_default_namespace()
+    public function test_it_can_change_the_default_namespace(): void
     {
         $this->app['config']->set('modules.paths.generator.jobs.path', 'SuperJobs');
 
@@ -78,7 +78,7 @@ class JobMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_can_change_the_default_namespace_specific()
+    public function test_it_can_change_the_default_namespace_specific(): void
     {
         $this->app['config']->set('modules.paths.generator.jobs.namespace', 'SuperJobs');
 
@@ -90,7 +90,7 @@ class JobMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_generated_queued_job_uses_the_foundation_queueable_trait()
+    public function test_generated_queued_job_uses_the_foundation_queueable_trait(): void
     {
         $this->assertSame(0, $this->artisan('module:make-job', ['name' => 'LoadedQueuedJob', 'module' => 'Blog']));
 
@@ -100,7 +100,7 @@ class JobMakeCommandTest extends BaseTestCase
         $this->assertSame([Queueable::class], array_values(class_uses($class)));
     }
 
-    public function test_generated_sync_job_loads_and_is_not_queued()
+    public function test_generated_sync_job_loads_and_is_not_queued(): void
     {
         $this->assertSame(0, $this->artisan('module:make-job', ['name' => 'LoadedSyncJob', 'module' => 'Blog', '--sync' => true]));
 

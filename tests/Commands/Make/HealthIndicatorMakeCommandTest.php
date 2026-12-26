@@ -31,7 +31,7 @@ class HealthIndicatorMakeCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_generates_a_new_health_indicator_class()
+    public function test_it_generates_a_new_health_indicator_class(): void
     {
         $code = $this->artisan('module:make-health-indicator', ['name' => 'PaymentsHealthIndicator', 'module' => 'Blog']);
 
@@ -39,7 +39,7 @@ class HealthIndicatorMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generated_correct_file_with_content()
+    public function test_it_generated_correct_file_with_content(): void
     {
         $code = $this->artisan('module:make-health-indicator', ['name' => 'PaymentsHealthIndicator', 'module' => 'Blog']);
 
@@ -49,7 +49,7 @@ class HealthIndicatorMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_prints_how_to_register_the_indicator()
+    public function test_it_prints_how_to_register_the_indicator(): void
     {
         $this->artisan('module:make-health-indicator', ['name' => 'PaymentsHealthIndicator', 'module' => 'Blog']);
 
@@ -59,7 +59,7 @@ class HealthIndicatorMakeCommandTest extends BaseTestCase
         $this->assertStringContainsString("'payments' => \\Modules\\Blog\\Health\\PaymentsHealthIndicator::class,", $output);
     }
 
-    public function test_the_hint_keeps_a_name_without_the_suffix()
+    public function test_the_hint_keeps_a_name_without_the_suffix(): void
     {
         $this->artisan('module:make-health-indicator', ['name' => 'Api\\PaymentGateway', 'module' => 'Blog']);
 
@@ -69,7 +69,7 @@ class HealthIndicatorMakeCommandTest extends BaseTestCase
         $this->assertStringContainsString("'paymentGateway' => \\Modules\\Blog\\Health\\Api\\PaymentGateway::class,", $output);
     }
 
-    public function test_it_prints_no_hint_when_the_file_already_exists()
+    public function test_it_prints_no_hint_when_the_file_already_exists(): void
     {
         $this->artisan('module:make-health-indicator', ['name' => 'PaymentsHealthIndicator', 'module' => 'Blog']);
         $code = $this->artisan('module:make-health-indicator', ['name' => 'PaymentsHealthIndicator', 'module' => 'Blog']);
@@ -78,7 +78,7 @@ class HealthIndicatorMakeCommandTest extends BaseTestCase
         $this->assertStringNotContainsString('Register it as', Artisan::output());
     }
 
-    public function test_it_can_override_with_force_option()
+    public function test_it_can_override_with_force_option(): void
     {
         $this->artisan('module:make-health-indicator', ['name' => 'PaymentsHealthIndicator', 'module' => 'Blog']);
         $code = $this->artisan('module:make-health-indicator', ['name' => 'PaymentsHealthIndicator', 'module' => 'Blog', '--force' => true]);
@@ -87,7 +87,7 @@ class HealthIndicatorMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_can_generate_a_health_indicator_in_sub_namespace_with_correct_generated_file()
+    public function test_it_can_generate_a_health_indicator_in_sub_namespace_with_correct_generated_file(): void
     {
         $code = $this->artisan('module:make-health-indicator', ['name' => 'Api\\PaymentsHealthIndicator', 'module' => 'Blog']);
 
@@ -97,7 +97,7 @@ class HealthIndicatorMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_can_change_the_default_path()
+    public function test_it_can_change_the_default_path(): void
     {
         $this->app['config']->set('modules.paths.generator.health.path', 'app/Monitoring/Health');
 
@@ -109,7 +109,7 @@ class HealthIndicatorMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_can_change_the_default_namespace_specific()
+    public function test_it_can_change_the_default_namespace_specific(): void
     {
         $this->app['config']->set('modules.paths.generator.health.namespace', 'Support\\Health');
 
@@ -122,7 +122,7 @@ class HealthIndicatorMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_studly_cases_every_segment_of_a_nested_lowercase_name()
+    public function test_it_studly_cases_every_segment_of_a_nested_lowercase_name(): void
     {
         $code = $this->artisan('module:make-health-indicator', ['name' => 'api/v2/Payments', 'module' => 'Blog']);
 
@@ -138,7 +138,7 @@ class HealthIndicatorMakeCommandTest extends BaseTestCase
         $this->assertStringContainsString("'payments' => \\Modules\\Blog\\Health\\Api\\V2\\Payments::class,", Artisan::output());
     }
 
-    public function test_a_folder_named_like_the_class_stays_in_the_namespace()
+    public function test_a_folder_named_like_the_class_stays_in_the_namespace(): void
     {
         $code = $this->artisan('module:make-health-indicator', ['name' => 'Payments/Payments', 'module' => 'Blog']);
 
@@ -158,7 +158,7 @@ class HealthIndicatorMakeCommandTest extends BaseTestCase
     }
 
     #[DataProvider('appFolders')]
-    public function test_without_a_health_generator_config_the_path_and_namespace_follow_the_app_folder(string $appFolder, string $folder)
+    public function test_without_a_health_generator_config_the_path_and_namespace_follow_the_app_folder(string $appFolder, string $folder): void
     {
         $this->assertNull($this->app['config']->get('modules.paths.generator.health'));
         $this->app['config']->set('modules.paths.app_folder', $appFolder);
