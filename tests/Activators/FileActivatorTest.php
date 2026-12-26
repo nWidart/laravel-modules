@@ -14,20 +14,14 @@ class FileActivatorTest extends BaseTestCase
 {
     use MatchesSnapshots;
 
-    /**
-     * @var TestModule
-     */
-    private $module;
+    private ?TestModule $module = null;
 
     /**
      * @var Filesystem
      */
     private $finder;
 
-    /**
-     * @var FileActivator
-     */
-    private $activator;
+    private ?FileActivator $activator = null;
 
     protected function setUp(): void
     {
