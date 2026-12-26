@@ -80,10 +80,7 @@ class PolicyMakeCommand extends GeneratorCommand
         return $path.$policyPath->getPath().'/'.$this->getFileName().'.php';
     }
 
-    /**
-     * @return string
-     */
-    private function getFileName()
+    private function getFileName(): string
     {
         return $this->getClassPath();
     }

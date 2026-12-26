@@ -65,10 +65,7 @@ final class ChannelMakeCommand extends GeneratorCommand
         return $path.$channelPath->getPath().'/'.$this->getFileName().'.php';
     }
 
-    /**
-     * @return string
-     */
-    private function getFileName()
+    private function getFileName(): string
     {
         return $this->getClassPath();
     }

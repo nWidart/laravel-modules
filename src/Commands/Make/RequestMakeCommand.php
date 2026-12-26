@@ -80,10 +80,7 @@ class RequestMakeCommand extends GeneratorCommand
         return $path.$requestPath->getPath().'/'.$this->getFileName().'.php';
     }
 
-    /**
-     * @return string
-     */
-    private function getFileName()
+    private function getFileName(): string
     {
         return $this->getClassPath();
     }

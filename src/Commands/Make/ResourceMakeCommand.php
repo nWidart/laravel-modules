@@ -76,10 +76,7 @@ class ResourceMakeCommand extends GeneratorCommand
         return $path.$resourcePath->getPath().'/'.$this->getFileName().'.php';
     }
 
-    /**
-     * @return string
-     */
-    private function getFileName()
+    private function getFileName(): string
     {
         return $this->getClassPath();
     }

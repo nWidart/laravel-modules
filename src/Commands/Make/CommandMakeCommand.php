@@ -104,10 +104,7 @@ class CommandMakeCommand extends GeneratorCommand
         return $path.$commandPath->getPath().'/'.$this->getFileName().'.php';
     }
 
-    /**
-     * @return string
-     */
-    private function getFileName()
+    private function getFileName(): string
     {
         return $this->getClassPath();
     }
