@@ -97,8 +97,6 @@ abstract class ModulesServiceProvider extends ServiceProvider
     }
 
     /**
-     * Register providers.
-     *
      * @return void
      */
     protected function registerProviders()

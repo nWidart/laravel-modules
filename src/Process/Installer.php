@@ -43,19 +43,10 @@ class Installer
      */
     protected int $timeout = 3360;
 
-    /**
-     * Type
-     */
     private ?string $type;
 
-    /**
-     * Tree
-     */
     private bool $tree;
 
-    /**
-     * The constructor.
-     */
     public function __construct(string $name, ?string $version = null, ?string $type = null, bool $tree = false)
     {
         $this->name = $name;
@@ -155,8 +146,6 @@ class Installer
     }
 
     /**
-     * Get destination path.
-     *
      * @throws LogicException
      */
     public function getDestinationPath(): string
@@ -212,9 +201,6 @@ class Installer
         return is_null($this->version) ? 'master' : $this->version;
     }
 
-    /**
-     * Get module name.
-     */
     public function getModuleName(): string
     {
         $parts = explode('/', $this->name);

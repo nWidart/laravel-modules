@@ -25,9 +25,6 @@ class ModuleManifest
      */
     public Collection $paths;
 
-    /**
-     * The manifest path.
-     */
     public ?string $manifestPath;
 
     /**

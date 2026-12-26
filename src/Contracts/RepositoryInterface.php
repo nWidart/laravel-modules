@@ -102,9 +102,6 @@ interface RepositoryInterface
      */
     public function getModulePath(string $moduleName);
 
-    /**
-     * Get Files
-     */
     public function getFiles(): Filesystem;
 
     /**

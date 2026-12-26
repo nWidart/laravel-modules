@@ -54,8 +54,6 @@ abstract class Module
     private ActivatorInterface $activator;
 
     /**
-     * The constructor.
-     *
      * @param  (Container&\Illuminate\Contracts\Foundation\Application)|(Container&Application)  $app
      */
     public function __construct(Container $app, string $name, string $path)
@@ -96,9 +94,6 @@ abstract class Module
         return $paths;
     }
 
-    /**
-     * Get name.
-     */
     public function getName(): string
     {
         return $this->name;
@@ -152,17 +147,11 @@ abstract class Module
         return (string) ($this->get('priority') ?? 0);
     }
 
-    /**
-     * Get path.
-     */
     public function getPath(): string
     {
         return $this->path;
     }
 
-    /**
-     * Get app path.
-     */
     public function getAppPath(): string
     {
         $app_path = rtrim($this->getExtraPath(config('modules.paths.app_folder', '')), '/');
@@ -170,9 +159,6 @@ abstract class Module
         return is_dir($app_path) ? $app_path : $this->getPath();
     }
 
-    /**
-     * Set path.
-     */
     public function setPath(string $path): self
     {
         $this->path = $path;
@@ -396,9 +382,6 @@ abstract class Module
         return $result;
     }
 
-    /**
-     * Get extra path.
-     */
     public function getExtraPath(?string $path): string
     {
         return $this->getPath().($path ? '/'.$path : '');

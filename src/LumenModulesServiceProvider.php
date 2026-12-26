@@ -40,8 +40,6 @@ class LumenModulesServiceProvider extends ModulesServiceProvider
     }
 
     /**
-     * Setup stub path.
-     *
      * @return void
      */
     public function setupStubPath()

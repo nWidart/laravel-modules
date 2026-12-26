@@ -24,9 +24,6 @@ trait MigrationLoaderTrait
         }
     }
 
-    /**
-     * Get migration generator path.
-     */
     protected function getMigrationGeneratorPath(): string
     {
         return $this->laravel['modules']->config('paths.generator.migration');

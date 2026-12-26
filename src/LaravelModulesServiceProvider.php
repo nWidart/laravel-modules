@@ -71,8 +71,6 @@ class LaravelModulesServiceProvider extends ModulesServiceProvider
     }
 
     /**
-     * Setup stub path.
-     *
      * The custom `modules.stubs.path` is used only when `modules.stubs.enabled` is true,
      * otherwise the package stubs are used. The path is resolved once the app is booted,
      * so the merged package config and config changed by other providers are taken into account.

@@ -231,9 +231,6 @@ EOT;
         $this->filesystem->put($path.'/'.$className.'.php', $content);
     }
 
-    /**
-     * Get namespace from directory
-     */
     private function getNamespaceFromDirectory(string $directory): string
     {
         // Convert directory separators to namespace separators

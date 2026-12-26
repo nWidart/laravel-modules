@@ -103,9 +103,6 @@ class ListCommands extends BaseCommand
         return $commands;
     }
 
-    /**
-     * Get module namespace
-     */
     protected function getModuleNamespace(string $moduleName): string
     {
         return config('modules.namespace', 'Modules').'\\'.$moduleName;

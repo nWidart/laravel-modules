@@ -42,9 +42,6 @@ class NameParser
         ],
     ];
 
-    /**
-     * The constructor.
-     */
     public function __construct(string $name)
     {
         $this->name = $name;

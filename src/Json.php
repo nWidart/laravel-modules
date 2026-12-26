@@ -28,8 +28,6 @@ class Json
     protected ?Collection $attributes = null;
 
     /**
-     * The constructor.
-     *
      * @param  string  $path
      * @param  array<string, mixed>|null  $attributes
      */
@@ -40,17 +38,11 @@ class Json
         $this->attributes = Collection::make($attributes ?? $this->getAttributes());
     }
 
-    /**
-     * Get filesystem.
-     */
     public function getFilesystem(): Filesystem
     {
         return $this->filesystem;
     }
 
-    /**
-     * Set filesystem.
-     */
     public function setFilesystem(Filesystem $filesystem): self
     {
         $this->filesystem = $filesystem;
@@ -58,17 +50,12 @@ class Json
         return $this;
     }
 
-    /**
-     * Get path.
-     */
     public function getPath(): string
     {
         return $this->path;
     }
 
     /**
-     * Set path.
-     *
      * @param  string  $path
      */
     public function setPath($path): self

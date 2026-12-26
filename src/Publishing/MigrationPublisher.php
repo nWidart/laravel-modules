@@ -6,9 +6,6 @@ use Nwidart\Modules\Migrations\Migrator;
 
 class MigrationPublisher extends AssetPublisher
 {
-    /**
-     * Migrator
-     */
     private Migrator $migrator;
 
     /**
@@ -16,9 +13,6 @@ class MigrationPublisher extends AssetPublisher
      */
     protected bool $force = false;
 
-    /**
-     * MigrationPublisher constructor.
-     */
     public function __construct(Migrator $migrator)
     {
         $this->migrator = $migrator;
