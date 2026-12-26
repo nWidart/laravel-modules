@@ -37,17 +37,17 @@ class SurfaceCommand extends Command
     /**
      * The lists of a surface, in the order they are stored, with the option that adds to each.
      */
-    private const LISTS = ['classes' => 'class', 'routes' => 'route', 'commands' => 'command'];
+    private const array LISTS = ['classes' => 'class', 'routes' => 'route', 'commands' => 'command'];
 
     /**
      * A fully qualified class name without a leading backslash: PHP identifiers joined by backslashes.
      */
-    private const CLASS_PATTERN = '/^[A-Za-z_\x80-\xff][A-Za-z0-9_\x80-\xff]*(\\\\[A-Za-z_\x80-\xff][A-Za-z0-9_\x80-\xff]*)*$/D';
+    private const string CLASS_PATTERN = '/^[A-Za-z_\x80-\xff][A-Za-z0-9_\x80-\xff]*(\\\\[A-Za-z_\x80-\xff][A-Za-z0-9_\x80-\xff]*)*$/D';
 
     /**
      * A console command name, by Symfony's rule: segments without whitespace, joined by colons.
      */
-    private const COMMAND_PATTERN = '/^[^\s:]+(:[^\s:]+)*$/uD';
+    private const string COMMAND_PATTERN = '/^[^\s:]+(:[^\s:]+)*$/uD';
 
     /**
      * The flags the surface value is encoded with: pretty printed like the json stub, slashes and unicode as is.

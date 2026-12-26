@@ -17,9 +17,9 @@ use PHPUnit\Framework\Attributes\DataProvider;
 
 class ProhibitedCommandsTest extends BaseTestCase
 {
-    private const CONFIRMATION = 'Are you sure you want to run this command?';
+    private const string CONFIRMATION = 'Are you sure you want to run this command?';
 
-    private const PROHIBITED = 'This command is prohibited from running in this environment.';
+    private const string PROHIBITED = 'This command is prohibited from running in this environment.';
 
     protected function setUp(): void
     {

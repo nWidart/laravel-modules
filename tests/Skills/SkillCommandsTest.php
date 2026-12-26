@@ -14,7 +14,7 @@ use Symfony\Component\Console\Command\Command;
  */
 class SkillCommandsTest extends BaseTestCase
 {
-    private const SKILLS = __DIR__.'/../../plugins/laravel-modules/skills';
+    private const string SKILLS = __DIR__.'/../../plugins/laravel-modules/skills';
 
     public function test_every_module_command_named_in_a_skill_exists(): void
     {

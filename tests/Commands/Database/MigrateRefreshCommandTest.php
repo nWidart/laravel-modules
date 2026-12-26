@@ -15,7 +15,7 @@ use Nwidart\Modules\Tests\Commands\Database\Fixtures\RecordingSeeder;
 
 class MigrateRefreshCommandTest extends BaseTestCase
 {
-    private const CONFIRMATION = 'Are you sure you want to run this command?';
+    private const string CONFIRMATION = 'Are you sure you want to run this command?';
 
     private RepositoryInterface $repository;
 

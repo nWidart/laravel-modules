@@ -29,7 +29,7 @@ class ListCommand extends Command
     /**
      * The status shown for a module skipped because it is broken.
      */
-    private const BROKEN_STATUS = '<fg=red;options=bold>Broken</>';
+    private const string BROKEN_STATUS = '<fg=red;options=bold>Broken</>';
 
     /**
      * Execute the console command.

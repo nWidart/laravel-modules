@@ -16,7 +16,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 
 class ModuleTestCommandTest extends BaseTestCase
 {
-    private const JUNIT = '{junit}';
+    private const string JUNIT = '{junit}';
 
     private RepositoryInterface $repository;
 

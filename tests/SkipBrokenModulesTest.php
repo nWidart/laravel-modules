@@ -19,7 +19,7 @@ use Nwidart\Modules\Tests\Fixtures\BrokenModules\CartServiceProvider;
 
 class SkipBrokenModulesTest extends BaseTestCase
 {
-    private const MISSING_PROVIDER = 'Modules\Cart\Providers\MissingServiceProvider';
+    private const string MISSING_PROVIDER = 'Modules\Cart\Providers\MissingServiceProvider';
 
     /**
      * @var list<string>

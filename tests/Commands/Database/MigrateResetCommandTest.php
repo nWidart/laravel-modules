@@ -10,7 +10,7 @@ use Nwidart\Modules\Tests\BaseTestCase;
 
 class MigrateResetCommandTest extends BaseTestCase
 {
-    private const MIGRATION = '2020_01_01_000000_create_blog_posts_table';
+    private const string MIGRATION = '2020_01_01_000000_create_blog_posts_table';
 
     private RepositoryInterface $repository;
 

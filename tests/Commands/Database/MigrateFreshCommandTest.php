@@ -11,7 +11,7 @@ use Nwidart\Modules\Tests\BaseTestCase;
 
 class MigrateFreshCommandTest extends BaseTestCase
 {
-    private const CONFIRMATION = 'Are you sure you want to run this command?';
+    private const string CONFIRMATION = 'Are you sure you want to run this command?';
 
     private RepositoryInterface $repository;
 
