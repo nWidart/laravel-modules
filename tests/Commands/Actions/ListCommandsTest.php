@@ -33,7 +33,7 @@ class ListCommandsTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_can_list_commands_from_module_commands_directory()
+    public function test_it_can_list_commands_from_module_commands_directory(): void
     {
         // Create a command in the module's Commands directory
         $this->createModuleCommand('TestCommand', 'Commands');
@@ -45,7 +45,7 @@ class ListCommandsTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_can_list_commands_from_module_console_commands_directory()
+    public function test_it_can_list_commands_from_module_console_commands_directory(): void
     {
         // Create a command in the module's Console/Commands directory
         $this->createModuleCommand('ConsoleTestCommand', 'Console/Commands');
@@ -57,7 +57,7 @@ class ListCommandsTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_can_list_commands_from_module_app_commands_directory()
+    public function test_it_can_list_commands_from_module_app_commands_directory(): void
     {
         // Create a command in the module's app/Commands directory
         $this->createModuleCommand('AppTestCommand', 'app/Commands');
@@ -69,7 +69,7 @@ class ListCommandsTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_can_list_commands_from_module_app_console_commands_directory()
+    public function test_it_can_list_commands_from_module_app_console_commands_directory(): void
     {
         // Create a command in the module's app/Console/Commands directory
         $this->createModuleCommand('AppConsoleTestCommand', 'app/Console/Commands');
@@ -81,7 +81,7 @@ class ListCommandsTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_can_list_commands_from_multiple_directories()
+    public function test_it_can_list_commands_from_multiple_directories(): void
     {
         // Create commands in different directories
         $this->createModuleCommand('TestCommand1', 'Commands');
@@ -96,7 +96,7 @@ class ListCommandsTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_shows_message_when_no_commands_found()
+    public function test_it_shows_message_when_no_commands_found(): void
     {
         // Run the command without creating any commands
         $code = $this->artisan('module:list-commands', ['module' => 'Blog']);
@@ -105,7 +105,7 @@ class ListCommandsTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_ignores_non_command_classes()
+    public function test_it_ignores_non_command_classes(): void
     {
         // Create a non-command class in the Commands directory
         $this->createNonCommandClass('NonCommandClass', 'Commands');
@@ -120,7 +120,7 @@ class ListCommandsTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_lists_each_command_once()
+    public function test_it_lists_each_command_once(): void
     {
         $this->createModuleCommand('OnlyOnceCommand', 'app/Console/Commands');
 
@@ -130,7 +130,7 @@ class ListCommandsTest extends BaseTestCase
         );
     }
 
-    public function test_it_lists_each_command_once_when_the_module_has_no_app_folder()
+    public function test_it_lists_each_command_once_when_the_module_has_no_app_folder(): void
     {
         $this->app['config']->set('modules.paths.app_folder', 'missing/');
         $this->createModuleCommand('RootCommand', 'Commands');
@@ -141,7 +141,7 @@ class ListCommandsTest extends BaseTestCase
         );
     }
 
-    public function test_it_strips_a_custom_app_folder_from_the_class_name()
+    public function test_it_strips_a_custom_app_folder_from_the_class_name(): void
     {
         $this->app['config']->set('modules.paths.app_folder', 'src/');
         $this->createModuleCommand('SrcCommand', 'src/Console/Commands');

@@ -21,17 +21,17 @@ class HelpersTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_finds_the_module_path()
+    public function test_it_finds_the_module_path(): void
     {
         $this->assertTrue(Str::contains(module_path('Blog'), 'modules/Blog'));
     }
 
-    public function test_it_can_bind_a_relative_path_to_module_path()
+    public function test_it_can_bind_a_relative_path_to_module_path(): void
     {
         $this->assertTrue(Str::contains(module_path('Blog', 'config/config.php'), 'modules/Blog/config/config.php'));
     }
 
-    public function test_module_path_throws_for_an_unknown_module()
+    public function test_module_path_throws_for_an_unknown_module(): void
     {
         $this->expectException(ModuleNotFoundException::class);
         $this->expectExceptionMessage('Module [Unknown] does not exist!');
@@ -39,7 +39,7 @@ class HelpersTest extends BaseTestCase
         module_path('Unknown');
     }
 
-    public function test_module_vite_does_not_mutate_the_shared_vite_instance()
+    public function test_module_vite_does_not_mutate_the_shared_vite_instance(): void
     {
         $vite = $this->app->make(Vite::class);
         $originalHotFile = $vite->hotFile();

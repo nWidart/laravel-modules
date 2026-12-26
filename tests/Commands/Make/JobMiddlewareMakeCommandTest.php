@@ -35,7 +35,7 @@ class JobMiddlewareMakeCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_generates_the_job_middleware_class()
+    public function test_it_generates_the_job_middleware_class(): void
     {
         $code = $this->artisan('module:make-job-middleware', ['name' => 'RateLimited', 'module' => 'Blog']);
 
@@ -43,7 +43,7 @@ class JobMiddlewareMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generated_correct_file_with_content()
+    public function test_it_generated_correct_file_with_content(): void
     {
         $code = $this->artisan('module:make-job-middleware', ['name' => 'RateLimited', 'module' => 'Blog']);
 
@@ -53,7 +53,7 @@ class JobMiddlewareMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_can_generate_a_job_middleware_in_sub_namespace_with_correct_generated_file()
+    public function test_it_can_generate_a_job_middleware_in_sub_namespace_with_correct_generated_file(): void
     {
         $code = $this->artisan('module:make-job-middleware', ['name' => 'Foo/RateLimited', 'module' => 'Blog']);
 
@@ -63,7 +63,7 @@ class JobMiddlewareMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_can_change_the_default_path()
+    public function test_it_can_change_the_default_path(): void
     {
         $this->app['config']->set('modules.paths.generator.job-middleware.path', 'app/Queue/Middleware');
 
@@ -75,7 +75,7 @@ class JobMiddlewareMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_can_change_the_default_namespace_specific()
+    public function test_it_can_change_the_default_namespace_specific(): void
     {
         $this->app['config']->set('modules.paths.generator.job-middleware.namespace', 'Queue\\Middleware');
 
@@ -87,7 +87,7 @@ class JobMiddlewareMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_falls_back_to_the_jobs_path_without_a_job_middleware_config_key()
+    public function test_it_falls_back_to_the_jobs_path_without_a_job_middleware_config_key(): void
     {
         $this->withoutJobMiddlewareConfig();
 
@@ -99,7 +99,7 @@ class JobMiddlewareMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_the_fallback_follows_a_custom_jobs_path()
+    public function test_the_fallback_follows_a_custom_jobs_path(): void
     {
         $this->withoutJobMiddlewareConfig();
         $this->app['config']->set('modules.paths.generator.jobs.path', 'app/Queue/Jobs');
@@ -112,7 +112,7 @@ class JobMiddlewareMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_the_fallback_follows_a_jobs_namespace_override()
+    public function test_the_fallback_follows_a_jobs_namespace_override(): void
     {
         $this->withoutJobMiddlewareConfig();
         $this->app['config']->set('modules.paths.generator.jobs.namespace', 'Queue\\Jobs');
@@ -125,7 +125,7 @@ class JobMiddlewareMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_keeps_an_existing_file_without_force()
+    public function test_it_keeps_an_existing_file_without_force(): void
     {
         $path = $this->modulePath.'/Jobs/Middleware/RateLimited.php';
 
@@ -138,7 +138,7 @@ class JobMiddlewareMakeCommandTest extends BaseTestCase
         $this->assertSame(E_ERROR, $code);
     }
 
-    public function test_it_overwrites_an_existing_file_with_force()
+    public function test_it_overwrites_an_existing_file_with_force(): void
     {
         $path = $this->modulePath.'/Jobs/Middleware/RateLimited.php';
 

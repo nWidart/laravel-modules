@@ -46,7 +46,7 @@ class ModelMakeCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_generates_a_new_model_class()
+    public function test_it_generates_a_new_model_class(): void
     {
         $code = $this->artisan('module:make-model', ['model' => 'Post', 'module' => 'Blog']);
 
@@ -54,7 +54,7 @@ class ModelMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generated_correct_file_with_content()
+    public function test_it_generated_correct_file_with_content(): void
     {
         $code = $this->artisan('module:make-model', ['model' => 'Post', 'module' => 'Blog']);
 
@@ -64,7 +64,7 @@ class ModelMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_correct_fillable_fields()
+    public function test_it_generates_correct_fillable_fields(): void
     {
         $code = $this->artisan('module:make-model', ['model' => 'Post', 'module' => 'Blog', '--fillable' => 'title,slug']);
 
@@ -74,7 +74,7 @@ class ModelMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_migration_file_with_model()
+    public function test_it_generates_migration_file_with_model(): void
     {
         $code = $this->artisan('module:make-model', ['model' => 'Post', 'module' => 'Blog', '--migration' => true]);
 
@@ -86,7 +86,7 @@ class ModelMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_fails_with_the_reason_when_the_migration_file_already_exists()
+    public function test_it_fails_with_the_reason_when_the_migration_file_already_exists(): void
     {
         // The migration name holds the current second: take the next few, the command runs within them.
         $migrations = $this->getModuleBasePath().'/database/migrations';
@@ -103,7 +103,7 @@ class ModelMakeCommandTest extends BaseTestCase
         $this->assertMatchesRegularExpression('/ERROR\s+File : \S+_create_posts_table\.php already exists\./', Artisan::output());
     }
 
-    public function test_it_generates_migration_file_with_model_using_shortcut_option()
+    public function test_it_generates_migration_file_with_model_using_shortcut_option(): void
     {
         $code = $this->artisan('module:make-model', ['model' => 'Post', 'module' => 'Blog', '-m' => true]);
 
@@ -115,7 +115,7 @@ class ModelMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_controller_file_with_model()
+    public function test_it_generates_controller_file_with_model(): void
     {
         $code = $this->artisan('module:make-model', ['model' => 'Post', 'module' => 'Blog', '--controller' => true]);
         $controllers = $this->finder->allFiles($this->modulePath.'/Http/Controllers');
@@ -126,7 +126,7 @@ class ModelMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_controller_file_with_model_using_shortcut_option()
+    public function test_it_generates_controller_file_with_model_using_shortcut_option(): void
     {
         $code = $this->artisan('module:make-model', ['model' => 'Post', 'module' => 'Blog', '-c' => true]);
 
@@ -138,7 +138,7 @@ class ModelMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_controller_and_migration_when_both_flags_are_present()
+    public function test_it_generates_controller_and_migration_when_both_flags_are_present(): void
     {
         $code = $this->artisan('module:make-model', ['model' => 'Post', 'module' => 'Blog', '-c' => true, '-m' => true]);
 
@@ -157,7 +157,7 @@ class ModelMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_correct_migration_file_name_with_multiple_words_model()
+    public function test_it_generates_correct_migration_file_name_with_multiple_words_model(): void
     {
         $code = $this->artisan('module:make-model', ['model' => 'ProductDetail', 'module' => 'Blog', '-m' => true]);
 
@@ -170,7 +170,7 @@ class ModelMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_displays_error_if_model_already_exists()
+    public function test_it_displays_error_if_model_already_exists(): void
     {
         $this->artisan('module:make-model', ['model' => 'Post', 'module' => 'Blog']);
         $code = $this->artisan('module:make-model', ['model' => 'Post', 'module' => 'Blog']);
@@ -179,7 +179,7 @@ class ModelMakeCommandTest extends BaseTestCase
         $this->assertSame(E_ERROR, $code);
     }
 
-    public function test_it_can_change_the_default_namespace()
+    public function test_it_can_change_the_default_namespace(): void
     {
         $this->app['config']->set('modules.paths.generator.model.path', 'Models');
 
@@ -191,7 +191,7 @@ class ModelMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_can_change_the_default_namespace_specific()
+    public function test_it_can_change_the_default_namespace_specific(): void
     {
         $this->app['config']->set('modules.paths.generator.model.namespace', 'Models');
 
@@ -203,7 +203,7 @@ class ModelMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_policy_file_with_model()
+    public function test_it_generates_policy_file_with_model(): void
     {
         $code = $this->artisan('module:make-model', ['model' => 'Post', 'module' => 'Blog', '--policy' => true]);
 
@@ -214,7 +214,7 @@ class ModelMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_policy_file_with_all_option()
+    public function test_it_generates_policy_file_with_all_option(): void
     {
         $code = $this->artisan('module:make-model', ['model' => 'Post', 'module' => 'Blog', '--all' => true]);
 
@@ -222,7 +222,7 @@ class ModelMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_all_with_force_rewrites_every_existing_file()
+    public function test_all_with_force_rewrites_every_existing_file(): void
     {
         $generated = $this->generateAllAndAlter();
         $migration = $this->migrationContents();
@@ -242,7 +242,7 @@ class ModelMakeCommandTest extends BaseTestCase
         }
     }
 
-    public function test_all_without_force_keeps_every_existing_file()
+    public function test_all_without_force_keeps_every_existing_file(): void
     {
         $generated = $this->generateAllAndAlter();
 
@@ -255,7 +255,7 @@ class ModelMakeCommandTest extends BaseTestCase
         }
     }
 
-    public function test_controller_option_with_force_rewrites_the_existing_controller()
+    public function test_controller_option_with_force_rewrites_the_existing_controller(): void
     {
         $this->artisan('module:make-model', ['model' => 'Post', 'module' => 'Blog', '-c' => true]);
         $controller = $this->modulePath.'/Http/Controllers/PostController.php';
@@ -269,7 +269,7 @@ class ModelMakeCommandTest extends BaseTestCase
         $this->assertStringNotContainsString('already exists', Artisan::output());
     }
 
-    public function test_it_does_not_generate_policy_file_without_policy_option()
+    public function test_it_does_not_generate_policy_file_without_policy_option(): void
     {
         $code = $this->artisan('module:make-model', ['model' => 'Post', 'module' => 'Blog']);
 
@@ -277,7 +277,7 @@ class ModelMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_does_not_add_factory_code_without_factory_option()
+    public function test_it_does_not_add_factory_code_without_factory_option(): void
     {
         $code = $this->artisan('module:make-model', ['model' => 'Post', 'module' => 'Blog']);
 
@@ -288,7 +288,7 @@ class ModelMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_uses_the_generated_factory_with_factory_option()
+    public function test_it_uses_the_generated_factory_with_factory_option(): void
     {
         $code = $this->artisan('module:make-model', ['model' => 'Post', 'module' => 'Blog', '--factory' => true]);
 
@@ -302,7 +302,7 @@ class ModelMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_uses_the_generated_factory_with_all_option()
+    public function test_it_uses_the_generated_factory_with_all_option(): void
     {
         $code = $this->artisan('module:make-model', ['model' => 'Post', 'module' => 'Blog', '--all' => true]);
 
@@ -313,7 +313,7 @@ class ModelMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_generated_model_resolves_its_generated_factory()
+    public function test_generated_model_resolves_its_generated_factory(): void
     {
         $code = $this->artisan('module:make-model', ['model' => 'Article', 'module' => 'Blog', '--factory' => true]);
 
@@ -327,7 +327,7 @@ class ModelMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_factory_class_matches_the_generated_factory_for_a_studly_model_name()
+    public function test_factory_class_matches_the_generated_factory_for_a_studly_model_name(): void
     {
         $code = $this->artisan('module:make-model', ['model' => 'blog_post', 'module' => 'Blog', '--factory' => true]);
 
@@ -338,7 +338,7 @@ class ModelMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_factory_class_follows_the_generated_factory_namespace_for_a_nested_model()
+    public function test_factory_class_follows_the_generated_factory_namespace_for_a_nested_model(): void
     {
         $code = $this->artisan('module:make-model', ['model' => 'Admin/Post', 'module' => 'Blog', '--factory' => true]);
 
@@ -350,7 +350,7 @@ class ModelMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_factory_class_follows_a_custom_module_namespace_and_factory_path()
+    public function test_factory_class_follows_a_custom_module_namespace_and_factory_path(): void
     {
         $this->app['config']->set('modules.namespace', 'App\\Modules');
         $this->app['config']->set('modules.paths.generator.factory.path', 'database/model_factories');
@@ -367,7 +367,7 @@ class ModelMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_factory_class_follows_a_custom_factory_namespace()
+    public function test_factory_class_follows_a_custom_factory_namespace(): void
     {
         $this->app['config']->set('modules.paths.generator.factory.namespace', 'Factories');
 
@@ -380,7 +380,7 @@ class ModelMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_uses_the_fillable_attribute_with_attributes_option()
+    public function test_it_uses_the_fillable_attribute_with_attributes_option(): void
     {
         $code = $this->artisan('module:make-model', ['model' => 'Post', 'module' => 'Blog', '--attributes' => true]);
 
@@ -392,7 +392,7 @@ class ModelMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_uses_the_fillable_attribute_with_attributes_and_fillable_options()
+    public function test_it_uses_the_fillable_attribute_with_attributes_and_fillable_options(): void
     {
         $code = $this->artisan('module:make-model', [
             'model' => 'Post',
@@ -409,7 +409,7 @@ class ModelMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_uses_the_fillable_and_factory_attributes_with_attributes_and_factory_options()
+    public function test_it_uses_the_fillable_and_factory_attributes_with_attributes_and_factory_options(): void
     {
         $code = $this->artisan('module:make-model', [
             'model' => 'Post',
@@ -428,7 +428,7 @@ class ModelMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_generated_model_with_attributes_option_reads_its_fillable_attribute()
+    public function test_generated_model_with_attributes_option_reads_its_fillable_attribute(): void
     {
         $code = $this->artisan('module:make-model', [
             'model' => 'Comment',
@@ -445,7 +445,7 @@ class ModelMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_a_published_model_stub_without_factory_placeholders_keeps_its_output()
+    public function test_a_published_model_stub_without_factory_placeholders_keeps_its_output(): void
     {
         $stubs = sys_get_temp_dir().'/laravel-modules-old-model-stub-'.getmypid();
         $this->finder->ensureDirectoryExists($stubs);

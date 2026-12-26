@@ -43,7 +43,7 @@ class FileActivatorTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_creates_valid_json_file_after_enabling()
+    public function test_it_creates_valid_json_file_after_enabling(): void
     {
         $this->activator->enable($this->module);
         $this->assertMatchesSnapshot($this->finder->get($this->activator->getStatusesFilePath()));
@@ -52,7 +52,7 @@ class FileActivatorTest extends BaseTestCase
         $this->assertMatchesSnapshot($this->finder->get($this->activator->getStatusesFilePath()));
     }
 
-    public function test_it_creates_valid_json_file_after_disabling()
+    public function test_it_creates_valid_json_file_after_disabling(): void
     {
         $this->activator->disable($this->module);
         $this->assertMatchesSnapshot($this->finder->get($this->activator->getStatusesFilePath()));
@@ -61,7 +61,7 @@ class FileActivatorTest extends BaseTestCase
         $this->assertMatchesSnapshot($this->finder->get($this->activator->getStatusesFilePath()));
     }
 
-    public function test_it_can_check_module_enabled_status()
+    public function test_it_can_check_module_enabled_status(): void
     {
         $this->activator->enable($this->module);
         $this->assertTrue($this->activator->hasStatus($this->module, true));
@@ -70,7 +70,7 @@ class FileActivatorTest extends BaseTestCase
         $this->assertTrue($this->activator->hasStatus($this->module, true));
     }
 
-    public function test_it_can_check_module_disabled_status()
+    public function test_it_can_check_module_disabled_status(): void
     {
         $this->activator->disable($this->module);
         $this->assertTrue($this->activator->hasStatus($this->module, false));
@@ -79,12 +79,12 @@ class FileActivatorTest extends BaseTestCase
         $this->assertTrue($this->activator->hasStatus($this->module, false));
     }
 
-    public function test_it_can_check_status_of_module_that_hasnt_been_enabled_or_disabled()
+    public function test_it_can_check_status_of_module_that_hasnt_been_enabled_or_disabled(): void
     {
         $this->assertTrue($this->activator->hasStatus($this->module, false));
     }
 
-    public function test_it_throws_a_clear_exception_for_a_corrupt_statuses_file_and_keeps_it()
+    public function test_it_throws_a_clear_exception_for_a_corrupt_statuses_file_and_keeps_it(): void
     {
         $path = $this->activator->getStatusesFilePath();
         $this->finder->put($path, '{"Recipe": true,');
@@ -99,7 +99,7 @@ class FileActivatorTest extends BaseTestCase
         $this->assertSame('{"Recipe": true,', $this->finder->get($path));
     }
 
-    public function test_it_throws_a_clear_exception_when_the_statuses_file_is_not_a_json_object()
+    public function test_it_throws_a_clear_exception_when_the_statuses_file_is_not_a_json_object(): void
     {
         $path = $this->activator->getStatusesFilePath();
         $this->finder->put($path, '"Recipe"');
@@ -110,7 +110,7 @@ class FileActivatorTest extends BaseTestCase
         new FileActivator($this->app);
     }
 
-    public function test_it_throws_a_clear_exception_when_the_statuses_file_is_a_json_list()
+    public function test_it_throws_a_clear_exception_when_the_statuses_file_is_a_json_list(): void
     {
         $path = $this->activator->getStatusesFilePath();
         $this->finder->put($path, '[1,2]');
@@ -121,7 +121,7 @@ class FileActivatorTest extends BaseTestCase
         new FileActivator($this->app);
     }
 
-    public function test_it_finds_a_status_stored_under_a_different_case()
+    public function test_it_finds_a_status_stored_under_a_different_case(): void
     {
         $activator = $this->activatorWithStatuses(['Recipe' => true, 'Article' => false]);
         $lowercaseRecipe = new TestModule($this->app, 'recipe', __DIR__.'/stubs/valid/Recipe');
@@ -138,7 +138,7 @@ class FileActivatorTest extends BaseTestCase
         $this->assertFalse($activator->hasStatus('ARTICLE', true));
     }
 
-    public function test_it_updates_the_existing_key_when_enabling_or_disabling_with_a_different_case()
+    public function test_it_updates_the_existing_key_when_enabling_or_disabling_with_a_different_case(): void
     {
         $activator = $this->activatorWithStatuses(['Article' => true, 'Recipe' => false, 'Zebra' => true]);
         $lowercaseModule = new TestModule($this->app, 'recipe', __DIR__.'/stubs/valid/Recipe');
@@ -157,7 +157,7 @@ class FileActivatorTest extends BaseTestCase
         $this->assertSame(['Article' => true, 'Recipe' => true, 'Zebra' => true], $this->storedStatuses());
     }
 
-    public function test_it_collapses_case_variant_duplicates_into_the_first_key_on_write()
+    public function test_it_collapses_case_variant_duplicates_into_the_first_key_on_write(): void
     {
         $activator = $this->activatorWithStatuses(['Recipe' => true, 'Article' => true, 'RECIPE' => false]);
 
@@ -167,7 +167,7 @@ class FileActivatorTest extends BaseTestCase
         $this->assertTrue($activator->hasStatus('recipe', false));
     }
 
-    public function test_it_prefers_an_exact_match_over_case_variants()
+    public function test_it_prefers_an_exact_match_over_case_variants(): void
     {
         $activator = $this->activatorWithStatuses(['Recipe' => true, 'recipe' => false]);
 
@@ -179,7 +179,7 @@ class FileActivatorTest extends BaseTestCase
         $this->assertSame(['recipe' => true], $this->storedStatuses());
     }
 
-    public function test_it_prefers_the_folder_name_key_for_a_module()
+    public function test_it_prefers_the_folder_name_key_for_a_module(): void
     {
         // The Vite module loader and module:update-phpunit-coverage look the status up by folder name ("Recipe").
         $statuses = ['recipe' => false, 'RECIPE' => false, 'Recipe' => true];
@@ -208,7 +208,7 @@ class FileActivatorTest extends BaseTestCase
         $this->assertSame(['Recipe' => false], $this->storedStatuses());
     }
 
-    public function test_it_falls_back_to_the_module_name_key_when_no_key_matches_the_folder_name()
+    public function test_it_falls_back_to_the_module_name_key_when_no_key_matches_the_folder_name(): void
     {
         $lowercaseModule = new TestModule($this->app, 'recipe', __DIR__.'/stubs/valid/Recipe');
 
@@ -223,7 +223,7 @@ class FileActivatorTest extends BaseTestCase
         $this->assertSame(['Article' => true, 'recipe' => true], $this->storedStatuses());
     }
 
-    public function test_it_deletes_every_case_variant_of_a_module()
+    public function test_it_deletes_every_case_variant_of_a_module(): void
     {
         $activator = $this->activatorWithStatuses(['recipe' => true, 'Article' => true, 'RECIPE' => false]);
 
@@ -260,7 +260,7 @@ class FileActivatorTest extends BaseTestCase
     }
 
     #[DataProvider('emptyStatusesFiles')]
-    public function test_it_reads_an_empty_statuses_file_as_no_statuses(string $contents)
+    public function test_it_reads_an_empty_statuses_file_as_no_statuses(string $contents): void
     {
         $this->finder->put($this->activator->getStatusesFilePath(), $contents);
 

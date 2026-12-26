@@ -36,7 +36,7 @@ class InterfaceMakeCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_generates_a_new_interface_class()
+    public function test_it_generates_a_new_interface_class(): void
     {
         $code = $this->artisan('module:make-interface', ['name' => 'MyInterface', 'module' => 'Blog']);
 
@@ -44,7 +44,7 @@ class InterfaceMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_a_new_interface_class_can_override_with_force_option()
+    public function test_it_generates_a_new_interface_class_can_override_with_force_option(): void
     {
         $this->artisan('module:make-interface', ['name' => 'MyInterface', 'module' => 'Blog']);
         $code = $this->artisan('module:make-interface', ['name' => 'MyInterface', 'module' => 'Blog', '--force' => true]);
@@ -53,7 +53,7 @@ class InterfaceMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generated_correct_file_with_content()
+    public function test_it_generated_correct_file_with_content(): void
     {
         $code = $this->artisan('module:make-interface', ['name' => 'MyInterface', 'module' => 'Blog']);
 
@@ -63,7 +63,7 @@ class InterfaceMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_can_generate_a_interface_in_sub_namespace_in_correct_folder()
+    public function test_it_can_generate_a_interface_in_sub_namespace_in_correct_folder(): void
     {
         $code = $this->artisan('module:make-interface', ['name' => 'Api\\MyInterface', 'module' => 'Blog']);
 
@@ -71,7 +71,7 @@ class InterfaceMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_can_generate_a_interface_in_sub_namespace_with_correct_generated_file()
+    public function test_it_can_generate_a_interface_in_sub_namespace_with_correct_generated_file(): void
     {
         $code = $this->artisan('module:make-interface', ['name' => 'Api\\MyInterface', 'module' => 'Blog']);
 
@@ -81,7 +81,7 @@ class InterfaceMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_can_change_the_default_namespace()
+    public function test_it_can_change_the_default_namespace(): void
     {
         $this->app['config']->set('modules.paths.generator.interfaces.path', 'app/Domain/Interfaces');
 
@@ -94,7 +94,7 @@ class InterfaceMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_can_change_the_default_namespace_specific()
+    public function test_it_can_change_the_default_namespace_specific(): void
     {
         $this->app['config']->set('modules.paths.generator.interfaces.namespace', 'Support\\Interfaces');
 
@@ -107,7 +107,7 @@ class InterfaceMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_derives_the_namespace_from_a_path_in_a_custom_app_folder()
+    public function test_it_derives_the_namespace_from_a_path_in_a_custom_app_folder(): void
     {
         $this->app['config']->set('modules.paths.app_folder', 'src/');
         $this->app['config']->set('modules.paths.generator.interfaces.path', 'src/Domain/Interfaces');

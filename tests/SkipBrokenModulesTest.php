@@ -41,7 +41,7 @@ class SkipBrokenModulesTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_an_invalid_module_json_stops_the_boot_by_default()
+    public function test_an_invalid_module_json_stops_the_boot_by_default(): void
     {
         $shop = $this->writeModule('Shop', '{ broken');
 
@@ -52,7 +52,7 @@ class SkipBrokenModulesTest extends BaseTestCase
         $this->registerModules();
     }
 
-    public function test_a_missing_provider_class_stops_the_boot_by_default()
+    public function test_a_missing_provider_class_stops_the_boot_by_default(): void
     {
         $this->writeModule('Cart', ['name' => 'Cart', 'providers' => [self::MISSING_PROVIDER]]);
 
@@ -62,7 +62,7 @@ class SkipBrokenModulesTest extends BaseTestCase
         $this->registerModules();
     }
 
-    public function test_it_skips_a_module_with_an_invalid_module_json()
+    public function test_it_skips_a_module_with_an_invalid_module_json(): void
     {
         config(['modules.skip_broken_modules' => true]);
         $this->writeModule('Blog', ['name' => 'Blog', 'providers' => [BlogServiceProvider::class]]);
@@ -77,7 +77,7 @@ class SkipBrokenModulesTest extends BaseTestCase
         ], $this->repository()->getBrokenModules());
     }
 
-    public function test_the_reason_for_an_invalid_module_json_holds_no_absolute_path()
+    public function test_the_reason_for_an_invalid_module_json_holds_no_absolute_path(): void
     {
         config(['modules.skip_broken_modules' => true]);
         $this->writeModule('Shop', '{ broken');
@@ -89,7 +89,7 @@ class SkipBrokenModulesTest extends BaseTestCase
         $this->assertStringContainsString(' modules/Shop/module.json.', $reason);
     }
 
-    public function test_it_skips_every_provider_alias_and_file_of_a_module_with_a_missing_provider_class()
+    public function test_it_skips_every_provider_alias_and_file_of_a_module_with_a_missing_provider_class(): void
     {
         config(['modules.skip_broken_modules' => true]);
         $this->writeModule('Blog', ['name' => 'Blog', 'providers' => [BlogServiceProvider::class]]);
@@ -112,7 +112,7 @@ class SkipBrokenModulesTest extends BaseTestCase
         ], $this->repository()->getBrokenModules());
     }
 
-    public function test_a_provider_listed_by_an_alias_of_the_module_is_not_missing()
+    public function test_a_provider_listed_by_an_alias_of_the_module_is_not_missing(): void
     {
         config(['modules.skip_broken_modules' => true]);
         $this->writeModule('Cart', [
@@ -127,7 +127,7 @@ class SkipBrokenModulesTest extends BaseTestCase
         $this->assertTrue($this->app->bound('broken-modules.cart'));
     }
 
-    public function test_a_missing_provider_in_a_nested_providers_list_is_found()
+    public function test_a_missing_provider_in_a_nested_providers_list_is_found(): void
     {
         config(['modules.skip_broken_modules' => true]);
         $this->writeModule('Blog', ['name' => 'Blog', 'providers' => [BlogServiceProvider::class]]);
@@ -141,7 +141,7 @@ class SkipBrokenModulesTest extends BaseTestCase
         ], $this->repository()->getBrokenModules());
     }
 
-    public function test_empty_provider_entries_are_ignored_like_the_manifest_does()
+    public function test_empty_provider_entries_are_ignored_like_the_manifest_does(): void
     {
         config(['modules.skip_broken_modules' => true]);
         $this->writeModule('Cart', ['name' => 'Cart', 'providers' => ['0', '', CartServiceProvider::class]]);
@@ -153,7 +153,7 @@ class SkipBrokenModulesTest extends BaseTestCase
         $this->assertTrue($this->app->bound('broken-modules.cart'));
     }
 
-    public function test_an_invalid_module_json_is_labelled_by_its_directory_when_a_module_has_its_folder_name()
+    public function test_an_invalid_module_json_is_labelled_by_its_directory_when_a_module_has_its_folder_name(): void
     {
         config(['modules.skip_broken_modules' => true]);
         $location = $this->makeLocation();
@@ -169,7 +169,7 @@ class SkipBrokenModulesTest extends BaseTestCase
         ], $this->repository()->getBrokenModules());
     }
 
-    public function test_broken_modules_are_recorded_with_a_repository_that_is_not_a_file_repository()
+    public function test_broken_modules_are_recorded_with_a_repository_that_is_not_a_file_repository(): void
     {
         config(['modules.skip_broken_modules' => true]);
         $this->app->instance(RepositoryInterface::class, $this->createStub(RepositoryInterface::class));
@@ -185,7 +185,7 @@ class SkipBrokenModulesTest extends BaseTestCase
         ], $this->app[BrokenModules::class]->all());
     }
 
-    public function test_a_disabled_module_with_a_missing_provider_class_is_not_reported()
+    public function test_a_disabled_module_with_a_missing_provider_class_is_not_reported(): void
     {
         config(['modules.skip_broken_modules' => true]);
         $this->writeModule('Cart', ['name' => 'Cart', 'providers' => [self::MISSING_PROVIDER]], enabled: false);
@@ -195,7 +195,7 @@ class SkipBrokenModulesTest extends BaseTestCase
         $this->assertSame([], $this->repository()->getBrokenModules());
     }
 
-    public function test_it_logs_each_skipped_module_once()
+    public function test_it_logs_each_skipped_module_once(): void
     {
         config(['modules.skip_broken_modules' => true]);
         $this->writeModule('Shop', '{ broken');
@@ -218,7 +218,7 @@ class SkipBrokenModulesTest extends BaseTestCase
         ])->once();
     }
 
-    public function test_a_logger_that_fails_does_not_stop_the_boot()
+    public function test_a_logger_that_fails_does_not_stop_the_boot(): void
     {
         config(['modules.skip_broken_modules' => true]);
         $this->writeModule('Shop', '{ broken');
@@ -229,7 +229,7 @@ class SkipBrokenModulesTest extends BaseTestCase
         $this->assertArrayHasKey('Shop', $this->repository()->getBrokenModules());
     }
 
-    public function test_a_manifest_reading_its_own_paths_skips_an_invalid_module_json()
+    public function test_a_manifest_reading_its_own_paths_skips_an_invalid_module_json(): void
     {
         config(['modules.skip_broken_modules' => true]);
         $location = $this->makeLocation();
@@ -245,7 +245,7 @@ class SkipBrokenModulesTest extends BaseTestCase
         ], $this->repository()->getBrokenModules());
     }
 
-    public function test_a_manifest_reading_its_own_paths_skips_a_module_with_a_missing_provider_class()
+    public function test_a_manifest_reading_its_own_paths_skips_a_module_with_a_missing_provider_class(): void
     {
         config(['modules.skip_broken_modules' => true]);
         $location = $this->makeLocation();
@@ -258,7 +258,7 @@ class SkipBrokenModulesTest extends BaseTestCase
         $this->assertSame(['Cart'], array_keys($this->repository()->getBrokenModules()));
     }
 
-    public function test_a_manifest_reading_its_own_paths_fails_on_an_invalid_module_json_by_default()
+    public function test_a_manifest_reading_its_own_paths_fails_on_an_invalid_module_json_by_default(): void
     {
         $location = $this->makeLocation();
         $this->writeModule('Shop', '{ broken', location: $location);

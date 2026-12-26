@@ -45,7 +45,7 @@ class MigrateRefreshCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_refreshes_and_seeds_the_module()
+    public function test_it_refreshes_and_seeds_the_module(): void
     {
         $code = $this->artisan('module:migrate-refresh', ['module' => ['Blog'], '--seed' => true]);
 
@@ -55,7 +55,7 @@ class MigrateRefreshCommandTest extends BaseTestCase
         $this->assertSame(1, RecordingSeeder::$runs);
     }
 
-    public function test_it_refreshes_and_seeds_in_production_after_a_single_confirmation()
+    public function test_it_refreshes_and_seeds_in_production_after_a_single_confirmation(): void
     {
         $this->app['env'] = 'production';
 
@@ -68,7 +68,7 @@ class MigrateRefreshCommandTest extends BaseTestCase
         $this->assertSame(1, RecordingSeeder::$runs);
     }
 
-    public function test_it_does_nothing_in_production_when_the_confirmation_is_declined()
+    public function test_it_does_nothing_in_production_when_the_confirmation_is_declined(): void
     {
         $this->app['env'] = 'production';
 
@@ -81,7 +81,7 @@ class MigrateRefreshCommandTest extends BaseTestCase
         $this->assertSame(0, RecordingSeeder::$runs);
     }
 
-    public function test_it_does_nothing_when_prohibited()
+    public function test_it_does_nothing_when_prohibited(): void
     {
         MigrateRefreshCommand::prohibit();
 
@@ -95,7 +95,7 @@ class MigrateRefreshCommandTest extends BaseTestCase
         $this->assertSame(0, RecordingSeeder::$runs);
     }
 
-    public function test_it_fails_without_resetting_when_only_the_nested_reset_command_is_prohibited()
+    public function test_it_fails_without_resetting_when_only_the_nested_reset_command_is_prohibited(): void
     {
         MigrateResetCommand::prohibit();
 
@@ -110,7 +110,7 @@ class MigrateRefreshCommandTest extends BaseTestCase
         $this->assertSame(0, RecordingSeeder::$runs);
     }
 
-    public function test_it_fails_when_the_seeder_fails()
+    public function test_it_fails_when_the_seeder_fails(): void
     {
         $this->useSeeder(FailingSeeder::class);
 
@@ -120,7 +120,7 @@ class MigrateRefreshCommandTest extends BaseTestCase
         $this->assertStringContainsString('FAIL', $this->app[Kernel::class]->output());
     }
 
-    public function test_it_seeds_the_selected_database()
+    public function test_it_seeds_the_selected_database(): void
     {
         $this->useTenantConnection();
         $this->app[Kernel::class]->call('module:migrate', ['module' => ['Blog'], '--database' => 'tenant']);
@@ -148,7 +148,7 @@ class MigrateRefreshCommandTest extends BaseTestCase
         $this->repository->find('Blog')->json()->set('migration', ['seeds' => [$seeder]])->save();
     }
 
-    public function test_it_refreshes_the_migrations_of_a_path_registered_inside_the_module()
+    public function test_it_refreshes_the_migrations_of_a_path_registered_inside_the_module(): void
     {
         $extra = base_path('modules/Blog/database/migrations/feature-flags');
         $this->writeMigration($extra, 'feature_flags');
@@ -164,7 +164,7 @@ class MigrateRefreshCommandTest extends BaseTestCase
         $this->assertSame(0, DB::table('blog_posts')->count());
     }
 
-    public function test_it_refreshes_only_the_enabled_modules_with_all()
+    public function test_it_refreshes_only_the_enabled_modules_with_all(): void
     {
         $this->createDisabledShopModule();
 
@@ -180,7 +180,7 @@ class MigrateRefreshCommandTest extends BaseTestCase
         $this->assertSame(1, DB::table('shop_orders')->count());
     }
 
-    public function test_it_lists_only_the_enabled_modules_in_the_prompt()
+    public function test_it_lists_only_the_enabled_modules_in_the_prompt(): void
     {
         $this->createDisabledShopModule();
 
@@ -198,7 +198,7 @@ class MigrateRefreshCommandTest extends BaseTestCase
         $this->assertSame(1, DB::table('shop_orders')->count());
     }
 
-    public function test_it_refreshes_a_disabled_module_given_by_name()
+    public function test_it_refreshes_a_disabled_module_given_by_name(): void
     {
         $this->repository->find('Blog')->disable();
 

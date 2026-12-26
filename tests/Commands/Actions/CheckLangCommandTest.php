@@ -25,7 +25,7 @@ class CheckLangCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_reports_missing_keys_when_the_locale_also_appears_elsewhere_in_the_path()
+    public function test_it_reports_missing_keys_when_the_locale_also_appears_elsewhere_in_the_path(): void
     {
         $this->writeLangFile('en/messages.php', ['welcome' => 'Welcome', 'goodbye' => 'Goodbye']);
         $this->writeLangFile('fr/messages.php', ['welcome' => 'Bienvenue']);
@@ -40,7 +40,7 @@ class CheckLangCommandTest extends BaseTestCase
         $this->assertStringNotContainsString('Missing language key: en/messages.php', $output);
     }
 
-    public function test_it_reports_a_language_file_missing_from_a_locale()
+    public function test_it_reports_a_language_file_missing_from_a_locale(): void
     {
         $this->writeLangFile('en/messages.php', ['welcome' => 'Welcome']);
         $this->writeLangFile('en/validation.php', ['required' => 'Required']);
@@ -52,7 +52,7 @@ class CheckLangCommandTest extends BaseTestCase
         $this->assertStringContainsString('Missing language file: fr/validation.php', Artisan::output());
     }
 
-    public function test_it_exits_with_success_when_every_locale_has_the_same_files_and_keys()
+    public function test_it_exits_with_success_when_every_locale_has_the_same_files_and_keys(): void
     {
         $this->writeLangFile('en/messages.php', ['welcome' => 'Welcome', 'nested' => ['title' => 'Title']]);
         $this->writeLangFile('fr/messages.php', ['welcome' => 'Bienvenue', 'nested' => ['title' => 'Titre']]);
@@ -64,7 +64,7 @@ class CheckLangCommandTest extends BaseTestCase
         $this->assertStringNotContainsString('Missing language', $output);
     }
 
-    public function test_it_fails_when_one_of_several_modules_misses_a_key()
+    public function test_it_fails_when_one_of_several_modules_misses_a_key(): void
     {
         $this->createModule('Shop');
 
@@ -83,7 +83,7 @@ class CheckLangCommandTest extends BaseTestCase
         }
     }
 
-    public function test_json_lists_missing_files_and_nested_keys_per_locale()
+    public function test_json_lists_missing_files_and_nested_keys_per_locale(): void
     {
         $this->writeLangFile('en/messages.php', ['welcome' => ['title' => 'Welcome', 'body' => 'Hello'], 'bye' => 'Bye']);
         $this->writeLangFile('en/auth.php', ['failed' => 'Failed']);
@@ -107,7 +107,7 @@ class CheckLangCommandTest extends BaseTestCase
         ], $this->decodeJson());
     }
 
-    public function test_json_compares_three_locales_and_lists_each_key_once()
+    public function test_json_compares_three_locales_and_lists_each_key_once(): void
     {
         $this->writeLangFile('de/messages.php', ['a' => 'A', 'b' => 'B']);
         $this->writeLangFile('en/messages.php', ['a' => 'A', 'c' => 'C']);
@@ -124,7 +124,7 @@ class CheckLangCommandTest extends BaseTestCase
         ], $this->decodeJson()['modules'][0]['locales']);
     }
 
-    public function test_json_lists_a_single_locale_as_not_checked()
+    public function test_json_lists_a_single_locale_as_not_checked(): void
     {
         $this->writeLangFile('en/messages.php', ['welcome' => 'Welcome']);
 
@@ -140,7 +140,7 @@ class CheckLangCommandTest extends BaseTestCase
         ], $this->decodeJson());
     }
 
-    public function test_json_lists_a_module_without_lang_folder_with_empty_locales()
+    public function test_json_lists_a_module_without_lang_folder_with_empty_locales(): void
     {
         $this->app['files']->deleteDirectory(module_path($this->moduleName, config('modules.paths.generator.lang.path')));
 
@@ -150,7 +150,7 @@ class CheckLangCommandTest extends BaseTestCase
         $this->assertSame('{"modules":[{"name":"Content","checked":false,"locales":{}}]}', trim(Artisan::output()));
     }
 
-    public function test_json_encodes_empty_maps_as_objects()
+    public function test_json_encodes_empty_maps_as_objects(): void
     {
         $this->writeLangFile('en/messages.php', ['welcome' => 'Welcome']);
         $this->writeLangFile('fr/messages.php', ['welcome' => 'Bienvenue']);
@@ -164,7 +164,7 @@ class CheckLangCommandTest extends BaseTestCase
         );
     }
 
-    public function test_json_lists_every_module_with_all()
+    public function test_json_lists_every_module_with_all(): void
     {
         $this->createModule('Shop');
 
@@ -186,7 +186,7 @@ class CheckLangCommandTest extends BaseTestCase
         }
     }
 
-    public function test_json_output_is_only_one_line_of_json()
+    public function test_json_output_is_only_one_line_of_json(): void
     {
         $this->writeLangFile('en/messages.php', ['welcome' => 'Welcome', 'goodbye' => 'Goodbye']);
         $this->writeLangFile('fr/messages.php', ['welcome' => 'Bienvenue']);
@@ -200,7 +200,7 @@ class CheckLangCommandTest extends BaseTestCase
         $this->assertStringEndsWith("\n", $output);
     }
 
-    public function test_json_output_has_no_ansi_codes_with_ansi()
+    public function test_json_output_has_no_ansi_codes_with_ansi(): void
     {
         $this->writeLangFile('en/messages.php', ['welcome' => 'Welcome', 'goodbye' => 'Goodbye']);
         $this->writeLangFile('fr/messages.php', ['welcome' => 'Bienvenue']);
@@ -212,7 +212,7 @@ class CheckLangCommandTest extends BaseTestCase
         $this->assertSame(['messages.php' => ['goodbye']], json_decode($output, true, flags: JSON_THROW_ON_ERROR)['modules'][0]['locales']['fr']['missing_keys']);
     }
 
-    public function test_text_output_lists_missing_files_then_missing_keys_per_locale()
+    public function test_text_output_lists_missing_files_then_missing_keys_per_locale(): void
     {
         $this->writeLangFile('de/messages.php', ['a' => 'A', 'b' => 'B']);
         $this->writeLangFile('en/messages.php', ['a' => 'A', 'c' => 'C']);

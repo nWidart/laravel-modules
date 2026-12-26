@@ -14,27 +14,27 @@ class PathNamespaceTest extends BaseTestCase
         $this->class = new UsePathNamespaceTrait;
     }
 
-    public function test_studly_path()
+    public function test_studly_path(): void
     {
         $this->assertSame('Blog/Services', $this->class->studly_path('/blog/services'));
     }
 
-    public function test_studly_namespace()
+    public function test_studly_namespace(): void
     {
         $this->assertSame('/blog/services', $this->class->studly_namespace('/blog/services'));
     }
 
-    public function test_path_namespace()
+    public function test_path_namespace(): void
     {
         $this->assertSame('Blog\Services', $this->class->path_namespace('/blog/services'));
     }
 
-    public function test_module_namespace()
+    public function test_module_namespace(): void
     {
         $this->assertSame('Modules\Blog/services', $this->class->module_namespace('blog/services'));
     }
 
-    public function test_module_namespace_without_a_path()
+    public function test_module_namespace_without_a_path(): void
     {
         $this->app['config']->set('modules.namespace', 'Modules');
 
@@ -52,13 +52,13 @@ class PathNamespaceTest extends BaseTestCase
         }
     }
 
-    public function test_clean_path()
+    public function test_clean_path(): void
     {
         $this->assertSame('blog/services', $this->class->clean_path('blog/services'));
         $this->assertSame('', $this->class->clean_path(''));
     }
 
-    public function test_clean_path_removes_empty_segments_only()
+    public function test_clean_path_removes_empty_segments_only(): void
     {
         $this->assertSame('blog/services', $this->class->clean_path('/blog//services/'));
         $this->assertSame('v1/0/blog', $this->class->clean_path('v1/0/blog'));
@@ -66,12 +66,12 @@ class PathNamespaceTest extends BaseTestCase
         $this->assertSame('Blog\\0\\Services', $this->class->clean_path('Blog\\0\\Services', '\\'));
     }
 
-    public function test_path_namespace_keeps_zero_segments()
+    public function test_path_namespace_keeps_zero_segments(): void
     {
         $this->assertSame('Blog\\0\\Services', $this->class->path_namespace('blog/0/services'));
     }
 
-    public function test_app_path()
+    public function test_app_path(): void
     {
         $configPath = config('modules.paths.app_folder');
         $configPath = rtrim($configPath, '/');
@@ -82,7 +82,7 @@ class PathNamespaceTest extends BaseTestCase
     }
 
     #[DataProvider('appPathProvider')]
-    public function test_app_path_with_app_folder(?string $appFolder, ?string $path, string $expected)
+    public function test_app_path_with_app_folder(?string $appFolder, ?string $path, string $expected): void
     {
         $this->app['config']->set('modules.paths.app_folder', $appFolder);
 
@@ -113,7 +113,7 @@ class PathNamespaceTest extends BaseTestCase
     }
 
     #[DataProvider('stripAppFolderProvider')]
-    public function test_strip_app_folder(?string $appFolder, ?string $path, string $expected)
+    public function test_strip_app_folder(?string $appFolder, ?string $path, string $expected): void
     {
         $this->app['config']->set('modules.paths.app_folder', $appFolder);
 

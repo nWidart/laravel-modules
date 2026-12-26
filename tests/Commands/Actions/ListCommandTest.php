@@ -32,7 +32,7 @@ class ListCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_can_list_modules()
+    public function test_it_can_list_modules(): void
     {
         $code = $this->artisan('module:list');
 
@@ -41,7 +41,7 @@ class ListCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_lists_priority_zero_when_module_json_has_no_priority()
+    public function test_it_lists_priority_zero_when_module_json_has_no_priority(): void
     {
         $path = $this->app[RepositoryInterface::class]->find('Blog')->getPath().'/module.json';
         $json = json_decode($this->app['files']->get($path), true);
@@ -53,7 +53,7 @@ class ListCommandTest extends BaseTestCase
         $this->assertMatchesRegularExpression('/Blog .*modules\/Blog \[0\]/', Artisan::output());
     }
 
-    public function test_it_lists_modules_by_priority_in_ascending_order_by_default()
+    public function test_it_lists_modules_by_priority_in_ascending_order_by_default(): void
     {
         $this->createModuleWithPriority('Shop', 1);
         $this->setModulePriority('Blog', 2);
@@ -64,7 +64,7 @@ class ListCommandTest extends BaseTestCase
         $this->assertModulesListedInOrder(['Shop', 'Blog'], Artisan::output());
     }
 
-    public function test_it_lists_modules_by_priority_in_descending_order()
+    public function test_it_lists_modules_by_priority_in_descending_order(): void
     {
         $this->createModuleWithPriority('Shop', 1);
         $this->setModulePriority('Blog', 2);
@@ -75,7 +75,7 @@ class ListCommandTest extends BaseTestCase
         $this->assertModulesListedInOrder(['Blog', 'Shop'], Artisan::output());
     }
 
-    public function test_it_lists_broken_modules_with_their_error()
+    public function test_it_lists_broken_modules_with_their_error(): void
     {
         $this->skipBrokenModules();
 
@@ -88,7 +88,7 @@ class ListCommandTest extends BaseTestCase
         $this->assertStringNotContainsString('[Enabled] Blog', $output);
     }
 
-    public function test_a_broken_module_json_is_left_out_when_filtering_by_status()
+    public function test_a_broken_module_json_is_left_out_when_filtering_by_status(): void
     {
         $this->skipBrokenModules();
 
@@ -99,7 +99,7 @@ class ListCommandTest extends BaseTestCase
         $this->assertStringNotContainsString('Broken] Broken', $output);
     }
 
-    public function test_an_invalid_module_json_does_not_mark_a_module_with_its_folder_name_as_broken()
+    public function test_an_invalid_module_json_does_not_mark_a_module_with_its_folder_name_as_broken(): void
     {
         config(['modules.skip_broken_modules' => true]);
         $this->writeInvalidModuleJson('extra-modules/Blog');
@@ -111,7 +111,7 @@ class ListCommandTest extends BaseTestCase
         $this->assertMatchesRegularExpression('/\[Broken\] extra-modules\/Blog[ .]+Error processing file: extra-modules\/Blog\/module\.json\. Error: Syntax error/', $output);
     }
 
-    public function test_it_lists_a_broken_module_found_by_its_own_scan()
+    public function test_it_lists_a_broken_module_found_by_its_own_scan(): void
     {
         config(['modules.skip_broken_modules' => true]);
         $this->assertCount(1, $this->app[RepositoryInterface::class]->all());

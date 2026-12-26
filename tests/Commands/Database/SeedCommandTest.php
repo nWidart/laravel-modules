@@ -34,7 +34,7 @@ class SeedCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_get_module_by_name_only_uses_methods_of_the_repository_interface()
+    public function test_get_module_by_name_only_uses_methods_of_the_repository_interface(): void
     {
         // A mock of the interface has no has() method, like a custom repository implementation.
         $module = $this->repository->find('Blog');
@@ -53,7 +53,7 @@ class SeedCommandTest extends BaseTestCase
         $command->getModuleByName('Unknown');
     }
 
-    public function test_it_succeeds_when_every_module_is_seeded()
+    public function test_it_succeeds_when_every_module_is_seeded(): void
     {
         $this->useSeeder('Blog', RecordingSeeder::class);
         $this->useSeeder('Shop', RecordingSeeder::class);
@@ -70,7 +70,7 @@ class SeedCommandTest extends BaseTestCase
         $this->assertStringNotContainsString('WARN', $output);
     }
 
-    public function test_it_prints_a_labelled_header_and_no_unlabelled_status_line_per_module()
+    public function test_it_prints_a_labelled_header_and_no_unlabelled_status_line_per_module(): void
     {
         $this->useSeeder('Blog', RecordingSeeder::class);
         $this->useSeeder('Shop', RecordingSeeder::class);
@@ -87,7 +87,7 @@ class SeedCommandTest extends BaseTestCase
         $this->assertDoesNotMatchRegularExpression('/^\s*\.+ [^\n]*(DONE|FAIL)\s*$/m', $output);
     }
 
-    public function test_it_seeds_the_conventional_database_seeder_without_a_warning()
+    public function test_it_seeds_the_conventional_database_seeder_without_a_warning(): void
     {
         if (! class_exists('Modules\Shop\Database\Seeders\ShopDatabaseSeeder')) {
             class_alias(RecordingSeeder::class, 'Modules\Shop\Database\Seeders\ShopDatabaseSeeder');
@@ -102,7 +102,7 @@ class SeedCommandTest extends BaseTestCase
         $this->assertStringNotContainsString('WARN', $output);
     }
 
-    public function test_it_warns_when_a_module_has_no_database_seeder()
+    public function test_it_warns_when_a_module_has_no_database_seeder(): void
     {
         $code = $this->artisan('module:seed', ['module' => ['Blog']]);
         $output = $this->app[Kernel::class]->output();
@@ -115,7 +115,7 @@ class SeedCommandTest extends BaseTestCase
         $this->assertMatchesRegularExpression('/Seeding Blog Module \.+\s*\n\s*WARN  Module \[Blog\] has no seeder/', $output);
     }
 
-    public function test_it_warns_for_each_listed_seeder_that_does_not_exist_and_runs_the_others()
+    public function test_it_warns_for_each_listed_seeder_that_does_not_exist_and_runs_the_others(): void
     {
         $this->repository->find('Blog')->json()->set('migration', ['seeds' => [
             'Modules\Blog\Database\Seeders\MissingSeeder',
@@ -134,7 +134,7 @@ class SeedCommandTest extends BaseTestCase
         $this->assertStringNotContainsString('has no seeder', $output);
     }
 
-    public function test_it_fails_when_a_module_seeder_throws_and_still_seeds_the_other_modules()
+    public function test_it_fails_when_a_module_seeder_throws_and_still_seeds_the_other_modules(): void
     {
         $this->useSeeder('Blog', FailingSeeder::class);
         $this->useSeeder('Shop', RecordingSeeder::class);
@@ -151,7 +151,7 @@ class SeedCommandTest extends BaseTestCase
         $this->assertDoesNotMatchRegularExpression('/^\s*\.+ [^\n]*(DONE|FAIL)\s*$/m', $output);
     }
 
-    public function test_it_fails_when_db_seed_is_declined_in_production()
+    public function test_it_fails_when_db_seed_is_declined_in_production(): void
     {
         $this->useSeeder('Blog', RecordingSeeder::class);
         $this->app['env'] = 'production';
@@ -166,7 +166,7 @@ class SeedCommandTest extends BaseTestCase
         $this->assertSame(0, RecordingSeeder::$runs);
     }
 
-    public function test_it_does_not_report_the_module_as_seeded_when_db_seed_is_cancelled()
+    public function test_it_does_not_report_the_module_as_seeded_when_db_seed_is_cancelled(): void
     {
         $this->useSeeder('Blog', RecordingSeeder::class);
         $this->app['env'] = 'production';
@@ -181,7 +181,7 @@ class SeedCommandTest extends BaseTestCase
         $this->assertMatchesRegularExpression('/Seeding Blog Module \.+.*Command cancelled\..*Module \[Blog\] seeding failed\./s', $output);
     }
 
-    public function test_it_fails_without_a_module_when_not_interactive()
+    public function test_it_fails_without_a_module_when_not_interactive(): void
     {
         $code = $this->artisan('module:seed', ['--no-interaction' => true]);
 

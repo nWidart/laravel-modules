@@ -33,7 +33,7 @@ class PublishInertiaCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_publishes_the_vue_app_by_default()
+    public function test_it_publishes_the_vue_app_by_default(): void
     {
         $code = $this->artisan('module:publish-inertia');
 
@@ -41,7 +41,7 @@ class PublishInertiaCommandTest extends BaseTestCase
         $this->assertMatchesSnapshot($this->appJs());
     }
 
-    public function test_it_publishes_the_react_app()
+    public function test_it_publishes_the_react_app(): void
     {
         $code = $this->artisan('module:publish-inertia', ['--react' => true]);
 
@@ -49,7 +49,7 @@ class PublishInertiaCommandTest extends BaseTestCase
         $this->assertMatchesSnapshot($this->appJs());
     }
 
-    public function test_it_publishes_the_svelte_app()
+    public function test_it_publishes_the_svelte_app(): void
     {
         $code = $this->artisan('module:publish-inertia', ['--svelte' => true]);
 
@@ -57,7 +57,7 @@ class PublishInertiaCommandTest extends BaseTestCase
         $this->assertMatchesSnapshot($this->appJs());
     }
 
-    public function test_the_published_apps_mount_only_with_the_page_data_of_inertia_v3()
+    public function test_the_published_apps_mount_only_with_the_page_data_of_inertia_v3(): void
     {
         // Inertia v3 renders the page data in a <script data-page="app" type="application/json"> tag
         $guard = "const hasPageData = document.querySelector('script[data-page=\"app\"][type=\"application/json\"]')\n"
@@ -74,7 +74,7 @@ class PublishInertiaCommandTest extends BaseTestCase
         }
     }
 
-    public function test_the_published_svelte_app_mounts_with_the_svelte_5_api()
+    public function test_the_published_svelte_app_mounts_with_the_svelte_5_api(): void
     {
         $this->artisan('module:publish-inertia', ['--svelte' => true]);
 
@@ -83,7 +83,7 @@ class PublishInertiaCommandTest extends BaseTestCase
         $this->assertStringNotContainsString('new App(', $this->appJs());
     }
 
-    public function test_the_published_react_app_has_no_jsx()
+    public function test_the_published_react_app_has_no_jsx(): void
     {
         // The app is written to app.js, and Vite parses JSX only in .jsx files
         $this->artisan('module:publish-inertia', ['--react' => true]);
@@ -94,7 +94,7 @@ class PublishInertiaCommandTest extends BaseTestCase
     }
 
     #[DataProvider('conflictingFrontends')]
-    public function test_it_rejects_more_than_one_frontend_option(array $options, string $named)
+    public function test_it_rejects_more_than_one_frontend_option(array $options, string $named): void
     {
         $code = $this->artisan('module:publish-inertia', $options);
 
@@ -106,7 +106,7 @@ class PublishInertiaCommandTest extends BaseTestCase
         $this->assertFalse($this->finder->exists(resource_path('js/app.js')));
     }
 
-    public function test_it_rejects_more_than_one_frontend_option_with_force_and_keeps_an_existing_app()
+    public function test_it_rejects_more_than_one_frontend_option_with_force_and_keeps_an_existing_app(): void
     {
         $this->createExistingAppJs();
 
@@ -128,7 +128,7 @@ class PublishInertiaCommandTest extends BaseTestCase
         ];
     }
 
-    public function test_it_overwrites_an_existing_app_when_the_user_confirms()
+    public function test_it_overwrites_an_existing_app_when_the_user_confirms(): void
     {
         $this->createExistingAppJs();
 
@@ -141,7 +141,7 @@ class PublishInertiaCommandTest extends BaseTestCase
         $this->assertStringContainsString("from '@inertiajs/vue3'", $this->appJs());
     }
 
-    public function test_it_keeps_an_existing_app_when_the_user_declines()
+    public function test_it_keeps_an_existing_app_when_the_user_declines(): void
     {
         $this->createExistingAppJs();
 
@@ -155,7 +155,7 @@ class PublishInertiaCommandTest extends BaseTestCase
         $this->assertSame(self::EXISTING, $this->appJs());
     }
 
-    public function test_it_keeps_an_existing_app_and_errors_without_interaction()
+    public function test_it_keeps_an_existing_app_and_errors_without_interaction(): void
     {
         $this->createExistingAppJs();
 
@@ -168,7 +168,7 @@ class PublishInertiaCommandTest extends BaseTestCase
         $this->assertSame(self::EXISTING, $this->appJs());
     }
 
-    public function test_it_overwrites_an_existing_app_with_force_without_asking()
+    public function test_it_overwrites_an_existing_app_with_force_without_asking(): void
     {
         $this->createExistingAppJs();
 
@@ -181,7 +181,7 @@ class PublishInertiaCommandTest extends BaseTestCase
         $this->assertStringContainsString("from '@inertiajs/vue3'", $this->appJs());
     }
 
-    public function test_it_publishes_the_vue_ssr_files_by_default()
+    public function test_it_publishes_the_vue_ssr_files_by_default(): void
     {
         $code = $this->artisan('module:publish-inertia', ['--ssr' => true]);
 
@@ -191,7 +191,7 @@ class PublishInertiaCommandTest extends BaseTestCase
         $this->assertMatchesSnapshot($this->jsFile('inertia-pages.js'));
     }
 
-    public function test_it_publishes_the_react_ssr_files()
+    public function test_it_publishes_the_react_ssr_files(): void
     {
         $code = $this->artisan('module:publish-inertia', ['--ssr' => true, '--react' => true]);
 
@@ -201,7 +201,7 @@ class PublishInertiaCommandTest extends BaseTestCase
         $this->assertMatchesSnapshot($this->jsFile('inertia-pages.js'));
     }
 
-    public function test_it_publishes_the_svelte_ssr_files()
+    public function test_it_publishes_the_svelte_ssr_files(): void
     {
         $code = $this->artisan('module:publish-inertia', ['--ssr' => true, '--svelte' => true]);
 
@@ -224,7 +224,7 @@ class PublishInertiaCommandTest extends BaseTestCase
     }
 
     #[DataProvider('frontends')]
-    public function test_the_ssr_entry_creates_the_app_at_the_top_level(string $frontend, string $package, string $extension)
+    public function test_the_ssr_entry_creates_the_app_at_the_top_level(string $frontend, string $package, string $extension): void
     {
         // @inertiajs/vite wraps createInertiaApp in the SSR server only when the call is a top-level statement
         $this->artisan('module:publish-inertia', ['--ssr' => true, $frontend => true]);
@@ -240,7 +240,7 @@ class PublishInertiaCommandTest extends BaseTestCase
     }
 
     #[DataProvider('frontends')]
-    public function test_the_ssr_app_keeps_the_page_data_guard_and_lets_inertia_mount_or_hydrate(string $frontend, string $package, string $extension)
+    public function test_the_ssr_app_keeps_the_page_data_guard_and_lets_inertia_mount_or_hydrate(string $frontend, string $package, string $extension): void
     {
         $this->artisan('module:publish-inertia', ['--ssr' => true, $frontend => true]);
 
@@ -259,7 +259,7 @@ class PublishInertiaCommandTest extends BaseTestCase
     }
 
     #[DataProvider('frontends')]
-    public function test_the_ssr_page_resolver_prefers_module_pages(string $frontend, string $package, string $extension)
+    public function test_the_ssr_page_resolver_prefers_module_pages(string $frontend, string $package, string $extension): void
     {
         $this->artisan('module:publish-inertia', ['--ssr' => true, $frontend => true]);
 
@@ -275,7 +275,7 @@ class PublishInertiaCommandTest extends BaseTestCase
         $this->assertStringNotContainsString('$', str_replace('${', '', $pages));
     }
 
-    public function test_it_prints_the_ssr_next_steps()
+    public function test_it_prints_the_ssr_next_steps(): void
     {
         $this->artisan('module:publish-inertia', ['--ssr' => true]);
 
@@ -288,7 +288,7 @@ class PublishInertiaCommandTest extends BaseTestCase
         $this->assertStringContainsString('php artisan inertia:start-ssr', $output);
     }
 
-    public function test_it_prints_no_ssr_next_steps_without_ssr()
+    public function test_it_prints_no_ssr_next_steps_without_ssr(): void
     {
         $this->artisan('module:publish-inertia');
 
@@ -297,7 +297,7 @@ class PublishInertiaCommandTest extends BaseTestCase
         $this->assertFalse($this->finder->exists(resource_path('js/inertia-pages.js')));
     }
 
-    public function test_it_writes_no_ssr_file_and_errors_without_interaction_when_some_exist()
+    public function test_it_writes_no_ssr_file_and_errors_without_interaction_when_some_exist(): void
     {
         $this->createExistingJsFile('ssr.js');
         $this->createExistingJsFile('inertia-pages.js');
@@ -314,7 +314,7 @@ class PublishInertiaCommandTest extends BaseTestCase
         $this->assertSame(self::EXISTING, $this->jsFile('inertia-pages.js'));
     }
 
-    public function test_it_writes_no_ssr_file_and_errors_without_interaction_when_app_js_exists()
+    public function test_it_writes_no_ssr_file_and_errors_without_interaction_when_app_js_exists(): void
     {
         $this->createExistingAppJs();
 
@@ -330,7 +330,7 @@ class PublishInertiaCommandTest extends BaseTestCase
         $this->assertFalse($this->finder->exists(resource_path('js/inertia-pages.js')));
     }
 
-    public function test_it_keeps_the_existing_ssr_files_when_the_user_declines()
+    public function test_it_keeps_the_existing_ssr_files_when_the_user_declines(): void
     {
         $this->createExistingSsrFiles();
 
@@ -344,7 +344,7 @@ class PublishInertiaCommandTest extends BaseTestCase
         $this->assertExistingSsrFilesUnchanged();
     }
 
-    public function test_it_overwrites_the_existing_ssr_files_when_the_user_confirms()
+    public function test_it_overwrites_the_existing_ssr_files_when_the_user_confirms(): void
     {
         $this->createExistingSsrFiles();
 
@@ -357,7 +357,7 @@ class PublishInertiaCommandTest extends BaseTestCase
         $this->assertSsrFilesPublished();
     }
 
-    public function test_it_overwrites_the_existing_ssr_files_with_force_without_asking()
+    public function test_it_overwrites_the_existing_ssr_files_with_force_without_asking(): void
     {
         $this->createExistingSsrFiles();
 
@@ -370,7 +370,7 @@ class PublishInertiaCommandTest extends BaseTestCase
         $this->assertSsrFilesPublished();
     }
 
-    public function test_it_rejects_more_than_one_frontend_option_with_ssr_and_writes_nothing()
+    public function test_it_rejects_more_than_one_frontend_option_with_ssr_and_writes_nothing(): void
     {
         $code = $this->artisan('module:publish-inertia', ['--ssr' => true, '--vue' => true, '--react' => true]);
 
@@ -384,7 +384,7 @@ class PublishInertiaCommandTest extends BaseTestCase
         $this->assertFalse($this->finder->exists(resource_path('js/inertia-pages.js')));
     }
 
-    public function test_it_rejects_more_than_one_frontend_option_with_ssr_and_force_and_keeps_existing_files()
+    public function test_it_rejects_more_than_one_frontend_option_with_ssr_and_force_and_keeps_existing_files(): void
     {
         $this->createExistingSsrFiles();
 
@@ -394,7 +394,7 @@ class PublishInertiaCommandTest extends BaseTestCase
         $this->assertExistingSsrFilesUnchanged();
     }
 
-    public function test_it_writes_nothing_with_ssr_and_force_when_a_destination_is_a_directory()
+    public function test_it_writes_nothing_with_ssr_and_force_when_a_destination_is_a_directory(): void
     {
         $this->createExistingAppJs();
         $this->finder->ensureDirectoryExists(resource_path('js/ssr.js'));
@@ -411,7 +411,7 @@ class PublishInertiaCommandTest extends BaseTestCase
         $this->assertFalse($this->finder->exists(resource_path('js/inertia-pages.js')));
     }
 
-    public function test_it_writes_nothing_with_ssr_and_force_when_an_existing_destination_is_not_writable()
+    public function test_it_writes_nothing_with_ssr_and_force_when_an_existing_destination_is_not_writable(): void
     {
         $this->skipUnlessPermissionsApply();
         $this->createExistingSsrFiles();
@@ -431,7 +431,7 @@ class PublishInertiaCommandTest extends BaseTestCase
         $this->assertExistingSsrFilesUnchanged();
     }
 
-    public function test_it_writes_nothing_when_resources_js_is_not_writable()
+    public function test_it_writes_nothing_when_resources_js_is_not_writable(): void
     {
         $this->skipUnlessPermissionsApply();
         $this->finder->ensureDirectoryExists(resource_path('js'));
@@ -451,7 +451,7 @@ class PublishInertiaCommandTest extends BaseTestCase
         $this->assertSame([], $this->finder->files(resource_path('js')));
     }
 
-    public function test_it_writes_nothing_with_ssr_and_force_when_a_destination_is_a_dangling_symlink()
+    public function test_it_writes_nothing_with_ssr_and_force_when_a_destination_is_a_dangling_symlink(): void
     {
         $this->skipUnlessSymlinksWork();
         $this->finder->ensureDirectoryExists(resource_path('js'));
@@ -470,7 +470,7 @@ class PublishInertiaCommandTest extends BaseTestCase
         $this->assertFalse($this->finder->exists(resource_path('js/inertia-pages.js')));
     }
 
-    public function test_it_writes_nothing_with_ssr_and_force_when_a_destination_links_to_another()
+    public function test_it_writes_nothing_with_ssr_and_force_when_a_destination_links_to_another(): void
     {
         $this->skipUnlessSymlinksWork();
         $this->finder->ensureDirectoryExists(resource_path('js'));

@@ -8,7 +8,7 @@ use Nwidart\Modules\Tests\BaseTestCase;
 
 final class GenerateConfigReaderTest extends BaseTestCase
 {
-    public function test_it_can_read_a_configuration_value_with_new_format()
+    public function test_it_can_read_a_configuration_value_with_new_format(): void
     {
         $seedConfig = GenerateConfigReader::read('seeder');
 
@@ -17,7 +17,7 @@ final class GenerateConfigReaderTest extends BaseTestCase
         $this->assertTrue($seedConfig->generate());
     }
 
-    public function test_it_can_read_a_configuration_value_with_new_format_set_to_false()
+    public function test_it_can_read_a_configuration_value_with_new_format_set_to_false(): void
     {
         $this->app['config']->set('modules.paths.generator.seeder', ['path' => 'Database/Seeders', 'generate' => false]);
 
@@ -28,7 +28,7 @@ final class GenerateConfigReaderTest extends BaseTestCase
         $this->assertFalse($seedConfig->generate());
     }
 
-    public function test_it_can_read_a_configuration_value_with_old_format()
+    public function test_it_can_read_a_configuration_value_with_old_format(): void
     {
         $this->app['config']->set('modules.paths.generator.seeder', 'Database/Seeders');
 
@@ -39,7 +39,7 @@ final class GenerateConfigReaderTest extends BaseTestCase
         $this->assertTrue($seedConfig->generate());
     }
 
-    public function test_it_can_read_a_configuration_value_with_old_format_set_to_false()
+    public function test_it_can_read_a_configuration_value_with_old_format_set_to_false(): void
     {
         $this->app['config']->set('modules.paths.generator.seeder', false);
 
@@ -50,7 +50,7 @@ final class GenerateConfigReaderTest extends BaseTestCase
         $this->assertFalse($seedConfig->generate());
     }
 
-    public function test_it_can_guess_namespace_from_path()
+    public function test_it_can_guess_namespace_from_path(): void
     {
         $this->app['config']->set('modules.paths.generator.provider', ['path' => 'Base/Providers', 'generate' => true]);
 
@@ -60,14 +60,14 @@ final class GenerateConfigReaderTest extends BaseTestCase
         $this->assertEquals('Base\Providers', $config->getNamespace());
     }
 
-    public function test_it_strips_the_app_folder_as_a_prefix_not_a_character_set()
+    public function test_it_strips_the_app_folder_as_a_prefix_not_a_character_set(): void
     {
         $this->app['config']->set('modules.paths.generator.actions', ['path' => 'app/actions', 'generate' => true]);
 
         $this->assertEquals('Actions', GenerateConfigReader::read('actions')->getNamespace());
     }
 
-    public function test_it_keeps_paths_outside_a_custom_app_folder()
+    public function test_it_keeps_paths_outside_a_custom_app_folder(): void
     {
         $this->app['config']->set('modules.paths.app_folder', 'domain/');
         $this->app['config']->set('modules.paths.generator.factory', ['path' => 'database/factories', 'generate' => true]);
@@ -77,7 +77,7 @@ final class GenerateConfigReaderTest extends BaseTestCase
         $this->assertEquals('Models', GenerateConfigReader::read('model')->getNamespace());
     }
 
-    public function test_it_does_not_generate_an_entry_without_a_generate_key()
+    public function test_it_does_not_generate_an_entry_without_a_generate_key(): void
     {
         $this->app['config']->set('modules.paths.generator.actions', ['path' => 'app/Domain/Actions']);
 
@@ -88,7 +88,7 @@ final class GenerateConfigReaderTest extends BaseTestCase
         $this->assertEquals('Domain\Actions', $config->getNamespace());
     }
 
-    public function test_it_reads_an_entry_with_only_a_namespace()
+    public function test_it_reads_an_entry_with_only_a_namespace(): void
     {
         $this->app['config']->set('modules.paths.generator.actions', ['namespace' => 'Domain\Actions']);
 

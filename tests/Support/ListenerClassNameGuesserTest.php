@@ -63,12 +63,12 @@ class ListenerClassNameGuesserTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_the_service_provider_registers_the_guesser()
+    public function test_the_service_provider_registers_the_guesser(): void
     {
         $this->assertInstanceOf(ListenerClassNameGuesser::class, DiscoverEvents::$guessClassNamesUsingCallback);
     }
 
-    public function test_it_discovers_a_module_listener_handling_an_app_event()
+    public function test_it_discovers_a_module_listener_handling_an_app_event(): void
     {
         $this->writeAppEvent();
         $this->writeClass('modules/Points/app/Listeners/SyncPoints.php', 'Modules\Points\Listeners', 'SyncPoints', '\App\Events\PointsEarned');
@@ -78,7 +78,7 @@ class ListenerClassNameGuesserTest extends BaseTestCase
         $this->assertSame(['Modules\Points\Listeners\SyncPoints@handle'], $events['App\Events\PointsEarned']);
     }
 
-    public function test_it_discovers_a_module_listener_handling_a_module_event()
+    public function test_it_discovers_a_module_listener_handling_a_module_event(): void
     {
         $this->writeClass('modules/Points/app/Events/PointsRedeemed.php', 'Modules\Points\Events', 'PointsRedeemed');
         $this->writeClass('modules/Points/app/Listeners/Rewards/ShipReward.php', 'Modules\Points\Listeners\Rewards', 'ShipReward', '\Modules\Points\Events\PointsRedeemed');
@@ -88,7 +88,7 @@ class ListenerClassNameGuesserTest extends BaseTestCase
         $this->assertSame(['Modules\Points\Listeners\Rewards\ShipReward@handle'], $events['Modules\Points\Events\PointsRedeemed']);
     }
 
-    public function test_it_keeps_laravel_class_names_for_app_listeners()
+    public function test_it_keeps_laravel_class_names_for_app_listeners(): void
     {
         $this->writeAppEvent();
         $this->writeClass('app/Listeners/AwardBadge.php', 'App\Listeners', 'AwardBadge', '\App\Events\PointsEarned');
@@ -103,7 +103,7 @@ class ListenerClassNameGuesserTest extends BaseTestCase
         $this->assertSame('App\Listeners\AwardBadge', $this->guess(app_path('Listeners/AwardBadge.php')));
     }
 
-    public function test_it_maps_the_module_root_when_the_app_folder_is_empty()
+    public function test_it_maps_the_module_root_when_the_app_folder_is_empty(): void
     {
         config(['modules.paths.app_folder' => '']);
 
@@ -115,7 +115,7 @@ class ListenerClassNameGuesserTest extends BaseTestCase
         $this->assertSame(['Modules\Legacy\Listeners\SendInvoice@handle'], $events['Modules\Legacy\Events\OrderShipped']);
     }
 
-    public function test_it_uses_the_configured_modules_namespace()
+    public function test_it_uses_the_configured_modules_namespace(): void
     {
         config(['modules.namespace' => 'Domain\\']);
 
@@ -124,14 +124,14 @@ class ListenerClassNameGuesserTest extends BaseTestCase
         $this->assertSame('Domain\Points\Listeners\SyncPoints', $this->guess(base_path('modules/Points/app/Listeners/SyncPoints.php')));
     }
 
-    public function test_it_strips_only_a_whole_app_folder_segment()
+    public function test_it_strips_only_a_whole_app_folder_segment(): void
     {
         $this->writeClass('modules/Points/application/Listeners/Audit.php', 'Modules\Points\application\Listeners', 'Audit');
 
         $this->assertSame('Modules\Points\application\Listeners\Audit', $this->guess(base_path('modules/Points/application/Listeners/Audit.php')));
     }
 
-    public function test_it_delegates_non_module_files_to_a_callback_set_before_it()
+    public function test_it_delegates_non_module_files_to_a_callback_set_before_it(): void
     {
         $calls = [];
         DiscoverEvents::guessClassNamesUsing(function (SplFileInfo $file, string $basePath) use (&$calls): string {
@@ -149,7 +149,7 @@ class ListenerClassNameGuesserTest extends BaseTestCase
         $this->assertSame(['AwardBadge.php'], $calls);
     }
 
-    public function test_the_application_event_provider_does_not_discover_module_listeners_by_default()
+    public function test_the_application_event_provider_does_not_discover_module_listeners_by_default(): void
     {
         $this->writeAppEvent();
         $this->writeClass('modules/Points/app/Listeners/SyncPoints.php', 'Modules\Points\Listeners', 'SyncPoints', '\App\Events\PointsEarned');
@@ -159,7 +159,7 @@ class ListenerClassNameGuesserTest extends BaseTestCase
         $this->assertArrayNotHasKey('App\Events\PointsEarned', $events);
     }
 
-    public function test_the_application_event_provider_discovers_module_listeners_in_its_discovery_paths()
+    public function test_the_application_event_provider_discovers_module_listeners_in_its_discovery_paths(): void
     {
         $this->writeAppEvent();
         $this->writeClass('modules/Points/app/Listeners/SyncPoints.php', 'Modules\Points\Listeners', 'SyncPoints', '\App\Events\PointsEarned');
@@ -171,7 +171,7 @@ class ListenerClassNameGuesserTest extends BaseTestCase
         $this->assertContains('Modules\Points\Listeners\SyncPoints@handle', Event::getRawListeners()['App\Events\PointsEarned'] ?? []);
     }
 
-    public function test_a_generated_module_event_provider_does_not_discover_listeners()
+    public function test_a_generated_module_event_provider_does_not_discover_listeners(): void
     {
         $this->writeAppEvent();
         $this->writeClass('modules/Points/app/Listeners/SyncPoints.php', 'Modules\Points\Listeners', 'SyncPoints', '\App\Events\PointsEarned');
@@ -195,7 +195,7 @@ class ListenerClassNameGuesserTest extends BaseTestCase
         $this->assertCount($registered, Event::getRawListeners()[Registered::class] ?? []);
     }
 
-    public function test_registering_again_replaces_the_guesser_instead_of_chaining_it()
+    public function test_registering_again_replaces_the_guesser_instead_of_chaining_it(): void
     {
         $first = DiscoverEvents::$guessClassNamesUsingCallback;
 

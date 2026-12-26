@@ -29,7 +29,7 @@ class ModuleServiceProviderScheduleTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_does_not_resolve_the_schedule_when_configure_schedules_is_not_overridden()
+    public function test_it_does_not_resolve_the_schedule_when_configure_schedules_is_not_overridden(): void
     {
         $this->app->register($this->providerWithoutSchedules());
 
@@ -37,14 +37,14 @@ class ModuleServiceProviderScheduleTest extends BaseTestCase
         $this->assertSame(0, $this->countInspireEvents($this->app->make(Schedule::class)));
     }
 
-    public function test_it_does_not_resolve_the_schedule_when_a_module_with_schedules_boots()
+    public function test_it_does_not_resolve_the_schedule_when_a_module_with_schedules_boots(): void
     {
         $this->app->register($this->providerWithSchedules());
 
         $this->assertFalse($this->app->resolved(Schedule::class));
     }
 
-    public function test_it_registers_the_module_events_once_when_the_schedule_is_resolved_after_boot()
+    public function test_it_registers_the_module_events_once_when_the_schedule_is_resolved_after_boot(): void
     {
         $this->app->register($this->providerWithSchedules());
 
@@ -52,7 +52,7 @@ class ModuleServiceProviderScheduleTest extends BaseTestCase
         $this->assertSame(1, $this->countInspireEvents($this->app->make(Schedule::class)));
     }
 
-    public function test_it_registers_the_module_events_once_when_the_schedule_was_resolved_before_boot()
+    public function test_it_registers_the_module_events_once_when_the_schedule_was_resolved_before_boot(): void
     {
         $schedule = $this->app->make(Schedule::class);
 
@@ -62,7 +62,7 @@ class ModuleServiceProviderScheduleTest extends BaseTestCase
         $this->assertSame(1, $this->countInspireEvents($this->app->make(Schedule::class)));
     }
 
-    public function test_it_registers_the_module_events_once_on_a_rebuilt_schedule()
+    public function test_it_registers_the_module_events_once_on_a_rebuilt_schedule(): void
     {
         $this->app->register($this->providerWithSchedules());
         $this->app->make(Schedule::class);
@@ -72,7 +72,7 @@ class ModuleServiceProviderScheduleTest extends BaseTestCase
         $this->assertSame(1, $this->countInspireEvents($this->app->make(Schedule::class)));
     }
 
-    public function test_it_claims_only_the_module_events_for_the_module()
+    public function test_it_claims_only_the_module_events_for_the_module(): void
     {
         $schedule = $this->app->make(Schedule::class);
         $app = $schedule->command('migrate')->daily();
@@ -86,7 +86,7 @@ class ModuleServiceProviderScheduleTest extends BaseTestCase
         $this->assertSame([], $modules->tags($app));
     }
 
-    public function test_it_claims_the_events_under_the_module_json_name()
+    public function test_it_claims_the_events_under_the_module_json_name(): void
     {
         File::ensureDirectoryExists(base_path('modules/Blog'));
         File::put(base_path('modules/Blog/module.json'), json_encode(['name' => 'blog', 'providers' => []]));
@@ -98,7 +98,7 @@ class ModuleServiceProviderScheduleTest extends BaseTestCase
         $this->assertSame('blog', $this->app->make(ScheduledTaskModules::class)->moduleOf($this->inspireEvent($schedule)));
     }
 
-    public function test_a_module_registered_inside_another_module_schedules_keeps_its_own_events()
+    public function test_a_module_registered_inside_another_module_schedules_keeps_its_own_events(): void
     {
         $schedule = $this->app->make(Schedule::class);
         $inner = $this->providerWithSchedules();
@@ -134,7 +134,7 @@ class ModuleServiceProviderScheduleTest extends BaseTestCase
         $this->assertSame('Shop', $modules->moduleOf($migrate));
     }
 
-    public function test_it_does_not_put_existing_events_on_one_server_when_always_on_one_server_is_on()
+    public function test_it_does_not_put_existing_events_on_one_server_when_always_on_one_server_is_on(): void
     {
         Schedule::alwaysOnOneServer();
         $schedule = $this->app->make(Schedule::class);
@@ -148,7 +148,7 @@ class ModuleServiceProviderScheduleTest extends BaseTestCase
         $this->assertFalse($this->inspireEvent($schedule)->onOneServer);
     }
 
-    public function test_schedule_list_shows_the_module_events_once()
+    public function test_schedule_list_shows_the_module_events_once(): void
     {
         $this->app->register($this->providerWithSchedules());
 

@@ -29,7 +29,7 @@ class InertiaComponentMakeCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_generates_a_vue_component_by_default()
+    public function test_it_generates_a_vue_component_by_default(): void
     {
         $code = $this->artisan('module:make-inertia-component', ['name' => 'Button', 'module' => 'Blog']);
 
@@ -38,7 +38,7 @@ class InertiaComponentMakeCommandTest extends BaseTestCase
     }
 
     #[DataProvider('frontends')]
-    public function test_it_generates_a_component_for_the_given_frontend(string $option, string $file)
+    public function test_it_generates_a_component_for_the_given_frontend(string $option, string $file): void
     {
         $code = $this->artisan('module:make-inertia-component', ['name' => 'Button', 'module' => 'Blog', $option => true]);
 
@@ -46,7 +46,7 @@ class InertiaComponentMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_uses_the_configured_frontend_without_a_frontend_option()
+    public function test_it_uses_the_configured_frontend_without_a_frontend_option(): void
     {
         $this->app['config']->set('modules.inertia.frontend', 'react');
 
@@ -57,7 +57,7 @@ class InertiaComponentMakeCommandTest extends BaseTestCase
     }
 
     #[DataProvider('conflictingFrontends')]
-    public function test_it_rejects_more_than_one_frontend_option(array $options, string $named)
+    public function test_it_rejects_more_than_one_frontend_option(array $options, string $named): void
     {
         $before = $this->moduleFiles();
 

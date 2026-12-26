@@ -35,7 +35,7 @@ class PolicyMakeCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_makes_policy()
+    public function test_it_makes_policy(): void
     {
         $code = $this->artisan('module:make-policy', ['name' => 'PostPolicy', 'module' => 'Blog']);
 
@@ -46,7 +46,7 @@ class PolicyMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_can_change_the_default_namespace()
+    public function test_it_can_change_the_default_namespace(): void
     {
         $this->app['config']->set('modules.paths.generator.policies.path', 'SuperPolicies');
 
@@ -58,7 +58,7 @@ class PolicyMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_can_change_the_default_namespace_specific()
+    public function test_it_can_change_the_default_namespace_specific(): void
     {
         $this->app['config']->set('modules.paths.generator.policies.namespace', 'SuperPolicies');
 
@@ -70,7 +70,7 @@ class PolicyMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_uses_the_correct_namespace_for_a_lowercase_path_in_the_app_folder()
+    public function test_it_uses_the_correct_namespace_for_a_lowercase_path_in_the_app_folder(): void
     {
         $this->app['config']->set('modules.paths.generator.policies.path', 'app/policies');
 

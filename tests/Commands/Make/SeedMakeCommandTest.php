@@ -43,7 +43,7 @@ class SeedMakeCommandTest extends BaseTestCase
     }
 
     #[DataProvider('clashingNames')]
-    public function test_it_rejects_a_name_that_resolves_to_the_seeder_base_class(string $name, string $file)
+    public function test_it_rejects_a_name_that_resolves_to_the_seeder_base_class(string $name, string $file): void
     {
         $code = $this->artisan('module:make-seed', ['name' => $name, 'module' => 'Blog']);
 
@@ -63,7 +63,7 @@ class SeedMakeCommandTest extends BaseTestCase
     }
 
     #[DataProvider('validNames')]
-    public function test_it_keeps_the_class_name_of_valid_names(string $name, array $options, string $class)
+    public function test_it_keeps_the_class_name_of_valid_names(string $name, array $options, string $class): void
     {
         $path = $this->seederPath."/{$class}.php";
         $this->finder->delete($path);

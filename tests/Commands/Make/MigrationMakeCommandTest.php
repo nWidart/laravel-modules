@@ -39,7 +39,7 @@ class MigrationMakeCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_generates_a_new_migration_class()
+    public function test_it_generates_a_new_migration_class(): void
     {
         $code = $this->artisan('module:make-migration', ['name' => 'create_posts_table', 'module' => 'Blog']);
 
@@ -49,7 +49,7 @@ class MigrationMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_correct_create_migration_file_content()
+    public function test_it_generates_correct_create_migration_file_content(): void
     {
         $code = $this->artisan('module:make-migration', ['name' => 'create_posts_table', 'module' => 'Blog']);
 
@@ -61,7 +61,7 @@ class MigrationMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_correct_add_migration_file_content()
+    public function test_it_generates_correct_add_migration_file_content(): void
     {
         $code = $this->artisan('module:make-migration', ['name' => 'add_something_to_posts_table', 'module' => 'Blog']);
 
@@ -73,7 +73,7 @@ class MigrationMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_correct_delete_migration_file_content()
+    public function test_it_generates_correct_delete_migration_file_content(): void
     {
         $code = $this->artisan('module:make-migration', ['name' => 'delete_something_from_posts_table', 'module' => 'Blog']);
 
@@ -85,7 +85,7 @@ class MigrationMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_correct_drop_migration_file_content()
+    public function test_it_generates_correct_drop_migration_file_content(): void
     {
         $code = $this->artisan('module:make-migration', ['name' => 'drop_posts_table', 'module' => 'Blog']);
 
@@ -97,7 +97,7 @@ class MigrationMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_correct_default_migration_file_content()
+    public function test_it_generates_correct_default_migration_file_content(): void
     {
         $code = $this->artisan('module:make-migration', ['name' => 'something_random_name', 'module' => 'Blog']);
 
@@ -109,7 +109,7 @@ class MigrationMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_a_plain_migration_with_the_plain_option()
+    public function test_it_generates_a_plain_migration_with_the_plain_option(): void
     {
         $code = $this->artisan('module:make-migration', ['name' => 'create_posts_table', 'module' => 'Blog', '--plain' => true]);
 
@@ -121,7 +121,7 @@ class MigrationMakeCommandTest extends BaseTestCase
     }
 
     #[DataProvider('migrationNamesWithASchemaStub')]
-    public function test_the_plain_option_ignores_the_migration_name_pattern(string $name)
+    public function test_the_plain_option_ignores_the_migration_name_pattern(string $name): void
     {
         $code = $this->artisan('module:make-migration', ['name' => $name, 'module' => 'Blog', '--plain' => true, '--fields' => 'title:string']);
 
@@ -144,7 +144,7 @@ class MigrationMakeCommandTest extends BaseTestCase
         ];
     }
 
-    public function test_it_generates_foreign_key_constraints()
+    public function test_it_generates_foreign_key_constraints(): void
     {
         $code = $this->artisan('module:make-migration', ['name' => 'create_posts_table', 'module' => 'Blog', '--fields' => 'belongsTo:user:id:users']);
 
@@ -156,7 +156,7 @@ class MigrationMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_a_valid_create_migration_with_complex_fields()
+    public function test_it_generates_a_valid_create_migration_with_complex_fields(): void
     {
         $code = $this->artisan('module:make-migration', [
             'name' => 'create_posts_table',
@@ -175,7 +175,7 @@ class MigrationMakeCommandTest extends BaseTestCase
         $this->assertMatchesSnapshot($file);
     }
 
-    public function test_it_generates_a_valid_add_migration_that_reverses_its_fields()
+    public function test_it_generates_a_valid_add_migration_that_reverses_its_fields(): void
     {
         $code = $this->artisan('module:make-migration', [
             'name' => 'add_author_to_posts_table',
@@ -194,7 +194,7 @@ class MigrationMakeCommandTest extends BaseTestCase
         $this->assertMatchesSnapshot($file);
     }
 
-    public function test_it_generates_a_valid_delete_migration_that_reverses_its_fields()
+    public function test_it_generates_a_valid_delete_migration_that_reverses_its_fields(): void
     {
         $code = $this->artisan('module:make-migration', [
             'name' => 'remove_author_from_posts_table',
@@ -209,7 +209,7 @@ class MigrationMakeCommandTest extends BaseTestCase
         $this->assertMatchesSnapshot($file);
     }
 
-    public function test_it_finds_the_table_name_without_a_table_suffix()
+    public function test_it_finds_the_table_name_without_a_table_suffix(): void
     {
         $code = $this->artisan('module:make-migration', [
             'name' => 'add_votes_to_posts',
@@ -239,7 +239,7 @@ class MigrationMakeCommandTest extends BaseTestCase
     }
 
     #[DataProvider('migrationsWithFieldsProvider')]
-    public function test_it_indents_every_field_line_with_spaces_only(string $name)
+    public function test_it_indents_every_field_line_with_spaces_only(string $name): void
     {
         $code = $this->artisan('module:make-migration', [
             'name' => $name,
@@ -263,7 +263,7 @@ class MigrationMakeCommandTest extends BaseTestCase
         }
     }
 
-    public function test_it_aligns_the_fields_of_a_create_migration_with_the_stub()
+    public function test_it_aligns_the_fields_of_a_create_migration_with_the_stub(): void
     {
         $this->artisan('module:make-migration', [
             'name' => 'create_posts_table',

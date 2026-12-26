@@ -56,7 +56,7 @@ class ModuleServiceProviderOutsideConsoleTest extends BaseTestCase
         unset($_SERVER['APP_RUNNING_IN_CONSOLE']);
     }
 
-    public function test_cached_config_is_not_read_or_published()
+    public function test_cached_config_is_not_read_or_published(): void
     {
         $this->writeModuleConfig('config.php', ['name' => 'Blog']);
         $this->writeModuleConfig('settings.php', ['theme' => 'light']);
@@ -74,7 +74,7 @@ class ModuleServiceProviderOutsideConsoleTest extends BaseTestCase
         $this->assertSame(['name' => 'Cached Blog'], config('blog'));
     }
 
-    public function test_config_is_merged_without_publishing_when_not_cached()
+    public function test_config_is_merged_without_publishing_when_not_cached(): void
     {
         $this->writeModuleConfig('config.php', ['name' => 'Blog', 'settings' => ['theme' => 'dark', 'per_page' => 10]]);
         $this->writeModuleConfig('settings.php', ['theme' => 'light']);
@@ -88,7 +88,7 @@ class ModuleServiceProviderOutsideConsoleTest extends BaseTestCase
         $this->assertSame([], ServiceProvider::pathsToPublish($provider::class, 'config'));
     }
 
-    public function test_views_are_loaded_without_publishing()
+    public function test_views_are_loaded_without_publishing(): void
     {
         $provider = $this->moduleProvider();
         $provider->registerModuleViews();
@@ -100,19 +100,19 @@ class ModuleServiceProviderOutsideConsoleTest extends BaseTestCase
         $this->assertSame([], ServiceProvider::pathsToPublish($provider::class, 'blog-module-views'));
     }
 
-    public function test_package_publish_paths_are_skipped()
+    public function test_package_publish_paths_are_skipped(): void
     {
         $this->assertSame([], ServiceProvider::pathsToPublish(LaravelModulesServiceProvider::class));
     }
 
-    public function test_package_about_info_is_skipped()
+    public function test_package_about_info_is_skipped(): void
     {
         $this->assertSame(0, Artisan::call('about', ['--only' => 'Laravel-Modules']));
         $this->assertStringNotContainsString('Laravel-Modules', Artisan::output());
     }
 
     #[DefineEnvironment('enableCustomStubs')]
-    public function test_programmatic_commands_and_custom_stubs_are_available()
+    public function test_programmatic_commands_and_custom_stubs_are_available(): void
     {
         $this->assertSame(0, Artisan::call('module:list'));
         $this->assertSame('stub-override', Stub::create('/model.stub')->render());

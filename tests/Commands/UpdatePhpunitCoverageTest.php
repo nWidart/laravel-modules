@@ -22,14 +22,14 @@ class UpdatePhpunitCoverageTest extends BaseTestCase
         }
     }
 
-    public function test_no_phpunit_file()
+    public function test_no_phpunit_file(): void
     {
         $code = $this->artisan('module:update-phpunit-coverage');
 
         $this->assertSame(100, $code);
     }
 
-    public function test_no_modules_statuses_file()
+    public function test_no_modules_statuses_file(): void
     {
         $this->makePhpunit();
 
@@ -50,7 +50,7 @@ class UpdatePhpunitCoverageTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_keeps_user_entries_and_only_manages_module_entries()
+    public function test_it_keeps_user_entries_and_only_manages_module_entries(): void
     {
         $this->makeModuleAppFolders('Blog', 'Shop', 'Old');
         $this->MakeModulesStatuses(json_encode(['Blog' => true, 'Shop' => false]));
@@ -80,7 +80,7 @@ XML);
         $this->assertStringContainsString('<directory>./app/Legacy</directory>', file_get_contents(base_path('phpunit.xml')));
     }
 
-    public function test_it_keeps_an_existing_entry_of_an_enabled_module_and_runs_idempotently()
+    public function test_it_keeps_an_existing_entry_of_an_enabled_module_and_runs_idempotently(): void
     {
         $this->makeModuleAppFolders('Blog', 'Shop');
         $this->MakeModulesStatuses(json_encode(['Blog' => true, 'Shop' => true]));
@@ -105,7 +105,7 @@ XML);
         ], $this->includedDirectories());
     }
 
-    public function test_it_creates_the_source_element_when_it_is_missing()
+    public function test_it_creates_the_source_element_when_it_is_missing(): void
     {
         $this->makeModuleAppFolders('Blog');
         $this->MakeModulesStatuses(json_encode(['Blog' => true]));
@@ -119,7 +119,7 @@ XML);
         ], $this->includedDirectories());
     }
 
-    public function test_it_creates_the_include_element_when_source_has_none()
+    public function test_it_creates_the_include_element_when_source_has_none(): void
     {
         $this->makeModuleAppFolders('Blog');
         $this->MakeModulesStatuses(json_encode(['Blog' => true]));
@@ -140,7 +140,7 @@ XML);
         $this->assertStringContainsString('<directory>./app/Legacy</directory>', file_get_contents(base_path('phpunit.xml')));
     }
 
-    public function test_it_only_changes_the_added_and_removed_lines()
+    public function test_it_only_changes_the_added_and_removed_lines(): void
     {
         $this->makeModuleAppFolders('Blog', 'Shop');
         $this->MakeModulesStatuses(json_encode(['Blog' => true, 'Shop' => false]));
@@ -177,7 +177,7 @@ XML));
 XML), file_get_contents(base_path('phpunit.xml')));
     }
 
-    public function test_a_created_source_element_follows_the_file_indentation()
+    public function test_a_created_source_element_follows_the_file_indentation(): void
     {
         $this->makeModuleAppFolders('Blog');
         $this->MakeModulesStatuses(json_encode(['Blog' => true]));
@@ -196,7 +196,7 @@ XML), file_get_contents(base_path('phpunit.xml')));
 XML), file_get_contents(base_path('phpunit.xml')));
     }
 
-    public function test_a_created_include_element_follows_the_file_indentation()
+    public function test_a_created_include_element_follows_the_file_indentation(): void
     {
         $this->makeModuleAppFolders('Blog');
         $this->MakeModulesStatuses(json_encode(['Blog' => true]));
@@ -250,7 +250,7 @@ XML), file_get_contents(base_path('phpunit.xml')));
 XML;
     }
 
-    public function test_it_warns_about_a_module_entry_it_cannot_remove()
+    public function test_it_warns_about_a_module_entry_it_cannot_remove(): void
     {
         $this->makeModuleAppFolders('Shop');
         $this->MakeModulesStatuses(json_encode(['Shop' => false]));
@@ -286,7 +286,7 @@ XML);
     }
 
     #[DataProvider('emptySourceElements')]
-    public function test_it_expands_an_empty_source_element(string $source)
+    public function test_it_expands_an_empty_source_element(string $source): void
     {
         $this->makeModuleAppFolders('Blog');
         $this->MakeModulesStatuses(json_encode(['Blog' => true]));
@@ -318,7 +318,7 @@ XML), file_get_contents(base_path('phpunit.xml')));
     }
 
     #[DataProvider('emptySourceElementsWithAttributes')]
-    public function test_it_keeps_the_attributes_of_an_empty_source_element(string $source)
+    public function test_it_keeps_the_attributes_of_an_empty_source_element(string $source): void
     {
         $this->makeModuleAppFolders('Blog');
         $this->MakeModulesStatuses(json_encode(['Blog' => true]));
@@ -337,7 +337,7 @@ XML), file_get_contents(base_path('phpunit.xml')));
 XML), file_get_contents(base_path('phpunit.xml')));
     }
 
-    public function test_it_keeps_the_windows_line_endings_when_it_expands_an_empty_source_element()
+    public function test_it_keeps_the_windows_line_endings_when_it_expands_an_empty_source_element(): void
     {
         $this->makeModuleAppFolders('Blog');
         $this->MakeModulesStatuses(json_encode(['Blog' => true]));
@@ -368,7 +368,7 @@ XML)), file_get_contents(base_path('phpunit.xml')));
     }
 
     #[DataProvider('emptyIncludeElements')]
-    public function test_it_expands_an_empty_include_element(string $include)
+    public function test_it_expands_an_empty_include_element(string $include): void
     {
         $this->makeModuleAppFolders('Blog');
         $this->MakeModulesStatuses(json_encode(['Blog' => true]));
@@ -398,7 +398,7 @@ XML)));
 XML)), file_get_contents(base_path('phpunit.xml')));
     }
 
-    public function test_it_splits_a_source_element_written_on_one_line()
+    public function test_it_splits_a_source_element_written_on_one_line(): void
     {
         $this->makeModuleAppFolders('Blog');
         $this->MakeModulesStatuses(json_encode(['Blog' => true]));
@@ -421,7 +421,7 @@ XML));
 XML), file_get_contents(base_path('phpunit.xml')));
     }
 
-    public function test_it_adds_the_include_element_after_a_source_tag_followed_by_content()
+    public function test_it_adds_the_include_element_after_a_source_tag_followed_by_content(): void
     {
         $this->makeModuleAppFolders('Blog');
         $this->MakeModulesStatuses(json_encode(['Blog' => true]));
@@ -449,7 +449,7 @@ XML));
 XML), file_get_contents(base_path('phpunit.xml')));
     }
 
-    public function test_it_adds_entries_to_an_include_tag_on_the_source_line()
+    public function test_it_adds_entries_to_an_include_tag_on_the_source_line(): void
     {
         $this->makeModuleAppFolders('Blog');
         $this->MakeModulesStatuses(json_encode(['Blog' => true]));
@@ -486,7 +486,7 @@ XML), file_get_contents(base_path('phpunit.xml')));
     }
 
     #[DataProvider('layoutsItCannotEdit')]
-    public function test_it_warns_without_reporting_success_when_it_cannot_add_the_entries(string $source)
+    public function test_it_warns_without_reporting_success_when_it_cannot_add_the_entries(string $source): void
     {
         $this->makeModuleAppFolders('Blog');
         $this->MakeModulesStatuses(json_encode(['Blog' => true]));
@@ -501,7 +501,7 @@ XML), file_get_contents(base_path('phpunit.xml')));
         $this->assertSame($xml, file_get_contents(base_path('phpunit.xml')));
     }
 
-    public function test_invalid_statuses_json_fails_with_a_clear_message()
+    public function test_invalid_statuses_json_fails_with_a_clear_message(): void
     {
         // With the file activator, artisan stops at boot on such a file; another activator lets the command run.
         $this->makePhpunit();
@@ -511,7 +511,7 @@ XML), file_get_contents(base_path('phpunit.xml')));
         $this->assertStringContainsString('Error decoding JSON from', Artisan::output());
     }
 
-    public function test_invalid_phpunit_xml_fails_with_a_clear_message()
+    public function test_invalid_phpunit_xml_fails_with_a_clear_message(): void
     {
         $this->MakeModulesStatuses(json_encode([]));
         file_put_contents(base_path('phpunit.xml'), '<phpunit><source>');

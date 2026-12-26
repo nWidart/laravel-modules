@@ -26,7 +26,7 @@ class ModuleManifestTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_a_boot_finds_and_reads_each_module_json_once()
+    public function test_a_boot_finds_and_reads_each_module_json_once(): void
     {
         $files = new class extends Filesystem
         {
@@ -74,7 +74,7 @@ class ModuleManifestTest extends BaseTestCase
         $this->assertSame(['Recipe'], $manifest->getModulesData()->pluck('name')->all());
     }
 
-    public function test_it_keeps_its_data_until_the_repository_scans_again()
+    public function test_it_keeps_its_data_until_the_repository_scans_again(): void
     {
         $location = $this->makeLocation(['Blog' => ['name' => 'Blog', 'providers' => ['BlogProvider']]]);
         $repository = $this->bindRepository($location);
@@ -92,7 +92,7 @@ class ModuleManifestTest extends BaseTestCase
         $this->assertSame(['NewBlogProvider'], $manifest->getModulesData()->pluck('providers')->flatten()->all());
     }
 
-    public function test_it_reads_its_own_paths_when_the_repository_scans_other_paths()
+    public function test_it_reads_its_own_paths_when_the_repository_scans_other_paths(): void
     {
         $repository = $this->bindRepository(__DIR__.'/stubs/valid');
         $location = $this->makeLocation([
@@ -113,7 +113,7 @@ class ModuleManifestTest extends BaseTestCase
         ], $manifest->getModulesData()->values()->all());
     }
 
-    public function test_it_boots_only_the_module_the_repository_exposes_when_two_share_a_name_in_another_case()
+    public function test_it_boots_only_the_module_the_repository_exposes_when_two_share_a_name_in_another_case(): void
     {
         $first = $this->makeLocation(['Blog' => ['name' => 'Blog', 'providers' => ['FirstBlogProvider'], 'files' => ['first.php']]]);
         $second = $this->makeLocation(['blog' => ['name' => 'blog', 'providers' => ['SecondBlogProvider'], 'files' => ['second.php']]]);

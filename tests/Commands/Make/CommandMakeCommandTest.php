@@ -37,7 +37,7 @@ class CommandMakeCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_generates_a_new_console_command_class()
+    public function test_it_generates_a_new_console_command_class(): void
     {
         $code = $this->artisan('module:make-command', ['name' => 'MyAwesomeCommand', 'module' => 'Blog']);
 
@@ -45,7 +45,7 @@ class CommandMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generated_correct_file_with_content()
+    public function test_it_generated_correct_file_with_content(): void
     {
         $code = $this->artisan('module:make-command', ['name' => 'MyAwesomeCommand', 'module' => 'Blog']);
 
@@ -55,7 +55,7 @@ class CommandMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_uses_set_command_name_in_class()
+    public function test_it_uses_set_command_name_in_class(): void
     {
         $code = $this->artisan(
             'module:make-command',
@@ -68,7 +68,7 @@ class CommandMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_can_change_the_default_namespace()
+    public function test_it_can_change_the_default_namespace(): void
     {
         $this->app['config']->set('modules.paths.generator.command.path', 'app/CustomCommands');
 
@@ -80,7 +80,7 @@ class CommandMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_can_change_the_default_namespace_specific()
+    public function test_it_can_change_the_default_namespace_specific(): void
     {
         $this->app['config']->set('modules.paths.generator.command.namespace', 'Commands');
 
@@ -92,7 +92,7 @@ class CommandMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_generated_command_reads_the_default_name_and_description_from_attributes()
+    public function test_generated_command_reads_the_default_name_and_description_from_attributes(): void
     {
         $this->assertSame(0, $this->artisan('module:make-command', ['name' => 'DefaultNameCommand', 'module' => 'Blog']));
 
@@ -103,7 +103,7 @@ class CommandMakeCommandTest extends BaseTestCase
         $this->assertSame([], $command->getDefinition()->getArguments());
     }
 
-    public function test_generated_command_registers_and_runs_with_the_given_signature()
+    public function test_generated_command_registers_and_runs_with_the_given_signature(): void
     {
         $this->assertSame(0, $this->artisan('module:make-command', [
             'name' => 'SyncBlogCommand',
@@ -123,7 +123,7 @@ class CommandMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $this->artisan('blog:sync', ['user' => '1', '--force' => true]));
     }
 
-    public function test_generated_command_escapes_quotes_and_backslashes_in_the_signature()
+    public function test_generated_command_escapes_quotes_and_backslashes_in_the_signature(): void
     {
         $this->assertSame(0, $this->artisan('module:make-command', [
             'name' => 'QuoteBlogCommand',

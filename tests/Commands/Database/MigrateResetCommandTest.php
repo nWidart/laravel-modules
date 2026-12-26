@@ -44,7 +44,7 @@ class MigrateResetCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_resets_the_module_migrations()
+    public function test_it_resets_the_module_migrations(): void
     {
         $this->mockConsoleOutput = true;
         $this->artisan('module:migrate-reset', ['module' => ['Blog']])
@@ -54,7 +54,7 @@ class MigrateResetCommandTest extends BaseTestCase
         $this->assertFalse($this->migrationIsLogged());
     }
 
-    public function test_it_only_shows_the_queries_when_pretending()
+    public function test_it_only_shows_the_queries_when_pretending(): void
     {
         $this->mockConsoleOutput = true;
         $this->artisan('module:migrate-reset', ['module' => ['Blog'], '--pretend' => true])
@@ -66,7 +66,7 @@ class MigrateResetCommandTest extends BaseTestCase
         $this->assertTrue($this->migrationIsLogged());
     }
 
-    public function test_it_resets_the_migrations_on_the_selected_database()
+    public function test_it_resets_the_migrations_on_the_selected_database(): void
     {
         $this->app[Kernel::class]->call('module:migrate', ['module' => ['Blog'], '--database' => 'tenant']);
         $this->assertTrue(Schema::connection('tenant')->hasTable('blog_posts'));
@@ -82,7 +82,7 @@ class MigrateResetCommandTest extends BaseTestCase
         $this->assertSame('sqlite', DB::getDefaultConnection());
     }
 
-    public function test_it_runs_nothing_on_any_connection_when_pretending_on_another_database()
+    public function test_it_runs_nothing_on_any_connection_when_pretending_on_another_database(): void
     {
         $this->app[Kernel::class]->call('module:migrate', ['module' => ['Blog'], '--database' => 'tenant']);
         $this->assertTrue(Schema::connection('tenant')->hasTable('blog_posts'));
@@ -99,7 +99,7 @@ class MigrateResetCommandTest extends BaseTestCase
         $this->assertSame('sqlite', DB::getDefaultConnection());
     }
 
-    public function test_it_resets_all_modules_in_descending_priority()
+    public function test_it_resets_all_modules_in_descending_priority(): void
     {
         $this->createModule('Shop');
         $this->writeMigration(base_path('modules/Shop/database/migrations'), 'shop_orders');
@@ -121,7 +121,7 @@ class MigrateResetCommandTest extends BaseTestCase
         );
     }
 
-    public function test_it_only_resets_the_migrations_of_the_given_subpath()
+    public function test_it_only_resets_the_migrations_of_the_given_subpath(): void
     {
         $this->writeMigration(base_path('modules/Blog/database/migrations/v2'), 'blog_tags');
         $this->app[Kernel::class]->call('module:migrate', ['module' => ['Blog'], '--subpath' => 'v2']);
@@ -135,7 +135,7 @@ class MigrateResetCommandTest extends BaseTestCase
         $this->assertTrue($this->migrationIsLogged());
     }
 
-    public function test_it_fails_when_the_subpath_does_not_exist()
+    public function test_it_fails_when_the_subpath_does_not_exist(): void
     {
         $code = $this->artisan('module:migrate-reset', ['module' => ['Blog'], '--subpath' => 'missing']);
 
@@ -147,7 +147,7 @@ class MigrateResetCommandTest extends BaseTestCase
         $this->assertTrue(Schema::hasTable('blog_posts'));
     }
 
-    public function test_it_resets_the_migrations_of_a_path_registered_inside_the_module()
+    public function test_it_resets_the_migrations_of_a_path_registered_inside_the_module(): void
     {
         $extra = base_path('modules/Blog/database/migrations/feature-flags');
         $this->writeMigration($extra, 'feature_flags');
@@ -163,7 +163,7 @@ class MigrateResetCommandTest extends BaseTestCase
         $this->assertFalse($this->migrationIsLogged());
     }
 
-    public function test_it_does_not_reset_registered_paths_outside_the_module()
+    public function test_it_does_not_reset_registered_paths_outside_the_module(): void
     {
         $extra = base_path('modules/Blog/database/migrations/feature-flags');
         $sibling = base_path('modules/BlogExtra/database/migrations');

@@ -26,7 +26,7 @@ class DisableCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_disables_a_module()
+    public function test_it_disables_a_module(): void
     {
         /** @var Module $blogModule */
         $blogModule = $this->repository->find('Blog');
@@ -38,7 +38,7 @@ class DisableCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_disables_array_of_modules()
+    public function test_it_disables_array_of_modules(): void
     {
         /** @var Module $blogModule */
         $blogModule = $this->repository->find('Blog');
@@ -54,7 +54,7 @@ class DisableCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_disables_all_modules()
+    public function test_it_disables_all_modules(): void
     {
         /** @var Module $blogModule */
         $blogModule = $this->repository->find('Blog');
@@ -70,7 +70,7 @@ class DisableCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_takes_the_same_arguments_and_options_as_module_enable()
+    public function test_it_takes_the_same_arguments_and_options_as_module_enable(): void
     {
         $disable = Artisan::all()['module:disable'];
         $enable = Artisan::all()['module:enable'];

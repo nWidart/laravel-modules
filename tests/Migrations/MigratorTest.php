@@ -34,7 +34,7 @@ class MigratorTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_up_runs_on_the_default_connection()
+    public function test_up_runs_on_the_default_connection(): void
     {
         $this->writeMigration();
 
@@ -43,7 +43,7 @@ class MigratorTest extends BaseTestCase
         $this->assertTrue(Schema::hasTable('blog_posts'));
     }
 
-    public function test_up_runs_on_the_selected_database()
+    public function test_up_runs_on_the_selected_database(): void
     {
         $this->writeMigration();
 
@@ -54,7 +54,7 @@ class MigratorTest extends BaseTestCase
         $this->assertSame('sqlite', DB::getDefaultConnection());
     }
 
-    public function test_up_runs_inside_a_transaction_when_the_grammar_supports_it()
+    public function test_up_runs_inside_a_transaction_when_the_grammar_supports_it(): void
     {
         $this->supportSchemaTransactions();
         $this->writeMigration(fail: true, withinTransaction: true);
@@ -70,7 +70,7 @@ class MigratorTest extends BaseTestCase
         $this->assertSame('sqlite', DB::getDefaultConnection());
     }
 
-    public function test_up_does_not_use_a_transaction_when_the_migration_opts_out()
+    public function test_up_does_not_use_a_transaction_when_the_migration_opts_out(): void
     {
         $this->supportSchemaTransactions();
         $this->writeMigration(fail: true, withinTransaction: false);
@@ -85,7 +85,7 @@ class MigratorTest extends BaseTestCase
         $this->assertTrue(Schema::hasTable('blog_posts'));
     }
 
-    public function test_up_does_not_use_a_transaction_when_the_grammar_does_not_support_it()
+    public function test_up_does_not_use_a_transaction_when_the_grammar_does_not_support_it(): void
     {
         $this->writeMigration(fail: true, withinTransaction: true);
 
@@ -105,7 +105,7 @@ class MigratorTest extends BaseTestCase
         $connection->setSchemaGrammar(new TransactionalSQLiteGrammar($connection));
     }
 
-    public function test_find_returns_only_the_rows_of_the_given_migration()
+    public function test_find_returns_only_the_rows_of_the_given_migration(): void
     {
         $repository = $this->app['migration.repository'];
         if (! $repository->repositoryExists()) {
@@ -121,7 +121,7 @@ class MigratorTest extends BaseTestCase
         $this->assertSame(0, $migrator->find('2020_01_03_000000_unknown')->count());
     }
 
-    public function test_get_paths_returns_the_configured_path_and_the_registered_paths_inside_the_module()
+    public function test_get_paths_returns_the_configured_path_and_the_registered_paths_inside_the_module(): void
     {
         $configured = base_path('modules/Blog/database/migrations');
         $extra = $configured.'/feature-flags';

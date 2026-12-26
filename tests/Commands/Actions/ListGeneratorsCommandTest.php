@@ -18,7 +18,7 @@ class ListGeneratorsCommandTest extends BaseTestCase
 
     private const OPTION_KEYS = ['name', 'shortcut', 'accepts_value', 'value_required', 'array', 'negatable', 'default', 'description'];
 
-    public function test_json_lists_every_package_generator()
+    public function test_json_lists_every_package_generator(): void
     {
         $generators = $this->generators();
         $names = array_column($generators, 'name');
@@ -47,7 +47,7 @@ class ListGeneratorsCommandTest extends BaseTestCase
         }
     }
 
-    public function test_every_package_generator_has_a_group()
+    public function test_every_package_generator_has_a_group(): void
     {
         $names = ConsoleServiceProvider::defaultCommands()
             ->filter(fn (string $class): bool => is_subclass_of($class, GeneratorCommand::class) || $class === ModuleMakeCommand::class)
@@ -67,7 +67,7 @@ class ListGeneratorsCommandTest extends BaseTestCase
         $this->assertSame($names, $groups, 'ListGeneratorsCommand::GROUPS lists a command that is not a package generator.');
     }
 
-    public function test_json_describes_the_model_generator()
+    public function test_json_describes_the_model_generator(): void
     {
         $model = $this->generator('module:make-model');
 
@@ -97,7 +97,7 @@ class ListGeneratorsCommandTest extends BaseTestCase
         $this->assertSame(['force', 'dry-run', 'json'], array_slice(array_keys($options), -3));
     }
 
-    public function test_json_lists_the_force_shortcut_when_it_is_free()
+    public function test_json_lists_the_force_shortcut_when_it_is_free(): void
     {
         $options = array_column($this->generator('module:make-action')['options'], null, 'name');
 
@@ -105,7 +105,7 @@ class ListGeneratorsCommandTest extends BaseTestCase
         $this->assertFalse($options['force']['default']);
     }
 
-    public function test_json_leaves_out_application_wide_options()
+    public function test_json_leaves_out_application_wide_options(): void
     {
         $applicationOptions = array_keys(Artisan::all()['module:generators']->getApplication()->getDefinition()->getOptions());
 
@@ -120,7 +120,7 @@ class ListGeneratorsCommandTest extends BaseTestCase
         }
     }
 
-    public function test_json_output_is_only_one_line_of_json()
+    public function test_json_output_is_only_one_line_of_json(): void
     {
         $code = Artisan::call('module:generators', ['--json' => true]);
         $output = Artisan::output();
@@ -131,7 +131,7 @@ class ListGeneratorsCommandTest extends BaseTestCase
         $this->assertIsArray(json_decode($output, true, flags: JSON_THROW_ON_ERROR));
     }
 
-    public function test_json_is_printed_on_each_call_in_one_process()
+    public function test_json_is_printed_on_each_call_in_one_process(): void
     {
         foreach ([1, 2] as $call) {
             $code = Artisan::call('module:generators', ['--json' => true]);
@@ -143,7 +143,7 @@ class ListGeneratorsCommandTest extends BaseTestCase
         }
     }
 
-    public function test_json_output_has_no_ansi_codes_with_ansi()
+    public function test_json_output_has_no_ansi_codes_with_ansi(): void
     {
         Artisan::call('module:generators', ['--json' => true, '--ansi' => true]);
         $output = Artisan::output();
@@ -152,7 +152,7 @@ class ListGeneratorsCommandTest extends BaseTestCase
         $this->assertCount(43, json_decode($output, true, flags: JSON_THROW_ON_ERROR)['generators']);
     }
 
-    public function test_an_app_generator_is_listed_in_the_other_group()
+    public function test_an_app_generator_is_listed_in_the_other_group(): void
     {
         $this->app[Kernel::class]->registerCommand(new AppWidgetMakeCommand);
 
@@ -169,7 +169,7 @@ class ListGeneratorsCommandTest extends BaseTestCase
         $this->assertStringNotContainsString("\e[", $output);
     }
 
-    public function test_text_output_is_a_table()
+    public function test_text_output_is_a_table(): void
     {
         $code = Artisan::call('module:generators');
         $output = Artisan::output();

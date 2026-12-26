@@ -68,7 +68,7 @@ class InstallCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_installs_a_module_and_updates_it()
+    public function test_it_installs_a_module_and_updates_it(): void
     {
         $code = $this->artisan('module:install', [
             'name' => 'acme/blog',
@@ -82,7 +82,7 @@ class InstallCommandTest extends BaseTestCase
         $this->assertSame(['Blog'], $this->updateCommand->updated);
     }
 
-    public function test_a_failed_install_exits_with_failure_and_skips_the_update()
+    public function test_a_failed_install_exits_with_failure_and_skips_the_update(): void
     {
         $code = $this->artisan('module:install', [
             'name' => 'acme/blog',
@@ -96,7 +96,7 @@ class InstallCommandTest extends BaseTestCase
         $this->assertSame([], $this->updateCommand->updated);
     }
 
-    public function test_an_injected_version_fails_without_running_the_command()
+    public function test_an_injected_version_fails_without_running_the_command(): void
     {
         $marker = $this->tmpDir.DIRECTORY_SEPARATOR.'pwned';
 
@@ -112,7 +112,7 @@ class InstallCommandTest extends BaseTestCase
         $this->assertSame([], $this->updateCommand->updated);
     }
 
-    public function test_an_invalid_repo_type_exits_with_failure()
+    public function test_an_invalid_repo_type_exits_with_failure(): void
     {
         $code = $this->artisan('module:install', [
             'name' => 'acme/blog',
@@ -126,7 +126,7 @@ class InstallCommandTest extends BaseTestCase
         $this->assertSame([], $this->updateCommand->updated);
     }
 
-    public function test_modules_json_installs_the_remaining_modules_and_reports_failure()
+    public function test_modules_json_installs_the_remaining_modules_and_reports_failure(): void
     {
         file_put_contents(base_path('modules.json'), json_encode([
             'require' => [
@@ -143,7 +143,7 @@ class InstallCommandTest extends BaseTestCase
         $this->assertSame(['Blog'], $this->updateCommand->updated);
     }
 
-    public function test_modules_json_succeeds_when_every_module_installs()
+    public function test_modules_json_succeeds_when_every_module_installs(): void
     {
         file_put_contents(base_path('modules.json'), json_encode([
             'require' => [
@@ -158,7 +158,7 @@ class InstallCommandTest extends BaseTestCase
         $this->assertSame(['Blog'], $this->updateCommand->updated);
     }
 
-    public function test_modules_json_installs_each_module_into_its_own_path()
+    public function test_modules_json_installs_each_module_into_its_own_path(): void
     {
         $shopDestination = dirname($this->destination).DIRECTORY_SEPARATOR.'Shop';
         file_put_contents(base_path('modules.json'), json_encode([
@@ -176,7 +176,7 @@ class InstallCommandTest extends BaseTestCase
         $this->assertSame(['Blog', 'Shop'], $this->updateCommand->updated);
     }
 
-    public function test_modules_json_installs_an_entry_without_path_into_the_modules_path()
+    public function test_modules_json_installs_an_entry_without_path_into_the_modules_path(): void
     {
         $shopDestination = $this->app[RepositoryInterface::class]->getModulePath('Shop');
         file_put_contents(base_path('modules.json'), json_encode([
@@ -195,7 +195,7 @@ class InstallCommandTest extends BaseTestCase
         $this->assertSame(['Blog', 'Shop'], $this->updateCommand->updated);
     }
 
-    public function test_path_option_with_several_modules_json_entries_fails_without_installing()
+    public function test_path_option_with_several_modules_json_entries_fails_without_installing(): void
     {
         file_put_contents(base_path('modules.json'), json_encode([
             'require' => [
@@ -217,7 +217,7 @@ class InstallCommandTest extends BaseTestCase
         $this->assertSame([], $this->updateCommand->updated);
     }
 
-    public function test_the_entry_path_wins_over_the_path_option_for_a_single_modules_json_entry()
+    public function test_the_entry_path_wins_over_the_path_option_for_a_single_modules_json_entry(): void
     {
         $optionDestination = $this->tmpDir.DIRECTORY_SEPARATOR.'option dir'.DIRECTORY_SEPARATOR.'Blog';
         file_put_contents(base_path('modules.json'), json_encode([
@@ -234,7 +234,7 @@ class InstallCommandTest extends BaseTestCase
         $this->assertSame(['Blog'], $this->updateCommand->updated);
     }
 
-    public function test_it_installs_the_master_branch_when_no_version_is_given()
+    public function test_it_installs_the_master_branch_when_no_version_is_given(): void
     {
         $this->addBranchToBareRepository('master');
 
@@ -249,7 +249,7 @@ class InstallCommandTest extends BaseTestCase
         $this->assertSame(['Blog'], $this->updateCommand->updated);
     }
 
-    public function test_it_installs_into_the_modules_path_when_no_path_is_given()
+    public function test_it_installs_into_the_modules_path_when_no_path_is_given(): void
     {
         $destination = $this->app[RepositoryInterface::class]->getModulePath('Blog');
         $this->assertDirectoryDoesNotExist($destination);
@@ -266,7 +266,7 @@ class InstallCommandTest extends BaseTestCase
         $this->assertSame(['Blog'], $this->updateCommand->updated);
     }
 
-    public function test_repository_install_runs_and_installs_into_the_modules_path()
+    public function test_repository_install_runs_and_installs_into_the_modules_path(): void
     {
         $this->addBranchToBareRepository('master');
         $repository = $this->app[RepositoryInterface::class];
@@ -279,7 +279,7 @@ class InstallCommandTest extends BaseTestCase
         $this->assertSame('master', $this->currentBranch($destination));
     }
 
-    public function test_repository_install_without_a_version_checks_out_master_via_git()
+    public function test_repository_install_without_a_version_checks_out_master_via_git(): void
     {
         $this->addBranchToBareRepository('master');
         $repository = $this->app[RepositoryInterface::class];
@@ -292,7 +292,7 @@ class InstallCommandTest extends BaseTestCase
         $this->assertSame('master', $this->currentBranch($destination));
     }
 
-    public function test_repository_install_keeps_an_explicit_version()
+    public function test_repository_install_keeps_an_explicit_version(): void
     {
         $repository = $this->app[RepositoryInterface::class];
 
@@ -302,7 +302,7 @@ class InstallCommandTest extends BaseTestCase
         $this->assertSame('develop', $this->currentBranch($repository->getModulePath('Blog')));
     }
 
-    public function test_repository_install_subclasses_with_the_previous_signature_stay_compatible()
+    public function test_repository_install_subclasses_with_the_previous_signature_stay_compatible(): void
     {
         $repository = new class($this->app) extends LaravelFileRepository
         {
@@ -315,7 +315,7 @@ class InstallCommandTest extends BaseTestCase
         $this->assertInstanceOf(LaravelFileRepository::class, $repository);
     }
 
-    public function test_it_updates_the_module_named_in_module_json_when_the_folder_name_differs()
+    public function test_it_updates_the_module_named_in_module_json_when_the_folder_name_differs(): void
     {
         $code = $this->artisan('module:install', [
             'name' => 'acme/blog-module',
@@ -328,7 +328,7 @@ class InstallCommandTest extends BaseTestCase
         $this->assertSame(['Blog'], $this->updateCommand->updated);
     }
 
-    public function test_a_module_installed_outside_the_scanned_paths_fails_with_a_clear_message()
+    public function test_a_module_installed_outside_the_scanned_paths_fails_with_a_clear_message(): void
     {
         $destination = $this->tmpDir.DIRECTORY_SEPARATOR.'elsewhere'.DIRECTORY_SEPARATOR.'Blog';
 
@@ -348,7 +348,7 @@ class InstallCommandTest extends BaseTestCase
         $this->assertSame([], $this->updateCommand->updated);
     }
 
-    public function test_no_update_skips_the_module_lookup()
+    public function test_no_update_skips_the_module_lookup(): void
     {
         $cache = $this->tmpDir.'/metadata.cache';
         $this->app->instance(ModuleMetadataCache::class, new ModuleMetadataCache($cache, false));
@@ -369,7 +369,7 @@ class InstallCommandTest extends BaseTestCase
         $this->assertSame([], $this->updateCommand->updated);
     }
 
-    public function test_a_failed_update_exits_with_failure()
+    public function test_a_failed_update_exits_with_failure(): void
     {
         $this->updateCommand->exitCode = Command::FAILURE;
 
@@ -385,7 +385,7 @@ class InstallCommandTest extends BaseTestCase
         $this->assertStringContainsString('Module [Blog] was installed, but module:update failed (exit code 1).', Artisan::output());
     }
 
-    public function test_modules_json_reports_a_failed_update()
+    public function test_modules_json_reports_a_failed_update(): void
     {
         $this->updateCommand->exitCode = Command::FAILURE;
         file_put_contents(base_path('modules.json'), json_encode([
@@ -400,7 +400,7 @@ class InstallCommandTest extends BaseTestCase
         $this->assertSame(['Blog'], $this->updateCommand->updated);
     }
 
-    public function test_modules_json_skips_an_entry_without_a_valid_name_and_installs_the_rest()
+    public function test_modules_json_skips_an_entry_without_a_valid_name_and_installs_the_rest(): void
     {
         file_put_contents(base_path('modules.json'), json_encode([
             'require' => [
@@ -420,7 +420,7 @@ class InstallCommandTest extends BaseTestCase
         $this->assertSame(['Blog'], $this->updateCommand->updated);
     }
 
-    public function test_modules_json_reports_a_require_keyed_by_package_name()
+    public function test_modules_json_reports_a_require_keyed_by_package_name(): void
     {
         file_put_contents(base_path('modules.json'), json_encode([
             'require' => ['acme/blog' => 'dev-master', 'acme/shop' => 'dev-master'],
@@ -435,7 +435,7 @@ class InstallCommandTest extends BaseTestCase
         $this->assertSame([], $this->updateCommand->updated);
     }
 
-    public function test_modules_json_reports_a_require_that_is_not_a_list()
+    public function test_modules_json_reports_a_require_that_is_not_a_list(): void
     {
         file_put_contents(base_path('modules.json'), json_encode(['require' => 'acme/blog']));
 
@@ -446,7 +446,7 @@ class InstallCommandTest extends BaseTestCase
         $this->assertSame([], $this->updateCommand->updated);
     }
 
-    public function test_tree_install_with_uncommitted_changes_fails_with_a_clear_message()
+    public function test_tree_install_with_uncommitted_changes_fails_with_a_clear_message(): void
     {
         $project = $this->useGitProjectAsBasePath();
         file_put_contents($project.DIRECTORY_SEPARATOR.'composer.json', '{"name": "changed"}');

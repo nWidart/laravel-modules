@@ -31,7 +31,7 @@ class StubTest extends BaseTestCase
         ]);
     }
 
-    public function test_it_initialises_a_stub_instance()
+    public function test_it_initialises_a_stub_instance(): void
     {
         $stub = new Stub('/model.stub', [
             'NAME' => 'Name',
@@ -41,7 +41,7 @@ class StubTest extends BaseTestCase
         $this->assertEquals(['NAME' => 'Name'], $stub->getReplaces());
     }
 
-    public function test_it_sets_new_replaces_array()
+    public function test_it_sets_new_replaces_array(): void
     {
         $stub = new Stub('/model.stub', [
             'NAME' => 'Name',
@@ -51,7 +51,7 @@ class StubTest extends BaseTestCase
         $this->assertEquals(['VENDOR' => 'MyVendor'], $stub->getReplaces());
     }
 
-    public function test_it_stores_stub_to_specific_path()
+    public function test_it_stores_stub_to_specific_path(): void
     {
         $stub = new Stub('/command.stub', [
             'COMMAND_NAME' => 'my:command',
@@ -64,7 +64,7 @@ class StubTest extends BaseTestCase
         $this->assertTrue($this->finder->exists(base_path('my-command.php')));
     }
 
-    public function test_it_sets_new_path()
+    public function test_it_sets_new_path(): void
     {
         $stub = new Stub('/model.stub', [
             'NAME' => 'Name',
@@ -75,7 +75,7 @@ class StubTest extends BaseTestCase
         $this->assertTrue(Str::contains($stub->getPath(), 'Commands/stubs/new-path/'));
     }
 
-    public function test_use_default_stub_if_override_not_exists()
+    public function test_use_default_stub_if_override_not_exists(): void
     {
         $stub = new Stub('/command.stub', [
             'COMMAND_NAME' => 'my:command',
@@ -90,7 +90,7 @@ class StubTest extends BaseTestCase
         $this->assertTrue($this->finder->exists(base_path('stub-override-not-exists.php')));
     }
 
-    public function test_use_override_stub_if_exists()
+    public function test_use_override_stub_if_exists(): void
     {
         $stub = new Stub('/model.stub', [
             'NAME' => 'Name',
@@ -104,7 +104,7 @@ class StubTest extends BaseTestCase
         $this->assertEquals('stub-override', $this->finder->get(base_path('stub-override-exists.php')));
     }
 
-    public function test_it_does_not_replace_tokens_inside_replacement_values()
+    public function test_it_does_not_replace_tokens_inside_replacement_values(): void
     {
         $this->finder->put(base_path('stub-single-pass.stub'), '$FIRST$ $SECOND$');
         Stub::setBasePath(base_path());
@@ -124,21 +124,21 @@ class StubTest extends BaseTestCase
         $this->assertSame('literal $SECOND$ second', $stub->render());
     }
 
-    public function test_it_keeps_an_enabled_section_and_drops_only_its_marker_lines()
+    public function test_it_keeps_an_enabled_section_and_drops_only_its_marker_lines(): void
     {
         $stub = $this->sectionsStub("a\n    %%START_FOO%%\n    \$NAME$\n    %%END_FOO%%\nb\n");
 
         $this->assertSame("a\n    Blog\nb\n", $stub->sections(['FOO' => true])->render());
     }
 
-    public function test_it_drops_a_disabled_section_with_its_marker_lines()
+    public function test_it_drops_a_disabled_section_with_its_marker_lines(): void
     {
         $stub = $this->sectionsStub("a\n    %%START_FOO%%\n    \$NAME$\n\n    %%END_FOO%%\nb\n");
 
         $this->assertSame("a\nb\n", $stub->sections(['FOO' => false])->render());
     }
 
-    public function test_it_casts_non_boolean_section_values()
+    public function test_it_casts_non_boolean_section_values(): void
     {
         $stub = $this->sectionsStub("a\n%%START_FOO%%\nfoo\n%%END_FOO%%\nb\n");
 
@@ -146,7 +146,7 @@ class StubTest extends BaseTestCase
         $this->assertSame("a\nb\n", $stub->render());
     }
 
-    public function test_it_handles_every_occurrence_of_a_section_and_markers_at_the_end_of_the_file()
+    public function test_it_handles_every_occurrence_of_a_section_and_markers_at_the_end_of_the_file(): void
     {
         $stub = $this->sectionsStub("%%START_FOO%%\none\n%%END_FOO%%\nkeep\n%%START_FOO%%\ntwo\n%%END_FOO%%");
 
@@ -154,7 +154,7 @@ class StubTest extends BaseTestCase
         $this->assertSame("one\nkeep\ntwo\n", $stub->sections(['FOO' => true])->render());
     }
 
-    public function test_it_handles_windows_line_endings_in_sections()
+    public function test_it_handles_windows_line_endings_in_sections(): void
     {
         $stub = $this->sectionsStub("a\r\n%%START_FOO%%\r\nfoo\r\n%%END_FOO%%\r\nb\r\n");
 
@@ -162,7 +162,7 @@ class StubTest extends BaseTestCase
         $this->assertSame("a\r\nfoo\r\nb\r\n", $stub->sections(['FOO' => true])->render());
     }
 
-    public function test_it_leaves_sections_that_are_not_set_and_other_percent_text_untouched()
+    public function test_it_leaves_sections_that_are_not_set_and_other_percent_text_untouched(): void
     {
         $contents = "%%START_BAR%%\nbar\n%%END_BAR%%\n%foo% sprintf('%d%%', 5) %%START_FOO%% inline\n%%START_FOO%%\nfoo\n%%END_FOO%%\n";
         $stub = $this->sectionsStub($contents);
@@ -174,7 +174,7 @@ class StubTest extends BaseTestCase
         );
     }
 
-    public function test_it_escapes_section_tags_and_ignores_markers_added_by_replacement_values()
+    public function test_it_escapes_section_tags_and_ignores_markers_added_by_replacement_values(): void
     {
         $stub = $this->sectionsStub("%%START_A.B%%\nkeep\n%%END_A.B%%\n%%START_AXB%%\nother\n%%END_AXB%%\n\$NAME$\n");
         $stub->replace(['NAME' => "%%START_A.B%%\nvalue\n%%END_A.B%%"]);
@@ -186,7 +186,7 @@ class StubTest extends BaseTestCase
         $this->assertSame(['A.B' => false], $stub->getSections());
     }
 
-    public function test_it_handles_a_section_nested_in_a_section_with_another_tag()
+    public function test_it_handles_a_section_nested_in_a_section_with_another_tag(): void
     {
         $stub = $this->sectionsStub("a\n%%START_FOO%%\nfoo\n%%START_BAR%%\nbar\n%%END_BAR%%\n%%END_FOO%%\nb\n");
 

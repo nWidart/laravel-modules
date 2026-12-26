@@ -35,7 +35,7 @@ class FactoryMakeCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_makes_factory()
+    public function test_it_makes_factory(): void
     {
         $code = $this->artisan('module:make-factory', ['name' => 'Post', 'module' => 'Blog']);
 
@@ -46,7 +46,7 @@ class FactoryMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_uses_the_correct_namespace_with_a_custom_app_folder()
+    public function test_it_uses_the_correct_namespace_with_a_custom_app_folder(): void
     {
         $this->app['config']->set('modules.paths.app_folder', 'domain/');
         $this->app['config']->set('modules.paths.generator.model.path', 'domain/Models');

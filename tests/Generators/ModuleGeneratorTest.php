@@ -8,7 +8,7 @@ use Nwidart\Modules\Tests\Support\Fixtures\StaticValueReplacement;
 
 class ModuleGeneratorTest extends BaseTestCase
 {
-    public function test_get_module_returns_the_repository_module_make_sets()
+    public function test_get_module_returns_the_repository_module_make_sets(): void
     {
         $repository = $this->app['modules'];
 
@@ -18,12 +18,12 @@ class ModuleGeneratorTest extends BaseTestCase
         $this->assertSame($repository, $generator->getModule());
     }
 
-    public function test_get_module_returns_null_without_a_repository()
+    public function test_get_module_returns_null_without_a_repository(): void
     {
         $this->assertNull((new ModuleGenerator('Blog'))->getModule());
     }
 
-    public function test_the_fallback_keys_are_replaced_once_when_the_config_lists_them()
+    public function test_the_fallback_keys_are_replaced_once_when_the_config_lists_them(): void
     {
         $generator = $this->countingGenerator();
 
@@ -34,7 +34,7 @@ class ModuleGeneratorTest extends BaseTestCase
         $this->assertSame(['APP_FOLDER_NAME' => 1, 'PLURAL_LOWER_NAME' => 2], $generator->calls);
     }
 
-    public function test_the_fallback_keys_are_added_when_an_old_config_lacks_them()
+    public function test_the_fallback_keys_are_added_when_an_old_config_lacks_them(): void
     {
         $this->app['config']->set('modules.stubs.replacements.composer', ['LOWER_NAME']);
         $this->app['config']->set('modules.stubs.replacements.routes/web', ['LOWER_NAME']);
@@ -47,7 +47,7 @@ class ModuleGeneratorTest extends BaseTestCase
         $this->assertSame(['APP_FOLDER_NAME' => 1, 'PLURAL_LOWER_NAME' => 2], $generator->calls);
     }
 
-    public function test_a_fallback_key_mapped_to_a_class_keeps_the_class_value()
+    public function test_a_fallback_key_mapped_to_a_class_keeps_the_class_value(): void
     {
         $this->app['config']->set('modules.stubs.replacements.composer', [
             'LOWER_NAME',

@@ -24,7 +24,7 @@ class SetupCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_creates_the_modules_and_assets_folders()
+    public function test_it_creates_the_modules_and_assets_folders(): void
     {
         $code = $this->artisan('module:setup');
         $output = $this->app[Kernel::class]->output();
@@ -36,7 +36,7 @@ class SetupCommandTest extends BaseTestCase
         $this->assertStringContainsString('Assets directory created successfully', $output);
     }
 
-    public function test_it_succeeds_when_the_folders_already_exist()
+    public function test_it_succeeds_when_the_folders_already_exist(): void
     {
         $this->app['files']->ensureDirectoryExists($this->root.'/Modules');
         $this->app['files']->ensureDirectoryExists($this->root.'/public/modules');

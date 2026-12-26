@@ -11,7 +11,7 @@ use RuntimeException;
 
 class PublisherTest extends BaseTestCase
 {
-    public function test_publish_without_a_console_fails_with_a_clear_message()
+    public function test_publish_without_a_console_fails_with_a_clear_message(): void
     {
         $module = new Module($this->app, 'Recipe', dirname(__DIR__).'/stubs/valid/Recipe');
 
@@ -26,7 +26,7 @@ class PublisherTest extends BaseTestCase
         $publisher->publish();
     }
 
-    public function test_a_publisher_without_a_repository_fails_with_a_clear_message()
+    public function test_a_publisher_without_a_repository_fails_with_a_clear_message(): void
     {
         $module = new Module($this->app, 'Recipe', dirname(__DIR__).'/stubs/valid/Recipe');
 
@@ -38,7 +38,7 @@ class PublisherTest extends BaseTestCase
         $publisher->publish();
     }
 
-    public function test_get_repository_without_a_repository_fails_with_a_clear_message()
+    public function test_get_repository_without_a_repository_fails_with_a_clear_message(): void
     {
         $module = new Module($this->app, 'Recipe', dirname(__DIR__).'/stubs/valid/Recipe');
 
@@ -48,7 +48,7 @@ class PublisherTest extends BaseTestCase
         (new AssetPublisher($module))->getRepository();
     }
 
-    public function test_the_success_message_defaults_to_an_empty_string()
+    public function test_the_success_message_defaults_to_an_empty_string(): void
     {
         $module = new Module($this->app, 'Recipe', dirname(__DIR__).'/stubs/valid/Recipe');
 

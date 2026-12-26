@@ -8,21 +8,21 @@ use PHPUnit\Framework\TestCase;
 
 class NameParserTest extends TestCase
 {
-    public function test_it_gets_the_original_name()
+    public function test_it_gets_the_original_name(): void
     {
         $parser = new NameParser('create_users_table');
 
         self::assertEquals('create_users_table', $parser->getOriginalName());
     }
 
-    public function test_it_gets_the_table_name()
+    public function test_it_gets_the_table_name(): void
     {
         $parser = new NameParser('create_users_table');
 
         self::assertEquals('users', $parser->getTableName());
     }
 
-    public function test_it_gets_the_action_name()
+    public function test_it_gets_the_action_name(): void
     {
         self::assertEquals('create', (new NameParser('create_users_table'))->getAction());
         self::assertEquals('update', (new NameParser('update_users_table'))->getAction());
@@ -30,12 +30,12 @@ class NameParserTest extends TestCase
         self::assertEquals('remove', (new NameParser('remove_users_table'))->getAction());
     }
 
-    public function test_it_gets_first_part_of_name_if_no_action_was_guessed()
+    public function test_it_gets_first_part_of_name_if_no_action_was_guessed(): void
     {
         self::assertEquals('something', (new NameParser('something_random'))->getAction());
     }
 
-    public function test_it_gets_the_correct_matched_results()
+    public function test_it_gets_the_correct_matched_results(): void
     {
         $matches = (new NameParser('create_users_table'))->getMatches();
 
@@ -47,7 +47,7 @@ class NameParserTest extends TestCase
         self::assertEquals($expected, $matches);
     }
 
-    public function test_it_gets_the_exploded_parts_of_migration_name()
+    public function test_it_gets_the_exploded_parts_of_migration_name(): void
     {
         $parser = new NameParser('create_users_table');
 
@@ -60,34 +60,34 @@ class NameParserTest extends TestCase
         self::assertEquals($expected, $parser->getData());
     }
 
-    public function test_it_can_check_if_current_migration_type_matches_given_type()
+    public function test_it_can_check_if_current_migration_type_matches_given_type(): void
     {
         $parser = new NameParser('create_users_table');
 
         self::assertTrue($parser->is('create'));
     }
 
-    public function test_it_can_check_if_current_migration_is_about_adding()
+    public function test_it_can_check_if_current_migration_is_about_adding(): void
     {
         self::assertTrue((new NameParser('add_users_table'))->isAdd());
     }
 
-    public function test_it_can_check_if_current_migration_is_about_deleting()
+    public function test_it_can_check_if_current_migration_is_about_deleting(): void
     {
         self::assertTrue((new NameParser('delete_users_table'))->isDelete());
     }
 
-    public function test_it_can_check_if_current_migration_is_about_creating()
+    public function test_it_can_check_if_current_migration_is_about_creating(): void
     {
         self::assertTrue((new NameParser('create_users_table'))->isCreate());
     }
 
-    public function test_it_can_check_if_current_migration_is_about_dropping()
+    public function test_it_can_check_if_current_migration_is_about_dropping(): void
     {
         self::assertTrue((new NameParser('drop_users_table'))->isDrop());
     }
 
-    public function test_it_makes_a_regex_pattern()
+    public function test_it_makes_a_regex_pattern(): void
     {
         self::assertEquals('/create_(.*)_table/', (new NameParser('create_users_table'))->getPattern());
         self::assertEquals('/add_(.*)_to_(.*)_table/', (new NameParser('add_column_to_users_table'))->getPattern());
@@ -95,7 +95,7 @@ class NameParserTest extends TestCase
     }
 
     #[DataProvider('tableNameProvider')]
-    public function test_it_gets_the_table_name_for_every_action(string $name, ?string $table)
+    public function test_it_gets_the_table_name_for_every_action(string $name, ?string $table): void
     {
         self::assertSame($table, (new NameParser($name))->getTableName());
     }

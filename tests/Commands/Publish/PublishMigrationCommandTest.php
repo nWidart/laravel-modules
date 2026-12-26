@@ -29,7 +29,7 @@ class PublishMigrationCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_publishes_module_migrations()
+    public function test_it_publishes_module_migrations(): void
     {
         $code = $this->artisan('module:publish-migration', ['module' => 'Blog']);
 
@@ -39,7 +39,7 @@ class PublishMigrationCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_keeps_edited_migrations_and_publishes_new_ones_when_published_again()
+    public function test_it_keeps_edited_migrations_and_publishes_new_ones_when_published_again(): void
     {
         $this->finder->put($this->getModuleBasePath().'/'.config('modules.paths.generator.migration.path').'/.gitkeep', '');
         $this->artisan('module:publish-migration', ['module' => 'Blog']);
@@ -60,7 +60,7 @@ class PublishMigrationCommandTest extends BaseTestCase
         $this->assertCount(2, $this->finder->allFiles(base_path('database/migrations')));
     }
 
-    public function test_it_overwrites_edited_migrations_with_force()
+    public function test_it_overwrites_edited_migrations_with_force(): void
     {
         $this->artisan('module:publish-migration', ['module' => 'Blog']);
 

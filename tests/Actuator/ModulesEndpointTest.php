@@ -34,7 +34,7 @@ class ModulesEndpointTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_the_endpoint_is_not_exposed_by_default()
+    public function test_the_endpoint_is_not_exposed_by_default(): void
     {
         $this->createModules();
 
@@ -49,7 +49,7 @@ class ModulesEndpointTest extends BaseTestCase
     }
 
     #[DefineEnvironment('exposeModules')]
-    public function test_it_lists_every_module_sorted_by_name()
+    public function test_it_lists_every_module_sorted_by_name(): void
     {
         $this->createModules();
 
@@ -89,7 +89,7 @@ class ModulesEndpointTest extends BaseTestCase
     }
 
     #[DefineEnvironment('exposeModules')]
-    public function test_each_module_has_only_the_allowed_fields()
+    public function test_each_module_has_only_the_allowed_fields(): void
     {
         $this->createModules();
 
@@ -106,7 +106,7 @@ class ModulesEndpointTest extends BaseTestCase
     }
 
     #[DefineEnvironment('exposeModules')]
-    public function test_it_shows_one_module_by_name()
+    public function test_it_shows_one_module_by_name(): void
     {
         $this->createModules();
 
@@ -126,7 +126,7 @@ class ModulesEndpointTest extends BaseTestCase
     }
 
     #[DefineEnvironment('exposeModules')]
-    public function test_an_unknown_module_is_not_found()
+    public function test_an_unknown_module_is_not_found(): void
     {
         $this->createModules();
 
@@ -134,7 +134,7 @@ class ModulesEndpointTest extends BaseTestCase
     }
 
     #[DefineEnvironment('exposeModules')]
-    public function test_discovery_links_the_endpoint_when_it_is_exposed()
+    public function test_discovery_links_the_endpoint_when_it_is_exposed(): void
     {
         $this->getJson('/actuator')
             ->assertOk()
@@ -148,7 +148,7 @@ class ModulesEndpointTest extends BaseTestCase
     }
 
     #[DefineEnvironment('excludeModules')]
-    public function test_an_excluded_endpoint_is_not_found()
+    public function test_an_excluded_endpoint_is_not_found(): void
     {
         $this->createModules();
 
@@ -159,7 +159,7 @@ class ModulesEndpointTest extends BaseTestCase
     }
 
     #[DefineEnvironment('exposeModules')]
-    public function test_registering_the_provider_again_does_not_register_the_endpoint_twice()
+    public function test_registering_the_provider_again_does_not_register_the_endpoint_twice(): void
     {
         $this->app->register(LaravelModulesServiceProvider::class, true);
 

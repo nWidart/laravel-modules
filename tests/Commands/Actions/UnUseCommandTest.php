@@ -29,7 +29,7 @@ class UnUseCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_forgets_the_used_module_without_a_module_name_or_a_prompt()
+    public function test_it_forgets_the_used_module_without_a_module_name_or_a_prompt(): void
     {
         $this->repository->setUsed('Blog');
         Event::fake();
@@ -42,7 +42,7 @@ class UnUseCommandTest extends BaseTestCase
         $this->assertUnusedFiredFor('Blog');
     }
 
-    public function test_it_still_accepts_a_module_name()
+    public function test_it_still_accepts_a_module_name(): void
     {
         $this->repository->setUsed('Blog');
         Event::fake();
@@ -54,7 +54,7 @@ class UnUseCommandTest extends BaseTestCase
         $this->assertUnusedFiredFor('Blog');
     }
 
-    public function test_it_ignores_an_unknown_module_name()
+    public function test_it_ignores_an_unknown_module_name(): void
     {
         $this->repository->setUsed('Blog');
 
@@ -64,7 +64,7 @@ class UnUseCommandTest extends BaseTestCase
         $this->assertFileDoesNotExist($this->usedFile());
     }
 
-    public function test_it_still_accepts_the_all_option_and_forgets_the_used_module_once()
+    public function test_it_still_accepts_the_all_option_and_forgets_the_used_module_once(): void
     {
         $this->repository->setUsed('Blog');
         Event::fake();
@@ -79,7 +79,7 @@ class UnUseCommandTest extends BaseTestCase
         $this->assertUnusedFiredFor('Blog');
     }
 
-    public function test_it_succeeds_without_an_event_when_no_module_is_used()
+    public function test_it_succeeds_without_an_event_when_no_module_is_used(): void
     {
         Event::fake();
 
@@ -91,7 +91,7 @@ class UnUseCommandTest extends BaseTestCase
         Event::assertNotDispatched('modules.shop.'.ModuleEvent::UNUSED);
     }
 
-    public function test_it_deletes_a_used_file_that_names_a_missing_module()
+    public function test_it_deletes_a_used_file_that_names_a_missing_module(): void
     {
         $this->app['files']->put($this->repository->getUsedStoragePath(), 'Ghost');
         Event::fake();

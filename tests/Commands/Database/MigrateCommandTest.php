@@ -32,7 +32,7 @@ class MigrateCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_only_runs_the_given_module_migrations()
+    public function test_it_only_runs_the_given_module_migrations(): void
     {
         $this->rebootMigrator();
 
@@ -44,7 +44,7 @@ class MigrateCommandTest extends BaseTestCase
         $this->assertFalse(Schema::hasTable('app_widgets'));
     }
 
-    public function test_it_does_not_run_app_migrations_for_a_disabled_module()
+    public function test_it_does_not_run_app_migrations_for_a_disabled_module(): void
     {
         $this->repository->find('Blog')->disable();
         $this->rebootMigrator();
@@ -57,7 +57,7 @@ class MigrateCommandTest extends BaseTestCase
         $this->assertFalse(Schema::hasTable('app_widgets'));
     }
 
-    public function test_it_migrates_every_module_with_all_without_interaction()
+    public function test_it_migrates_every_module_with_all_without_interaction(): void
     {
         $this->rebootMigrator();
 
@@ -69,7 +69,7 @@ class MigrateCommandTest extends BaseTestCase
         $this->assertFalse(Schema::hasTable('app_widgets'));
     }
 
-    public function test_it_fails_without_a_module_when_not_interactive()
+    public function test_it_fails_without_a_module_when_not_interactive(): void
     {
         $this->rebootMigrator();
 
@@ -81,7 +81,7 @@ class MigrateCommandTest extends BaseTestCase
         $this->assertFalse(Schema::hasTable('blog_post_comments'));
     }
 
-    public function test_it_only_runs_the_migrations_of_the_given_subdirectory()
+    public function test_it_only_runs_the_migrations_of_the_given_subdirectory(): void
     {
         $this->writeMigration(base_path('modules/Blog/database/migrations/v2'), 'blog_tags');
         $this->rebootMigrator();
@@ -94,7 +94,7 @@ class MigrateCommandTest extends BaseTestCase
         $this->assertFalse(Schema::hasTable('app_widgets'));
     }
 
-    public function test_it_only_runs_the_given_migration_file()
+    public function test_it_only_runs_the_given_migration_file(): void
     {
         $this->writeMigration(base_path('modules/Blog/database/migrations'), 'blog_tags', '2020_01_02_000000');
         $this->rebootMigrator();
@@ -109,7 +109,7 @@ class MigrateCommandTest extends BaseTestCase
         $this->assertFalse(Schema::hasTable('blog_posts'));
     }
 
-    public function test_it_runs_the_migrations_matching_a_glob_subpath()
+    public function test_it_runs_the_migrations_matching_a_glob_subpath(): void
     {
         $this->writeMigration(base_path('modules/Blog/database/migrations/v2'), 'blog_tags');
         $this->rebootMigrator();
@@ -121,7 +121,7 @@ class MigrateCommandTest extends BaseTestCase
         $this->assertFalse(Schema::hasTable('blog_posts'));
     }
 
-    public function test_it_fails_when_the_subpath_does_not_exist()
+    public function test_it_fails_when_the_subpath_does_not_exist(): void
     {
         $this->rebootMigrator();
 
@@ -136,7 +136,7 @@ class MigrateCommandTest extends BaseTestCase
         $this->assertFalse(Schema::hasTable('blog_post_comments'));
     }
 
-    public function test_it_seeds_the_selected_database()
+    public function test_it_seeds_the_selected_database(): void
     {
         $this->app['config']->set('database.connections.tenant', [
             'driver' => 'sqlite',

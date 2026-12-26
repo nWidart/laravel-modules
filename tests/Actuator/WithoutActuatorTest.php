@@ -12,12 +12,12 @@ class WithoutActuatorTest extends BaseTestCase
 {
     use RegistersModuleProviders;
 
-    public function test_it_registers_no_modules_indicator_without_the_actuator_provider()
+    public function test_it_registers_no_modules_indicator_without_the_actuator_provider(): void
     {
         $this->assertNull(config('actuator'));
     }
 
-    public function test_a_module_provider_registers_no_indicators_without_the_actuator_provider()
+    public function test_a_module_provider_registers_no_indicators_without_the_actuator_provider(): void
     {
         $this->registerModuleProvider();
 

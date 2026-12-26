@@ -36,7 +36,7 @@ class ClassMakeCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_generates_a_new_class()
+    public function test_it_generates_a_new_class(): void
     {
         $code = $this->artisan('module:make-class', ['name' => 'Demo', 'module' => 'Blog']);
 
@@ -44,7 +44,7 @@ class ClassMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_a_new_class_can_override_with_force_option()
+    public function test_it_generates_a_new_class_can_override_with_force_option(): void
     {
         $this->artisan('module:make-class', ['name' => 'Demo', 'module' => 'Blog']);
         $code = $this->artisan('module:make-class', ['name' => 'Demo', 'module' => 'Blog', '--force' => true]);
@@ -53,7 +53,7 @@ class ClassMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_a_new_class_can_use_invoke_option()
+    public function test_it_generates_a_new_class_can_use_invoke_option(): void
     {
         $code = $this->artisan('module:make-class', ['name' => 'Demo', 'module' => 'Blog', '--invokable' => true]);
 
@@ -61,7 +61,7 @@ class ClassMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_a_new_class_can_use_suffix_option()
+    public function test_it_generates_a_new_class_can_use_suffix_option(): void
     {
         $code = $this->artisan('module:make-class', ['name' => 'Demo', 'module' => 'Blog', '--suffix' => true]);
 
@@ -69,7 +69,7 @@ class ClassMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_a_new_class_use_type_option()
+    public function test_it_generates_a_new_class_use_type_option(): void
     {
         $code = $this->artisan('module:make-class', ['name' => 'Demo', 'module' => 'Blog', '--type' => 'contract']);
 
@@ -77,7 +77,7 @@ class ClassMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generated_correct_file_with_content()
+    public function test_it_generated_correct_file_with_content(): void
     {
         $code = $this->artisan('module:make-class', ['name' => 'Demo', 'module' => 'Blog']);
 
@@ -87,7 +87,7 @@ class ClassMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_can_generate_a_class_in_sub_namespace_in_correct_folder()
+    public function test_it_can_generate_a_class_in_sub_namespace_in_correct_folder(): void
     {
         $code = $this->artisan('module:make-class', ['name' => 'Api\\Demo', 'module' => 'Blog']);
 
@@ -95,7 +95,7 @@ class ClassMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_can_generate_a_class_in_sub_namespace_with_correct_generated_file()
+    public function test_it_can_generate_a_class_in_sub_namespace_with_correct_generated_file(): void
     {
         $code = $this->artisan('module:make-class', ['name' => 'Api\\Demo', 'module' => 'Blog']);
 
@@ -105,7 +105,7 @@ class ClassMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_uses_the_type_folder_as_namespace()
+    public function test_it_uses_the_type_folder_as_namespace(): void
     {
         $code = $this->artisan('module:make-class', ['name' => 'Demo', 'module' => 'Blog', '--type' => 'service']);
 
@@ -116,7 +116,7 @@ class ClassMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_uses_the_namespace_configured_under_the_plural_config_key()
+    public function test_it_uses_the_namespace_configured_under_the_plural_config_key(): void
     {
         // config/config.php names the key "services", not "service".
         $this->app['config']->set('modules.paths.generator.services.namespace', 'Support\\Services');
@@ -129,7 +129,7 @@ class ClassMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_uses_the_namespace_configured_under_a_singular_config_key()
+    public function test_it_uses_the_namespace_configured_under_a_singular_config_key(): void
     {
         // config/config.php names the key "repository", not "repositories".
         $this->app['config']->set('modules.paths.generator.repository.namespace', 'Data\\Repositories');
@@ -142,7 +142,7 @@ class ClassMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_uses_the_configured_type_namespace()
+    public function test_it_uses_the_configured_type_namespace(): void
     {
         // The singular key is still read when the plural one is not set.
         $this->app['config']->set('modules.paths.generator.service.namespace', 'Support\\Services');
@@ -155,7 +155,7 @@ class ClassMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_derives_the_type_namespace_from_a_custom_class_path()
+    public function test_it_derives_the_type_namespace_from_a_custom_class_path(): void
     {
         $this->app['config']->set('modules.paths.generator.class.path', 'app/Domain/Classes');
 
@@ -167,7 +167,7 @@ class ClassMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_keeps_the_class_name_when_it_contains_classes()
+    public function test_it_keeps_the_class_name_when_it_contains_classes(): void
     {
         $code = $this->artisan('module:make-class', ['name' => 'Classes', 'module' => 'Blog', '--type' => 'service']);
 

@@ -42,7 +42,7 @@ class ConfigMakeCommandTest extends BaseTestCase
         parent::tearDown();
     }
 
-    public function test_it_generates_the_config_file()
+    public function test_it_generates_the_config_file(): void
     {
         $code = $this->artisan('module:make-config', ['name' => 'stripe', 'module' => 'Blog']);
 
@@ -50,7 +50,7 @@ class ConfigMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generated_correct_file_with_content()
+    public function test_it_generated_correct_file_with_content(): void
     {
         $code = $this->artisan('module:make-config', ['name' => 'stripe', 'module' => 'Blog']);
 
@@ -60,7 +60,7 @@ class ConfigMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_keeps_the_name_as_given()
+    public function test_it_keeps_the_name_as_given(): void
     {
         $code = $this->artisan('module:make-config', ['name' => 'payment_gateways', 'module' => 'Blog']);
 
@@ -68,7 +68,7 @@ class ConfigMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_generates_a_nested_config_file()
+    public function test_it_generates_a_nested_config_file(): void
     {
         $code = $this->artisan('module:make-config', ['name' => 'services/stripe', 'module' => 'Blog']);
 
@@ -78,7 +78,7 @@ class ConfigMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_does_not_double_the_php_extension()
+    public function test_it_does_not_double_the_php_extension(): void
     {
         $code = $this->artisan('module:make-config', ['name' => 'stripe.php', 'module' => 'Blog']);
 
@@ -87,7 +87,7 @@ class ConfigMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_can_change_the_default_path()
+    public function test_it_can_change_the_default_path(): void
     {
         $this->app['config']->set('modules.paths.generator.config.path', 'settings');
 
@@ -99,7 +99,7 @@ class ConfigMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_it_keeps_an_existing_file_without_force()
+    public function test_it_keeps_an_existing_file_without_force(): void
     {
         $path = $this->modulePath.'/config/stripe.php';
 
@@ -112,7 +112,7 @@ class ConfigMakeCommandTest extends BaseTestCase
         $this->assertSame(E_ERROR, $code);
     }
 
-    public function test_it_overwrites_an_existing_file_with_force()
+    public function test_it_overwrites_an_existing_file_with_force(): void
     {
         $path = $this->modulePath.'/config/stripe.php';
 
@@ -125,7 +125,7 @@ class ConfigMakeCommandTest extends BaseTestCase
         $this->assertSame(0, $code);
     }
 
-    public function test_the_module_service_provider_loads_the_generated_config_file()
+    public function test_the_module_service_provider_loads_the_generated_config_file(): void
     {
         $this->artisan('module:make-config', ['name' => 'services/stripe', 'module' => 'Blog']);
 

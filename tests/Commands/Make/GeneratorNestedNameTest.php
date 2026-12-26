@@ -65,7 +65,7 @@ class GeneratorNestedNameTest extends BaseTestCase
     }
 
     #[DataProvider('nestedNames')]
-    public function test_every_class_generator_writes_the_class_where_psr4_autoloading_finds_it(string $name, string $folders)
+    public function test_every_class_generator_writes_the_class_where_psr4_autoloading_finds_it(string $name, string $folders): void
     {
         $psr4 = $this->psr4Map();
         $generated = 0;
@@ -94,7 +94,7 @@ class GeneratorNestedNameTest extends BaseTestCase
         $this->assertGreaterThanOrEqual(count($this->classGenerators()), $generated);
     }
 
-    public function test_a_nested_factory_and_observer_refer_to_the_model_in_its_folder()
+    public function test_a_nested_factory_and_observer_refer_to_the_model_in_its_folder(): void
     {
         $this->artisan('module:make-factory', ['name' => 'api/v2/Payment', 'module' => 'Blog']);
         $this->artisan('module:make-observer', ['name' => 'api/v2/Payment', 'module' => 'Blog']);
@@ -125,7 +125,7 @@ class GeneratorNestedNameTest extends BaseTestCase
      * @param  array<string, string>  $config
      */
     #[DataProvider('modelLayouts')]
-    public function test_a_factory_and_observer_refer_to_the_class_the_model_generator_declares(array $config)
+    public function test_a_factory_and_observer_refer_to_the_class_the_model_generator_declares(array $config): void
     {
         config($config);
 
@@ -141,7 +141,7 @@ class GeneratorNestedNameTest extends BaseTestCase
         $this->assertStringContainsString("use {$model};", $observer);
     }
 
-    public function test_a_factory_and_observer_refer_to_a_model_in_a_lower_case_folder_as_psr4_loads_it()
+    public function test_a_factory_and_observer_refer_to_a_model_in_a_lower_case_folder_as_psr4_loads_it(): void
     {
         config(['modules.paths.generator.model.path' => 'app/domain/Models']);
 
@@ -186,7 +186,7 @@ class GeneratorNestedNameTest extends BaseTestCase
      * @param  array<string, string|bool>  $arguments
      */
     #[DataProvider('suffixedNames')]
-    public function test_a_suffix_goes_on_the_class_name_and_the_folders_stay(string $command, array $arguments, string $file)
+    public function test_a_suffix_goes_on_the_class_name_and_the_folders_stay(string $command, array $arguments, string $file): void
     {
         $code = $this->artisan($command, $arguments + ['module' => 'Blog']);
 
@@ -201,7 +201,7 @@ class GeneratorNestedNameTest extends BaseTestCase
         $this->assertContains(basename($path), scandir(dirname($path)) ?: []);
     }
 
-    public function test_a_nested_model_creates_the_migration_for_its_table()
+    public function test_a_nested_model_creates_the_migration_for_its_table(): void
     {
         $this->artisan('module:make-model', ['model' => 'Admin/Post', 'module' => 'Blog', '--migration' => true]);
 
@@ -212,7 +212,7 @@ class GeneratorNestedNameTest extends BaseTestCase
         $this->assertStringContainsString("Schema::create('posts'", $this->finder->get($migrations[0]));
     }
 
-    public function test_an_observer_for_a_model_named_this_gets_a_valid_parameter()
+    public function test_an_observer_for_a_model_named_this_gets_a_valid_parameter(): void
     {
         $this->artisan('module:make-observer', ['name' => 't_his', 'module' => 'Blog']);
 
@@ -222,7 +222,7 @@ class GeneratorNestedNameTest extends BaseTestCase
         $this->assertStringContainsString('public function created(THis $model): void {}', $this->finder->get($file));
     }
 
-    public function test_a_component_named_with_backslashes_refers_to_the_view_it_generates()
+    public function test_a_component_named_with_backslashes_refers_to_the_view_it_generates(): void
     {
         $this->artisan('module:make-component', ['name' => 'api\\v2\\payments', 'module' => 'Blog']);
 
@@ -245,7 +245,7 @@ class GeneratorNestedNameTest extends BaseTestCase
     }
 
     #[DataProvider('componentNamesWithExtraSlashes')]
-    public function test_a_component_named_with_extra_slashes_refers_to_the_view_it_generates(string $name, string $class)
+    public function test_a_component_named_with_extra_slashes_refers_to_the_view_it_generates(string $name, string $class): void
     {
         $this->artisan('module:make-component', ['name' => $name, 'module' => 'Blog']);
 
@@ -270,7 +270,7 @@ class GeneratorNestedNameTest extends BaseTestCase
     }
 
     #[DataProvider('eventNames')]
-    public function test_a_listener_refers_to_the_event_module_make_event_declares(string $event)
+    public function test_a_listener_refers_to_the_event_module_make_event_declares(string $event): void
     {
         $this->artisan('module:make-event', ['name' => $event, 'module' => 'Blog']);
         $this->artisan('module:make-listener', ['name' => 'Admin/Notify', 'module' => 'Blog', '--event' => $event]);
@@ -283,7 +283,7 @@ class GeneratorNestedNameTest extends BaseTestCase
         $this->assertStringContainsString('public function handle(PostCreated $event): void {}', $listener);
     }
 
-    public function test_a_command_extending_the_health_indicator_generator_places_it_through_get_indicator_name()
+    public function test_a_command_extending_the_health_indicator_generator_places_it_through_get_indicator_name(): void
     {
         $this->app[Kernel::class]->registerCommand(new class extends HealthIndicatorMakeCommand
         {
@@ -305,7 +305,7 @@ class GeneratorNestedNameTest extends BaseTestCase
         $this->assertStringContainsString("'disk' => \\Modules\\Blog\\Health\\Database\\Disk::class,", Artisan::output());
     }
 
-    public function test_it_does_not_generate_a_class_next_to_a_file_whose_name_differs_only_in_case()
+    public function test_it_does_not_generate_a_class_next_to_a_file_whose_name_differs_only_in_case(): void
     {
         // As an older version wrote "api/payments": the folder StudlyCased, the file not.
         $legacy = $this->getModuleAppPath().'/Actions/Api/payments.php';
@@ -323,7 +323,7 @@ class GeneratorNestedNameTest extends BaseTestCase
         $this->assertSame("<?php\n", $this->finder->get($legacy));
     }
 
-    public function test_it_does_not_generate_into_a_folder_whose_name_differs_only_in_case()
+    public function test_it_does_not_generate_into_a_folder_whose_name_differs_only_in_case(): void
     {
         $this->finder->ensureDirectoryExists($this->getModuleAppPath().'/Actions/api');
 
@@ -334,7 +334,7 @@ class GeneratorNestedNameTest extends BaseTestCase
         $this->assertSame([], $this->finder->allFiles($this->getModuleAppPath().'/Actions'));
     }
 
-    public function test_a_config_file_is_not_held_up_by_a_folder_whose_name_differs_only_in_case()
+    public function test_a_config_file_is_not_held_up_by_a_folder_whose_name_differs_only_in_case(): void
     {
         // Config files keep the name as typed, so config/services and config/Services are distinct on Linux.
         $this->finder->ensureDirectoryExists($this->getModuleBasePath().'/config/Services');
