@@ -5,7 +5,7 @@ namespace Nwidart\Modules\Tests\Commands;
 use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\Tests\BaseTestCase;
 
-class ComposerUpdateCommandTest extends BaseTestCase
+final class ComposerUpdateCommandTest extends BaseTestCase
 {
     protected function setUp(): void
     {

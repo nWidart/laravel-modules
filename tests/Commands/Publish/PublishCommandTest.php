@@ -6,7 +6,7 @@ use Illuminate\Filesystem\Filesystem;
 use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\Tests\BaseTestCase;
 
-class PublishCommandTest extends BaseTestCase
+final class PublishCommandTest extends BaseTestCase
 {
     /**
      * @var Filesystem

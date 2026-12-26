@@ -10,7 +10,7 @@ use Nwidart\Modules\Tests\BaseTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Spatie\Snapshots\MatchesSnapshots;
 
-class FileActivatorTest extends BaseTestCase
+final class FileActivatorTest extends BaseTestCase
 {
     use MatchesSnapshots;
 

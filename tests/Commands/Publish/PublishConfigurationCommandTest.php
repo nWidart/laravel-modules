@@ -6,7 +6,7 @@ use Illuminate\Contracts\Console\Kernel;
 use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\Tests\BaseTestCase;
 
-class PublishConfigurationCommandTest extends BaseTestCase
+final class PublishConfigurationCommandTest extends BaseTestCase
 {
     protected function setUp(): void
     {

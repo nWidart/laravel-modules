@@ -18,7 +18,7 @@ use Symfony\Component\Finder\SplFileInfo;
  * Every generator that writes a class named by its argument must put it where the module's
  * PSR-4 autoloading looks for it, also for a name with folders.
  */
-class GeneratorNestedNameTest extends BaseTestCase
+final class GeneratorNestedNameTest extends BaseTestCase
 {
     /**
      * Generators whose argument does not name a class.

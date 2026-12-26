@@ -9,7 +9,7 @@ use Nwidart\Modules\Publishing\AssetPublisher;
 use Nwidart\Modules\Tests\BaseTestCase;
 use RuntimeException;
 
-class PublisherTest extends BaseTestCase
+final class PublisherTest extends BaseTestCase
 {
     public function test_publish_without_a_console_fails_with_a_clear_message()
     {

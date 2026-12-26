@@ -8,7 +8,7 @@ use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\Module;
 use Orchestra\Testbench\Attributes\DefineEnvironment;
 
-class ModuleHelperTest extends BaseTestCase
+final class ModuleHelperTest extends BaseTestCase
 {
     protected function setUp(): void
     {

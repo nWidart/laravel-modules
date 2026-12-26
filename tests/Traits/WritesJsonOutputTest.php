@@ -12,7 +12,7 @@ use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\BufferedOutput;
 use Symfony\Component\Console\Output\OutputInterface;
 
-class WritesJsonOutputTest extends BaseTestCase
+final class WritesJsonOutputTest extends BaseTestCase
 {
     private string $generatedFile;
 

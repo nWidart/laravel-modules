@@ -18,7 +18,7 @@ use Orchestra\Testbench\Attributes\DefineEnvironment;
  * Application::runningInConsole() reads APP_RUNNING_IN_CONSOLE once and keeps the result,
  * so the variable is set before the application is created.
  */
-class ModuleServiceProviderOutsideConsoleTest extends BaseTestCase
+final class ModuleServiceProviderOutsideConsoleTest extends BaseTestCase
 {
     /**
      * @var Filesystem

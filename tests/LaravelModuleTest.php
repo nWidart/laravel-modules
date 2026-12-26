@@ -10,7 +10,7 @@ use Nwidart\Modules\Contracts\ActivatorInterface;
 use Nwidart\Modules\Json;
 use Nwidart\Modules\Laravel\Module;
 
-class LaravelModuleTest extends BaseTestCase
+final class LaravelModuleTest extends BaseTestCase
 {
     /**
      * @var TestingModule

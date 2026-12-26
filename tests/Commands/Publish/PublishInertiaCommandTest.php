@@ -8,7 +8,7 @@ use Nwidart\Modules\Tests\BaseTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Spatie\Snapshots\MatchesSnapshots;
 
-class PublishInertiaCommandTest extends BaseTestCase
+final class PublishInertiaCommandTest extends BaseTestCase
 {
     use MatchesSnapshots;
 

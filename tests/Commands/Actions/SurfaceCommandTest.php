@@ -12,7 +12,7 @@ use Symfony\Component\Console\Input\ArgvInput;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\BufferedOutput;
 
-class SurfaceCommandTest extends BaseTestCase
+final class SurfaceCommandTest extends BaseTestCase
 {
     /**
      * A module.json with an empty object, slashes, non-ASCII text and a float, which a

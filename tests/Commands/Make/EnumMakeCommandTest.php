@@ -7,7 +7,7 @@ use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\Tests\BaseTestCase;
 use Spatie\Snapshots\MatchesSnapshots;
 
-class EnumMakeCommandTest extends BaseTestCase
+final class EnumMakeCommandTest extends BaseTestCase
 {
     use MatchesSnapshots;
 

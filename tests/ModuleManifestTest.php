@@ -8,7 +8,7 @@ use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\Laravel\LaravelFileRepository;
 use Nwidart\Modules\ModuleManifest;
 
-class ModuleManifestTest extends BaseTestCase
+final class ModuleManifestTest extends BaseTestCase
 {
     private ActivatorInterface $activator;
 

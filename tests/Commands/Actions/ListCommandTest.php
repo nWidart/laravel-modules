@@ -7,7 +7,7 @@ use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\ModuleManifest;
 use Nwidart\Modules\Tests\BaseTestCase;
 
-class ListCommandTest extends BaseTestCase
+final class ListCommandTest extends BaseTestCase
 {
     protected function setUp(): void
     {

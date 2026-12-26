@@ -9,7 +9,7 @@ use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\Module;
 use Nwidart\Modules\Tests\BaseTestCase;
 
-class UnUseCommandTest extends BaseTestCase
+final class UnUseCommandTest extends BaseTestCase
 {
     private RepositoryInterface $repository;
 

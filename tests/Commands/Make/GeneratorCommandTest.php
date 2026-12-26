@@ -12,7 +12,7 @@ use Nwidart\Modules\Tests\BaseTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\Finder\SplFileInfo;
 
-class GeneratorCommandTest extends BaseTestCase
+final class GeneratorCommandTest extends BaseTestCase
 {
     /**
      * @var Filesystem

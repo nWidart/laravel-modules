@@ -8,7 +8,7 @@ use Nwidart\Modules\Tests\BaseTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Spatie\Snapshots\MatchesSnapshots;
 
-class ListenerMakeCommandTest extends BaseTestCase
+final class ListenerMakeCommandTest extends BaseTestCase
 {
     use MatchesSnapshots;
 

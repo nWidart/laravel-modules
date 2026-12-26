@@ -9,7 +9,7 @@ use Nwidart\Modules\Commands\Database\MigrateFreshCommand;
 use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\Tests\BaseTestCase;
 
-class MigrateFreshCommandTest extends BaseTestCase
+final class MigrateFreshCommandTest extends BaseTestCase
 {
     private const CONFIRMATION = 'Are you sure you want to run this command?';
 

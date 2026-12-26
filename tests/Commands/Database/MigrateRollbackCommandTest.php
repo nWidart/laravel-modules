@@ -10,7 +10,7 @@ use Nwidart\Modules\Tests\BaseTestCase;
 use Nwidart\Modules\Tests\Migrations\Fixtures\TransactionalSQLiteGrammar;
 use PHPUnit\Framework\Attributes\DataProvider;
 
-class MigrateRollbackCommandTest extends BaseTestCase
+final class MigrateRollbackCommandTest extends BaseTestCase
 {
     private const CONFIRMATION = 'Are you sure you want to run this command?';
 

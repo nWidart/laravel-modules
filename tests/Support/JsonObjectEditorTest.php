@@ -6,7 +6,7 @@ use Nwidart\Modules\Support\JsonObjectEditor;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-class JsonObjectEditorTest extends TestCase
+final class JsonObjectEditorTest extends TestCase
 {
     public static function setCases(): array
     {

@@ -8,7 +8,7 @@ use Nwidart\Modules\Tests\BaseTestCase;
 /**
  * The actuator is installed in dev, but its service provider is not registered here.
  */
-class WithoutActuatorTest extends BaseTestCase
+final class WithoutActuatorTest extends BaseTestCase
 {
     use RegistersModuleProviders;
 

@@ -13,7 +13,7 @@ use Nwidart\Modules\Tests\Actuator\Fixtures\PaymentsHealthIndicator;
 use Nwidart\Modules\Tests\BaseTestCase;
 use Orchestra\Testbench\Attributes\DefineEnvironment;
 
-class ActuatorIntegrationTest extends BaseTestCase
+final class ActuatorIntegrationTest extends BaseTestCase
 {
     use RegistersModuleProviders;
 

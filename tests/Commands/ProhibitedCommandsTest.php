@@ -15,7 +15,7 @@ use Nwidart\Modules\Facades\Module;
 use Nwidart\Modules\Tests\BaseTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
-class ProhibitedCommandsTest extends BaseTestCase
+final class ProhibitedCommandsTest extends BaseTestCase
 {
     private const CONFIRMATION = 'Are you sure you want to run this command?';
 

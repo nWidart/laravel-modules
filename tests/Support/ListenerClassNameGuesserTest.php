@@ -13,7 +13,7 @@ use Nwidart\Modules\Support\Stub;
 use Nwidart\Modules\Tests\BaseTestCase;
 use SplFileInfo;
 
-class ListenerClassNameGuesserTest extends BaseTestCase
+final class ListenerClassNameGuesserTest extends BaseTestCase
 {
     private Filesystem $finder;
 
@@ -46,7 +46,7 @@ class ListenerClassNameGuesserTest extends BaseTestCase
         $this->loader->addPsr4('Modules\\Legacy\\', base_path('modules/Legacy'));
         $this->loader->register();
 
-        $this->eventDiscoveryPaths = (fn () => static::$eventDiscoveryPaths)->bindTo(null, EventServiceProvider::class)();
+        $this->eventDiscoveryPaths = (fn () => self::$eventDiscoveryPaths)->bindTo(null, EventServiceProvider::class)();
     }
 
     protected function tearDown(): void
@@ -224,7 +224,7 @@ class ListenerClassNameGuesserTest extends BaseTestCase
     {
         $paths = $this->eventDiscoveryPaths;
 
-        (fn () => static::$eventDiscoveryPaths = $paths)->bindTo(null, EventServiceProvider::class)();
+        (fn () => self::$eventDiscoveryPaths = $paths)->bindTo(null, EventServiceProvider::class)();
     }
 
     private function guess(string $path): string

@@ -8,7 +8,7 @@ use Nwidart\Modules\Contracts\ActivatorInterface;
 use Nwidart\Modules\Json;
 use Nwidart\Modules\Lumen\Module;
 
-class LumenModuleTest extends BaseTestCase
+final class LumenModuleTest extends BaseTestCase
 {
     /**
      * @var LumenTestingModule

@@ -6,7 +6,7 @@ use Nwidart\Modules\Support\Migrations\NameParser;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-class NameParserTest extends TestCase
+final class NameParserTest extends TestCase
 {
     public function test_it_gets_the_original_name()
     {

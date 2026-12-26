@@ -20,7 +20,7 @@ use Spatie\Snapshots\MatchesSnapshots;
 use Symfony\Component\Console\Exception\RuntimeException;
 use Symfony\Component\Finder\SplFileInfo;
 
-class ModuleMakeCommandTest extends BaseTestCase
+final class ModuleMakeCommandTest extends BaseTestCase
 {
     use MatchesSnapshots;
 

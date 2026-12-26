@@ -11,7 +11,7 @@ use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\Support\ModuleServiceProvider;
 use Nwidart\Modules\Tests\BaseTestCase;
 
-class ModuleServiceProviderScheduleTest extends BaseTestCase
+final class ModuleServiceProviderScheduleTest extends BaseTestCase
 {
     protected function setUp(): void
     {

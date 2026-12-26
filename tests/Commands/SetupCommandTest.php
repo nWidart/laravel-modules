@@ -5,7 +5,7 @@ namespace Nwidart\Modules\Tests\Commands;
 use Illuminate\Contracts\Console\Kernel;
 use Nwidart\Modules\Tests\BaseTestCase;
 
-class SetupCommandTest extends BaseTestCase
+final class SetupCommandTest extends BaseTestCase
 {
     private string $root;
 

@@ -10,7 +10,7 @@ use Nwidart\Modules\Commands\Make\ModuleMakeCommand;
 use Nwidart\Modules\Providers\ConsoleServiceProvider;
 use Nwidart\Modules\Tests\BaseTestCase;
 
-class ListGeneratorsCommandTest extends BaseTestCase
+final class ListGeneratorsCommandTest extends BaseTestCase
 {
     private const GENERATOR_KEYS = ['name', 'group', 'description', 'arguments', 'options'];
 

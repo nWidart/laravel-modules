@@ -13,7 +13,7 @@ use Nwidart\Modules\Tests\BaseTestCase;
 use Nwidart\Modules\Tests\Process\Concerns\CreatesLocalGitRepository;
 use Symfony\Component\Process\Process;
 
-class InstallCommandTest extends BaseTestCase
+final class InstallCommandTest extends BaseTestCase
 {
     use CreatesLocalGitRepository;
 

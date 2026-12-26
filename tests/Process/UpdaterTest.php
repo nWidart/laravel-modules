@@ -7,7 +7,7 @@ use Nwidart\Modules\Process\Updater;
 use Nwidart\Modules\Tests\BaseTestCase;
 use Symfony\Component\Process\Process;
 
-class UpdaterTest extends BaseTestCase
+final class UpdaterTest extends BaseTestCase
 {
     private RepositoryInterface $repository;
 

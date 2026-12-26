@@ -7,7 +7,7 @@ use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\Tests\BaseTestCase;
 use Spatie\Snapshots\MatchesSnapshots;
 
-class RequestMakeCommandTest extends BaseTestCase
+final class RequestMakeCommandTest extends BaseTestCase
 {
     use MatchesSnapshots;
 

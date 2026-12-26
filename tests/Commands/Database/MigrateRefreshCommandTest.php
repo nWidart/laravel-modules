@@ -13,7 +13,7 @@ use Nwidart\Modules\Tests\BaseTestCase;
 use Nwidart\Modules\Tests\Commands\Database\Fixtures\FailingSeeder;
 use Nwidart\Modules\Tests\Commands\Database\Fixtures\RecordingSeeder;
 
-class MigrateRefreshCommandTest extends BaseTestCase
+final class MigrateRefreshCommandTest extends BaseTestCase
 {
     private const CONFIRMATION = 'Are you sure you want to run this command?';
 

@@ -5,7 +5,7 @@ namespace Nwidart\Modules\Tests;
 use Nwidart\Modules\Exceptions\InvalidJsonException;
 use Nwidart\Modules\Json;
 
-class JsonTest extends BaseTestCase
+final class JsonTest extends BaseTestCase
 {
     /**
      * @var Json

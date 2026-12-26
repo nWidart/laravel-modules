@@ -15,7 +15,7 @@ use Nwidart\Modules\Providers\ConsoleServiceProvider;
 use Nwidart\Modules\Tests\BaseTestCase;
 use Symfony\Component\Console\Input\InputInterface;
 
-class BaseCommandTest extends BaseTestCase
+final class BaseCommandTest extends BaseTestCase
 {
     private RepositoryInterface $repository;
 

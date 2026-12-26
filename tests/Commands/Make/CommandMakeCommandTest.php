@@ -9,7 +9,7 @@ use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\Tests\BaseTestCase;
 use Spatie\Snapshots\MatchesSnapshots;
 
-class CommandMakeCommandTest extends BaseTestCase
+final class CommandMakeCommandTest extends BaseTestCase
 {
     use MatchesSnapshots;
 

@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Artisan;
 use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\Tests\BaseTestCase;
 
-class PublishMigrationCommandTest extends BaseTestCase
+final class PublishMigrationCommandTest extends BaseTestCase
 {
     /**
      * @var Filesystem

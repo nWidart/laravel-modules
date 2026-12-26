@@ -5,7 +5,7 @@ namespace Nwidart\Modules\Tests\Support\Migrations;
 use Nwidart\Modules\Support\Migrations\SchemaParser;
 use PHPUnit\Framework\TestCase;
 
-class SchemaParserTest extends TestCase
+final class SchemaParserTest extends TestCase
 {
     public function test_it_generates_migration_method_calls()
     {

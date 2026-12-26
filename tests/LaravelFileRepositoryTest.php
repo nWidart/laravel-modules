@@ -13,7 +13,7 @@ use Nwidart\Modules\Exceptions\ModuleNotFoundException;
 use Nwidart\Modules\Laravel\LaravelFileRepository;
 use Nwidart\Modules\Module;
 
-class LaravelFileRepositoryTest extends BaseTestCase
+final class LaravelFileRepositoryTest extends BaseTestCase
 {
     /**
      * @var LaravelFileRepository
