@@ -214,7 +214,7 @@ class ListenerClassNameGuesserTest extends BaseTestCase
     {
         $directories = array_filter(
             [app_path('Listeners'), ...glob(base_path('modules/*/app/Listeners'), GLOB_ONLYDIR)],
-            'is_dir'
+            is_dir(...)
         );
 
         return DiscoverEvents::within(array_values($directories), base_path());

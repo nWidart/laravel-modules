@@ -94,7 +94,7 @@ class BrokenModules
      */
     public function invalidJson(array $taken = []): array
     {
-        $used = array_fill_keys(array_map('strtolower', [...$taken, ...array_keys($this->missingProviders)]), true);
+        $used = array_fill_keys(array_map(strtolower(...), [...$taken, ...array_keys($this->missingProviders)]), true);
         $modules = [];
 
         foreach ($this->invalidJson as $entry) {

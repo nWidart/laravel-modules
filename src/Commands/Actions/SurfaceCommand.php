@@ -353,7 +353,7 @@ class SurfaceCommand extends Command
                 $kept[$list === 'classes' ? strtolower($value) : $value] ??= $value;
             }
 
-            $values = array_values(array_map('strval', $kept));
+            $values = array_values(array_map(strval(...), $kept));
             sort($values, SORT_STRING);
 
             $surface[$list] = $values;

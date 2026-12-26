@@ -91,7 +91,7 @@ function main(array $opts, string $root, string $work, int $started): int
 {
     $full = isset($opts['full']);
     $steps = isset($opts['steps'])
-        ? array_values(array_unique(array_map('intval', explode(',', (string) $opts['steps']))))
+        ? array_values(array_unique(array_map(intval(...), explode(',', (string) $opts['steps']))))
         : ($full ? FULL_STEPS : QUICK_STEPS);
     sort($steps);
     $runs = isset($opts['runs']) ? (int) $opts['runs'] : ($full ? FULL_RUNS : QUICK_RUNS);
@@ -205,7 +205,7 @@ function profiles(bool $full, ?string $option): array
         return [];
     }
 
-    $wanted = array_map('trim', explode(',', $option));
+    $wanted = array_map(trim(...), explode(',', $option));
 
     foreach ($wanted as $profile) {
         if (! isset(PROFILES[$profile])) {
@@ -849,8 +849,8 @@ function php(): array
         return $command;
     }
 
-    $files = array_filter([php_ini_loaded_file(), ...array_map('trim', explode(',', (string) php_ini_scanned_files()))]);
-    $ini = implode("\n", array_map('file_get_contents', $files));
+    $files = array_filter([php_ini_loaded_file(), ...array_map(trim(...), explode(',', (string) php_ini_scanned_files()))]);
+    $ini = implode("\n", array_map(file_get_contents(...), $files));
     $ini = preg_replace('/^\s*zend_extension\s*=.*xdebug.*$/mi', ';$0', $ini);
 
     $path = dirname(__DIR__).'/build/bench/php.ini';

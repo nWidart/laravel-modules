@@ -220,7 +220,7 @@ class CheckLangCommandTest extends BaseTestCase
         $this->writeLangFile('fr/extra.php', ['x' => 'X']);
 
         $code = Artisan::call('module:lang', ['module' => [$this->moduleName]]);
-        $lines = array_values(array_filter(array_map('trim', explode("\n", Artisan::output()))));
+        $lines = array_values(array_filter(array_map(trim(...), explode("\n", Artisan::output()))));
 
         $this->assertSame(1, $code);
         $this->assertSame([
