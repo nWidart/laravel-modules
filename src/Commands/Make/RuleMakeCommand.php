@@ -98,10 +98,7 @@ class RuleMakeCommand extends GeneratorCommand
         return $path.$rulePath->getPath().'/'.$this->getFileName().'.php';
     }
 
-    /**
-     * @return string
-     */
-    private function getFileName()
+    private function getFileName(): string
     {
         return $this->getClassPath();
     }

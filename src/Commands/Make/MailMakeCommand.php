@@ -79,10 +79,7 @@ class MailMakeCommand extends GeneratorCommand
         return $path.$mailPath->getPath().'/'.$this->getFileName().'.php';
     }
 
-    /**
-     * @return string
-     */
-    private function getFileName()
+    private function getFileName(): string
     {
         return $this->getClassPath();
     }

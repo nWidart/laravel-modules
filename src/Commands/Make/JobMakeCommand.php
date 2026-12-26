@@ -93,10 +93,7 @@ class JobMakeCommand extends GeneratorCommand
         return $path.$jobPath->getPath().'/'.$this->getFileName().'.php';
     }
 
-    /**
-     * @return string
-     */
-    private function getFileName()
+    private function getFileName(): string
     {
         return $this->getClassPath();
     }

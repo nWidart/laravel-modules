@@ -96,10 +96,7 @@ class MiddlewareMakeCommand extends GeneratorCommand
         return $path.$middlewarePath->getPath().'/'.$this->getFileName().'.php';
     }
 
-    /**
-     * @return string
-     */
-    private function getFileName()
+    private function getFileName(): string
     {
         return $this->getClassPath();
     }
