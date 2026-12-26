@@ -1332,7 +1332,7 @@ class ModuleMakeCommandTest extends BaseTestCase
             return [];
         }
 
-        return array_map(fn (SplFileInfo $file) => $file->getPathname(), $this->finder->allFiles($modulesPath, true));
+        return array_map(fn (SplFileInfo $file): string => $file->getPathname(), $this->finder->allFiles($modulesPath, true));
     }
 
     public function test_it_generates_valid_json_and_routes_with_a_nested_module_namespace()

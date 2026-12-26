@@ -60,7 +60,7 @@ try {
 function options(array $argv): array
 {
     $values = ['base', 'head', 'steps', 'runs', 'profile', 'json', 'markdown'];
-    $opts = getopt('', [...array_map(fn ($name) => "{$name}:", $values), 'quick', 'full']);
+    $opts = getopt('', [...array_map(fn (string $name): string => "{$name}:", $values), 'quick', 'full']);
 
     // getopt() drops an option given without a value, such as --steps=.
     foreach ($values as $name) {
@@ -116,11 +116,11 @@ function main(array $opts, string $root, string $work, int $started): int
 
     $skeleton = skeleton($work);
     $poolSize = max(max($steps), $profiles === [] ? 0 : WEIGHT_MODULES);
-    $names = array_map(fn (int $i) => sprintf('Bench%03d', $i), $poolSize > 0 ? range(1, $poolSize) : []);
+    $names = array_map(fn (int $i): string => sprintf('Bench%03d', $i), $poolSize > 0 ? range(1, $poolSize) : []);
     $sides = buildApps($work, $sides, $skeleton, $names);
 
-    $countScenarios = array_filter(scenarios($full, max($steps)), fn ($s) => in_array('count', $s['tables'], true) && ($full || ! $s['full_only']));
-    $weightScenarios = array_filter(scenarios($full, max($steps)), fn ($s) => in_array('weight', $s['tables'], true));
+    $countScenarios = array_filter(scenarios($full, max($steps)), fn (array $s): bool => in_array('count', $s['tables'], true) && ($full || ! $s['full_only']));
+    $weightScenarios = array_filter(scenarios($full, max($steps)), fn (array $s): bool => in_array('weight', $s['tables'], true));
     $results = [];
 
     foreach ($steps as $step) {
@@ -226,9 +226,9 @@ function profiles(bool $full, ?string $option): array
  */
 function scenarios(bool $full, int $largest): array
 {
-    $always = fn (int $step) => true;
-    $probe = fn (array $side) => [...php(), ...opcache($side), __DIR__.'/probe.php', $side['app']];
-    $artisan = fn (string ...$args) => fn (array $side) => [...php(), ...opcache($side), 'artisan', ...$args];
+    $always = fn (int $step): true => true;
+    $probe = fn (array $side): array => [...php(), ...opcache($side), __DIR__.'/probe.php', $side['app']];
+    $artisan = fn (string ...$args): Closure => fn (array $side): array => [...php(), ...opcache($side), 'artisan', ...$args];
     $probeMetric = 'probe time: from before vendor/autoload.php to after terminate()';
 
     return [
@@ -249,10 +249,10 @@ function scenarios(bool $full, int $largest): array
             'full_only' => false,
             'at' => $always,
             'cmd' => $probe,
-            'before' => fn (array $side) => artisanSetup($side, 'optimize'),
+            'before' => fn (array $side): array => artisanSetup($side, 'optimize'),
             // `optimize` exits 0 even when one of its cache commands fails: check what it wrote.
             'expect' => ['bootstrap/cache/config.php', 'bootstrap/cache/routes-v7.php', 'bootstrap/cache/events.php', 'bootstrap/cache/modules.php'],
-            'after' => fn (array $side) => artisanSetup($side, 'optimize:clear'),
+            'after' => fn (array $side): array => artisanSetup($side, 'optimize:clear'),
         ],
         'artisan-list' => [
             'title' => '`php artisan list`.',
@@ -284,8 +284,8 @@ function scenarios(bool $full, int $largest): array
             'metric' => 'process wall time',
             'tables' => ['count'],
             'full_only' => true,
-            'at' => fn (int $step) => $full || $step === $largest,
-            'cmd' => fn (array $side) => [...composer(), 'dump-autoload', '--no-interaction'],
+            'at' => fn (int $step): bool => $full || $step === $largest,
+            'cmd' => fn (array $side): array => [...composer(), 'dump-autoload', '--no-interaction'],
             'runs' => DUMP_RUNS,
         ],
     ];
@@ -320,8 +320,8 @@ function measureWeights(array $sides, string $skeleton, array $names, array $pro
             copy("{$skeleton}/database/database.sqlite", "{$side['app']}/database/database.sqlite");
         }
 
-        parallel(perSide($sides, fn ($side) => artisanSetup($side, 'optimize:clear')));
-        parallel(perSide($sides, fn ($side) => artisanSetup($side, 'migrate', '--force')));
+        parallel(perSide($sides, fn ($side): array => artisanSetup($side, 'optimize:clear')));
+        parallel(perSide($sides, fn ($side): array => artisanSetup($side, 'migrate', '--force')));
 
         foreach ($scenarios as $name => $scenario) {
             if ($profile === 'light' && isset($results[$name][WEIGHT_MODULES])) {
@@ -423,7 +423,7 @@ function compare(array $samples, string $metric): array
 
     foreach ($samples as $key => $list) {
         $values = array_column($list, $metric);
-        $sides[$key] = stats($values) + ['samples' => array_map(fn ($v) => round($v, 3), $values)];
+        $sides[$key] = stats($values) + ['samples' => array_map(fn ($v): float => round($v, 3), $values)];
 
         if ($metric === 'ms') {
             $sides[$key]['wall'] = stats(array_column($list, 'wall'));
@@ -513,8 +513,8 @@ function summary(array $results, array $weights): ?array
         }
     }
 
-    $cells = array_filter($cells, fn ($cell) => $cell['verdict'] !== 'within noise');
-    usort($cells, fn ($a, $b) => $b['delta_pct'] <=> $a['delta_pct']);
+    $cells = array_filter($cells, fn (array $cell): bool => $cell['verdict'] !== 'within noise');
+    usort($cells, fn (array $a, array $b): int => $b['delta_pct'] <=> $a['delta_pct']);
 
     foreach ($cells as $cell) {
         if ($cell['verdict'] === 'REGRESSION') {
@@ -546,7 +546,7 @@ function markdown(array $report): string
         $runs[$count][] = $name;
     }
 
-    $runs = implode('; ', array_map(fn ($count, $names) => implode(', ', $names).": {$count}", array_keys($runs), $runs));
+    $runs = implode('; ', array_map(fn ($count, $names): string => implode(', ', $names).": {$count}", array_keys($runs), $runs));
     $head = '`'.substr($meta['head']['sha'], 0, 12).'`'.($meta['head']['dirty'] ? ' + uncommitted changes (dirty)' : '')
         .($meta['head']['label'] === null ? '' : " in `{$meta['head']['label']}`");
 
@@ -590,7 +590,7 @@ function markdown(array $report): string
         $md[] = '';
         $md[] = '## Module weight ('.WEIGHT_MODULES.' modules)';
         $md[] = '';
-        $reused = array_keys(array_filter($report['weights']['scenarios'], fn ($rows) => isset($rows['light']['reused'])));
+        $reused = array_keys(array_filter($report['weights']['scenarios'], fn ($rows): bool => isset($rows['light']['reused'])));
         $md[] = 'The same extra files on both sides (`benchmarks/weight.php`), per module. '.implode('. ', $profiles).'.'
             .($reused === [] ? '' : ' The light '.implode(' and ', $reused).' rows repeat the '.WEIGHT_MODULES.'-module rows above.');
 
@@ -765,7 +765,7 @@ function buildApps(string $work, array $sides, string $skeleton, array $names): 
     }
 
     @mkdir($work.'/apps', 0777, true);
-    parallel(array_map(fn ($side) => [['cp', '-R', $skeleton, $side['app']], $work], array_values($sides)));
+    parallel(array_map(fn (array $side): array => [['cp', '-R', $skeleton, $side['app']], $work], array_values($sides)));
 
     foreach ($sides as $side) {
         $composer = json_decode(file_get_contents($side['app'].'/composer.json'), true);
@@ -779,12 +779,12 @@ function buildApps(string $work, array $sides, string $skeleton, array $names): 
         writeFile($side['app'].'/.env', $env);
     }
 
-    parallel(perSide($sides, fn () => [...composer(), 'require', 'nwidart/laravel-modules:*@dev', '--no-interaction', '--quiet']));
-    parallel(perSide($sides, fn ($side) => artisanSetup($side, 'vendor:publish', '--provider=Nwidart\Modules\LaravelModulesServiceProvider', '--tag=config')));
+    parallel(perSide($sides, fn (): array => [...composer(), 'require', 'nwidart/laravel-modules:*@dev', '--no-interaction', '--quiet']));
+    parallel(perSide($sides, fn ($side): array => artisanSetup($side, 'vendor:publish', '--provider=Nwidart\Modules\LaravelModulesServiceProvider', '--tag=config')));
 
     if ($names !== []) {
         progress('generating the module pools ('.count($names).' modules per side)');
-        parallel(perSide($sides, fn ($side) => artisanSetup($side, 'module:make', ...$names)));
+        parallel(perSide($sides, fn ($side): array => artisanSetup($side, 'module:make', ...$names)));
     }
 
     foreach ($sides as $side) {
@@ -821,8 +821,8 @@ function fillModules(array $sides, array $names, int $count): void
         resetDir($side['setup_opcache']);
     }
 
-    parallel(perSide($sides, fn () => [...composer(), 'dump-autoload', '--no-interaction', '--quiet']));
-    parallel(perSide($sides, fn ($side) => artisanSetup($side, 'optimize:clear')));
+    parallel(perSide($sides, fn (): array => [...composer(), 'dump-autoload', '--no-interaction', '--quiet']));
+    parallel(perSide($sides, fn ($side): array => artisanSetup($side, 'optimize:clear')));
 
     foreach ($sides as $side) {
         $found = count(glob($side['app'].'/Modules/*/module.json'));
@@ -911,7 +911,7 @@ function composer(): array
  */
 function perSide(array $sides, Closure $command): array
 {
-    return array_map(fn ($side) => [$command($side), $side['app']], array_values($sides));
+    return array_map(fn (array $side): array => [$command($side), $side['app']], array_values($sides));
 }
 
 /**
@@ -922,9 +922,9 @@ function perSide(array $sides, Closure $command): array
  */
 function parallel(array $jobs): array
 {
-    $started = array_map(fn ($job) => start($job[0], $job[1]), $jobs);
+    $started = array_map(fn ($job): array => start($job[0], $job[1]), $jobs);
 
-    return array_map(fn ($job) => finish($job), $started);
+    return array_map(fn (array $job): array => finish($job), $started);
 }
 
 /**
@@ -1003,7 +1003,7 @@ function childEnv(?string $app): array
     $keep = '/^(PATH|HOME|USER|LOGNAME|TMPDIR|TMP|TEMP|LANG|LC_[A-Z_]+|TZ|XDG_[A-Z_]+|SSL_CERT_(FILE|DIR)'
         .'|COMPOSER_(HOME|CACHE_DIR|AUTH)|(HTTPS?|NO)_PROXY|(https?|no)_proxy)$/';
 
-    $env = array_filter(getenv(), fn ($name) => preg_match($keep, $name) === 1, ARRAY_FILTER_USE_KEY);
+    $env = array_filter(getenv(), fn ($name): bool => preg_match($keep, $name) === 1, ARRAY_FILTER_USE_KEY);
 
     return [
         ...$env,

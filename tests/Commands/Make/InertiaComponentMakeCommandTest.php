@@ -101,7 +101,7 @@ class InertiaComponentMakeCommandTest extends BaseTestCase
     private function moduleFiles(): array
     {
         return array_map(
-            fn (SplFileInfo $file) => $file->getPathname(),
+            fn (SplFileInfo $file): string => $file->getPathname(),
             $this->finder->allFiles($this->modulePath)
         );
     }
