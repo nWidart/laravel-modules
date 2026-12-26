@@ -36,7 +36,7 @@ class ModuleGenerator extends Generator
      * routes, tests) are not checked: they hold no classes, or have their own PSR-4
      * entries in the composer.json stub (database/factories, database/seeders, tests).
      */
-    private const APP_FOLDER_GENERATOR_KEYS = [
+    private const array APP_FOLDER_GENERATOR_KEYS = [
         // app/
         'actions',
         'casts',
@@ -84,7 +84,7 @@ class ModuleGenerator extends Generator
      * stubs) are always written. Keys are matched by stub name, not by file path, so a
      * changed generator path does not change which stubs it owns.
      */
-    private const STUB_GENERATOR_KEYS = [
+    private const array STUB_GENERATOR_KEYS = [
         'routes/web' => 'routes',
         'routes/api' => 'routes',
         'views/index' => 'views',

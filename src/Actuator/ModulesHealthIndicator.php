@@ -27,7 +27,7 @@ use Nwidart\Modules\Support\BrokenModules;
  */
 class ModulesHealthIndicator implements HealthIndicator
 {
-    private const MISSING_ERROR = 'Enabled in the status store, not found on disk.';
+    private const string MISSING_ERROR = 'Enabled in the status store, not found on disk.';
 
     private readonly BrokenModules $brokenModules;
 

@@ -23,7 +23,7 @@ class GeneratorNestedNameTest extends BaseTestCase
     /**
      * Generators whose argument does not name a class.
      */
-    private const NOT_CLASS_NAMES = [
+    private const array NOT_CLASS_NAMES = [
         'module:make-component-view',
         'module:make-config',
         'module:make-inertia-component',

@@ -12,11 +12,11 @@ use Nwidart\Modules\Tests\BaseTestCase;
 
 class ListGeneratorsCommandTest extends BaseTestCase
 {
-    private const GENERATOR_KEYS = ['name', 'group', 'description', 'arguments', 'options'];
+    private const array GENERATOR_KEYS = ['name', 'group', 'description', 'arguments', 'options'];
 
-    private const ARGUMENT_KEYS = ['name', 'required', 'array', 'default', 'description'];
+    private const array ARGUMENT_KEYS = ['name', 'required', 'array', 'default', 'description'];
 
-    private const OPTION_KEYS = ['name', 'shortcut', 'accepts_value', 'value_required', 'array', 'negatable', 'default', 'description'];
+    private const array OPTION_KEYS = ['name', 'shortcut', 'accepts_value', 'value_required', 'array', 'negatable', 'default', 'description'];
 
     public function test_json_lists_every_package_generator()
     {

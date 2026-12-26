@@ -12,9 +12,9 @@ use PHPUnit\Framework\Attributes\DataProvider;
 
 class MigrateRollbackCommandTest extends BaseTestCase
 {
-    private const CONFIRMATION = 'Are you sure you want to run this command?';
+    private const string CONFIRMATION = 'Are you sure you want to run this command?';
 
-    private const MIGRATION = '2020_01_01_000000_create_blog_posts_table';
+    private const string MIGRATION = '2020_01_01_000000_create_blog_posts_table';
 
     private RepositoryInterface $repository;
 

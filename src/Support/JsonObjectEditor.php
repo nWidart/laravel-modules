@@ -19,7 +19,7 @@ final class JsonObjectEditor
     /**
      * JSON whitespace.
      */
-    private const WHITESPACE = " \t\n\r";
+    private const string WHITESPACE = " \t\n\r";
 
     /**
      * Set the member $key to $value: replace the value of the last member with that key (the one

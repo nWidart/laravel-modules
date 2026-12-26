@@ -11,7 +11,7 @@ use Orchestra\Testbench\Attributes\DefineEnvironment;
 
 class ModulesEndpointTest extends BaseTestCase
 {
-    private const MODULES = ['BlogPost', 'Shop', 'analytics'];
+    private const array MODULES = ['BlogPost', 'Shop', 'analytics'];
 
     protected function getPackageProviders($app)
     {

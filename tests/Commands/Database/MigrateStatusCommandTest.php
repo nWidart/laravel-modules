@@ -11,13 +11,13 @@ use Symfony\Component\Console\Input\ArrayInput;
 
 class MigrateStatusCommandTest extends BaseTestCase
 {
-    private const MIGRATION = '2020_01_01_000000_create_blog_posts_table';
+    private const string MIGRATION = '2020_01_01_000000_create_blog_posts_table';
 
-    private const EXTRA_MIGRATION = '2020_01_02_000000_create_feature_flags_table';
+    private const string EXTRA_MIGRATION = '2020_01_02_000000_create_feature_flags_table';
 
-    private const APP_MIGRATION = '2020_01_03_000000_create_app_widgets_table';
+    private const string APP_MIGRATION = '2020_01_03_000000_create_app_widgets_table';
 
-    private const EARLY_MIGRATION = '2019_12_31_000000_create_blog_tags_table';
+    private const string EARLY_MIGRATION = '2019_12_31_000000_create_blog_tags_table';
 
     private RepositoryInterface $repository;
 

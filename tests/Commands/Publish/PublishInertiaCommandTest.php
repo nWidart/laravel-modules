@@ -12,11 +12,11 @@ class PublishInertiaCommandTest extends BaseTestCase
 {
     use MatchesSnapshots;
 
-    private const QUESTION = 'resources/js/app.js already exists. Overwrite?';
+    private const string QUESTION = 'resources/js/app.js already exists. Overwrite?';
 
-    private const SSR_QUESTION = 'resources/js/app.js, resources/js/ssr.js and resources/js/inertia-pages.js already exist. Overwrite?';
+    private const string SSR_QUESTION = 'resources/js/app.js, resources/js/ssr.js and resources/js/inertia-pages.js already exist. Overwrite?';
 
-    private const EXISTING = "// existing app.js\n";
+    private const string EXISTING = "// existing app.js\n";
 
     private Filesystem $finder;
 
